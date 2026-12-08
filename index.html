@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>파티/주간 시련 대기등록 시스템</title>
   <style>
-    :root {
+    /* 라이트 모드 기본 디자인 토큰 */
+    :root,
+    [data-theme="light"] {
       --bg: #f4f6fb;
       --card: #ffffff;
       --ink: #0f172a;
@@ -14,24 +16,44 @@
       --primary-hover: #1d4ed8;
       --accent: #059669;
       --accent-hover: #047857;
+      --warning: #d97706;
+      --warning-hover: #b45309;
       --danger: #dc2626;
       --danger-hover: #b91c1c;
       --border: #e2e8f0;
       --soft: #eff6ff;
-      --ticket-border: #93c5fd;
+      --soft-border: #93c5fd;
+      --ghost-bg: #f1f5f9;
+      --ghost-hover: #e2e8f0;
+      --ghost-ink: #334155;
       --input-bg: #ffffff;
       --input-border: #cbd5e1;
       --chip-bg: #eef2ff;
       --chip-ink: #3730a3;
+      --active-bg: #ecfdf5;
+      --active-border: #34d399;
       --done-bg: #f8fafc;
-      --field-label: #334155;
+      --board-grad-start: #1d4ed8;
+      --board-grad-end: #3730a3;
       --toast-bg: #0f172a;
       --toast-ink: #ffffff;
+      --modal-backdrop: rgba(15, 23, 42, 0.55);
+
+      /* 대기 명단 및 번호표 글자 색상 (7종 - 라이트 모드) */
+      --color-default: #0f172a;
+      --color-blue: #1d4ed8;
+      --color-green: #047857;
+      --color-orange: #ea580c;
+      --color-red: #dc2626;
+      --color-yellow: #ca8a04;
+      --color-purple: #7c3aed;
+
       --radius: 16px;
       --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
     }
 
-    body[data-theme="dark"] {
+    /* 다크 모드 디자인 토큰 */
+    [data-theme="dark"] {
       --bg: #0b1120;
       --card: #111827;
       --ink: #f1f5f9;
@@ -40,20 +62,39 @@
       --primary-hover: #2563eb;
       --accent: #10b981;
       --accent-hover: #059669;
+      --warning: #f59e0b;
+      --warning-hover: #d97706;
       --danger: #ef4444;
       --danger-hover: #dc2626;
       --border: #1e293b;
       --soft: rgba(59, 130, 246, 0.14);
-      --ticket-border: rgba(96, 165, 250, 0.45);
+      --soft-border: rgba(96, 165, 250, 0.45);
+      --ghost-bg: #1e293b;
+      --ghost-hover: #334155;
+      --ghost-ink: #e2e8f0;
       --input-bg: #0f172a;
       --input-border: #334155;
       --chip-bg: rgba(99, 102, 241, 0.22);
       --chip-ink: #c7d2fe;
+      --active-bg: rgba(16, 185, 129, 0.14);
+      --active-border: #10b981;
       --done-bg: rgba(15, 23, 42, 0.65);
-      --field-label: #cbd5e1;
+      --board-grad-start: #1e3a8a;
+      --board-grad-end: #312e81;
       --toast-bg: #f8fafc;
       --toast-ink: #0f172a;
-      --shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.45), 0 4px 12px -2px rgba(0, 0, 0, 0.3);
+      --modal-backdrop: rgba(2, 6, 23, 0.75);
+
+      /* 대기 명단 및 번호표 글자 색상 (7종 - 다크 모드) */
+      --color-default: #f1f5f9;
+      --color-blue: #60a5fa;
+      --color-green: #34d399;
+      --color-orange: #fb923c;
+      --color-red: #f87171;
+      --color-yellow: #facc15;
+      --color-purple: #c084fc;
+
+      --shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.55);
     }
 
     * {
@@ -71,9 +112,9 @@
     }
 
     .container {
-      max-width: 980px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 20px 16px 48px;
+      padding: 20px 16px 56px;
     }
 
     header {
@@ -86,7 +127,7 @@
     }
 
     .header-inner {
-      max-width: 980px;
+      max-width: 1320px;
       margin: 0 auto;
       padding: 14px 16px;
       display: flex;
@@ -112,44 +153,41 @@
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 15px;
       flex-shrink: 0;
     }
 
     h1 {
       margin: 0;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
 
-    .creator-tag {
+    .creator-badge {
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--muted);
-      margin-left: 6px;
-      letter-spacing: 0;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .theme-btn {
-      padding: 6px 11px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      border-radius: 999px;
-      background: var(--bg);
-      color: var(--ink);
+    .theme-toggle-btn {
+      background: var(--ghost-bg);
+      color: var(--ghost-ink);
       border: 1px solid var(--border);
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      border-radius: 999px;
     }
 
-    .theme-btn:hover:not(:disabled) {
-      border-color: var(--primary);
+    .theme-toggle-btn:hover:not(:disabled) {
+      background: var(--ghost-hover);
     }
 
     .status-pill {
@@ -165,10 +203,10 @@
       border: 1px solid #a7f3d0;
     }
 
-    body[data-theme="dark"] .status-pill {
-      background: rgba(16, 185, 129, 0.14);
+    [data-theme="dark"] .status-pill {
+      background: rgba(16, 185, 129, 0.16);
       color: #6ee7b7;
-      border-color: rgba(16, 185, 129, 0.35);
+      border-color: rgba(52, 211, 153, 0.35);
     }
 
     .status-dot {
@@ -178,48 +216,111 @@
       background: #10b981;
     }
 
+    /* 4개 대기열 세트 세로 1열 배치 */
+    .sets-grid {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .queue-set {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .set-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px;
+    }
+
+    .set-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .set-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--primary);
+      border: 1px solid var(--soft-border);
+    }
+
+    /* 각 대기열 상단 시련 진행 보드 바탕색 */
     .board {
-      margin-top: 20px;
-      background: linear-gradient(135deg, #1d4ed8 0%, #3730a3 100%);
-      color: #fff;
+      background: linear-gradient(135deg, var(--board-grad-start) 0%, var(--board-grad-end) 100%);
+      color: #ffffff;
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 18px 20px;
       box-shadow: var(--shadow);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 14px;
       flex-wrap: wrap;
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    @media (max-width: 600px) {
+      .board {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .board-main {
+        font-size: 1.25rem;
+      }
+
+      .board-stats {
+        width: 100%;
+      }
+
+      .stat-box {
+        flex: 1;
+        min-width: 0;
+      }
     }
 
     .board-label {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      letter-spacing: 0.05em;
       background: rgba(255, 255, 255, 0.16);
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .board-main {
-      font-size: clamp(1.45rem, 3.5vw, 2.1rem);
+      font-size: clamp(1.18rem, 2.2vw, 1.55rem);
       font-weight: 900;
       margin: 0;
       letter-spacing: -0.02em;
+      word-break: break-word;
     }
 
     .board-sub {
       margin: 6px 0 0;
-      color: rgba(255, 255, 255, 0.85);
-      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.86rem;
     }
 
     .board-stats {
       display: flex;
-      gap: 12px;
+      gap: 8px;
       align-items: stretch;
     }
 
@@ -227,65 +328,138 @@
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 14px;
-      padding: 12px 18px;
-      min-width: 112px;
+      padding: 10px 12px;
+      min-width: 82px;
       text-align: center;
     }
 
     .stat-box .num {
-      font-size: 1.65rem;
+      font-size: 1.35rem;
       font-weight: 900;
       line-height: 1.1;
     }
 
-    .grid {
-      margin-top: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+    .stat-box .txt {
+      font-size: 0.74rem;
+      opacity: 0.92;
+      margin-top: 2px;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--shadow);
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    .card + .card {
-      margin-top: 16px;
-    }
-
     .card-title {
       margin: 0 0 14px;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
     .form-row {
       display: flex;
-      gap: 10px;
+      gap: 8px;
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 480px) {
       .form-row {
         flex-direction: column;
       }
     }
 
+    /* 글자 색상 선택 팔레트 (7종) */
+    .color-picker-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--ghost-bg);
+      border: 1px solid var(--border);
+    }
+
+    .color-picker-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .color-options {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .color-chip-btn {
+      padding: 5px 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      gap: 4px;
+    }
+
+    .color-chip-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+    }
+
+    .color-chip-btn.active {
+      border-color: var(--primary);
+      background: var(--soft);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+
+    .color-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(15, 23, 42, 0.25);
+      flex-shrink: 0;
+    }
+
+    .swatch-default { background: var(--color-default); }
+    .swatch-blue { background: var(--color-blue); }
+    .swatch-green { background: var(--color-green); }
+    .swatch-orange { background: var(--color-orange); }
+    .swatch-red { background: var(--color-red); }
+    .swatch-yellow { background: var(--color-yellow); }
+    .swatch-purple { background: var(--color-purple); }
+
+    /* 대기 명단 및 번호표 글자 색상 적용 클래스 */
+    .name-color-default { color: var(--color-default); }
+    .name-color-blue { color: var(--color-blue); }
+    .name-color-green { color: var(--color-green); }
+    .name-color-orange { color: var(--color-orange); }
+    .name-color-red { color: var(--color-red); }
+    .name-color-yellow { color: var(--color-yellow); }
+    .name-color-purple { color: var(--color-purple); }
+
     input[type="text"],
     input[type="email"],
     input[type="password"] {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 13px;
       border: 1px solid var(--input-border);
       border-radius: 12px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: var(--ink);
       background: var(--input-bg);
       outline: none;
@@ -294,14 +468,14 @@
 
     input:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
     }
 
     button {
       border: none;
       border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 0.92rem;
+      padding: 11px 14px;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
       transition: background 0.15s, transform 0.05s, opacity 0.15s, border-color 0.15s;
@@ -339,6 +513,15 @@
       background: var(--accent-hover);
     }
 
+    .btn-warning {
+      background: var(--warning);
+      color: #fff;
+    }
+
+    .btn-warning:hover:not(:disabled) {
+      background: var(--warning-hover);
+    }
+
     .btn-danger {
       background: var(--danger);
       color: #fff;
@@ -349,26 +532,25 @@
     }
 
     .btn-ghost {
-      background: var(--bg);
-      color: var(--field-label);
-      border: 1px solid var(--border);
+      background: var(--ghost-bg);
+      color: var(--ghost-ink);
     }
 
     .btn-ghost:hover:not(:disabled) {
-      background: var(--border);
+      background: var(--ghost-hover);
     }
 
     .btn-sm {
-      padding: 7px 11px;
-      font-size: 0.8rem;
+      padding: 7px 10px;
+      font-size: 0.78rem;
       border-radius: 9px;
     }
 
     .my-ticket {
       background: var(--soft);
-      border: 1.5px solid var(--ticket-border);
+      border: 1.5px solid var(--soft-border);
       border-radius: 14px;
-      padding: 16px;
+      padding: 14px;
     }
 
     .my-ticket + .my-ticket {
@@ -383,9 +565,20 @@
     }
 
     .ticket-num {
-      font-size: 1.5rem;
+      font-size: 1.35rem;
       font-weight: 900;
       color: var(--primary);
+    }
+
+    .ticket-name {
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .ticket-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
     }
 
     .queue-list {
@@ -394,8 +587,8 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      max-height: 440px;
+      gap: 9px;
+      max-height: 380px;
       overflow-y: auto;
     }
 
@@ -403,16 +596,16 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
+      gap: 10px;
+      padding: 11px 12px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--card);
     }
 
     .queue-item.active-call {
-      border-color: #34d399;
-      background: rgba(16, 185, 129, 0.14);
+      border-color: var(--active-border);
+      background: var(--active-bg);
     }
 
     .queue-item.done-item {
@@ -423,21 +616,22 @@
     .queue-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-width: 0;
     }
 
     .num-chip {
-      min-width: 44px;
-      height: 36px;
-      padding: 0 8px;
+      min-width: 42px;
+      height: 34px;
+      padding: 0 7px;
       border-radius: 10px;
       background: var(--chip-bg);
       color: var(--chip-ink);
       font-weight: 800;
       display: grid;
       place-items: center;
-      font-size: 0.92rem;
+      font-size: 0.86rem;
+      flex-shrink: 0;
     }
 
     .active-call .num-chip {
@@ -447,16 +641,18 @@
 
     .person-name {
       font-weight: 700;
+      font-size: 0.92rem;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
     .tag {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 4px 8px;
       border-radius: 999px;
+      flex-shrink: 0;
     }
 
     .tag-wait {
@@ -474,43 +670,42 @@
       color: #475569;
     }
 
-    body[data-theme="dark"] .tag-wait {
+    [data-theme="dark"] .tag-wait {
       background: rgba(245, 158, 11, 0.2);
       color: #fcd34d;
     }
 
-    body[data-theme="dark"] .tag-call {
+    [data-theme="dark"] .tag-call {
       background: rgba(16, 185, 129, 0.2);
       color: #6ee7b7;
     }
 
-    body[data-theme="dark"] .tag-done {
-      background: rgba(148, 163, 184, 0.18);
+    [data-theme="dark"] .tag-done {
+      background: rgba(148, 163, 184, 0.2);
       color: #cbd5e1;
     }
 
     .controls-bar {
-      margin-top: 16px;
-      padding-top: 16px;
+      margin-top: 14px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       justify-content: space-between;
     }
 
     .controls-left {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      flex: 1;
     }
 
     .empty {
       text-align: center;
       padding: 32px 12px;
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .toast-wrap {
@@ -530,14 +725,14 @@
       padding: 11px 15px;
       border-radius: 12px;
       font-size: 0.86rem;
-      font-weight: 600;
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+      font-weight: 700;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.22);
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.6);
+      background: var(--modal-backdrop);
       display: none;
       align-items: center;
       justify-content: center;
@@ -553,7 +748,6 @@
       width: 100%;
       max-width: 400px;
       background: var(--card);
-      color: var(--ink);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 22px;
@@ -580,7 +774,7 @@
       display: block;
       font-size: 0.8rem;
       font-weight: 700;
-      color: var(--field-label);
+      color: var(--muted);
       margin-bottom: 5px;
     }
 
@@ -605,11 +799,12 @@
     <div class="header-inner">
       <div class="brand">
         <div class="brand-badge">시련</div>
-        <h1>파티/주간 시련 대기등록 시스템<span class="creator-tag">제작자 : EZ</span></h1>
+        <h1>파티/주간 시련 대기등록 시스템</h1>
+        <span class="creator-badge">제작자 : EZ</span>
       </div>
       <div class="header-actions">
-        <button type="button" class="theme-btn" id="themeToggleBtn" aria-label="디스플레이 모드 전환">
-          <span id="themeToggleText">다크 모드</span>
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-pressed="false">
+          다크 모드 전환
         </button>
         <div class="status-pill" id="syncPill" style="display: none;">
           <span class="status-dot" id="syncDot"></span>
@@ -620,56 +815,272 @@
   </header>
 
   <main class="container">
-    <section class="board" aria-live="polite">
-      <div>
-        <span class="board-label">현재 진행 / 호출</span>
-        <h2 class="board-main" id="boardTitle">진행 중인 시련 없음</h2>
-        <p class="board-sub" id="boardSub">이름을 입력하고 '순서 등록'을 눌러 대기열에 참여하세요.</p>
-      </div>
-      <div class="board-stats">
-        <div class="stat-box">
-          <div class="num" id="waitingCount">0</div>
-          <div class="txt">대기 인원</div>
+    <div class="sets-grid">
+      <!-- 대기열 세트 1 -->
+      <section class="queue-set" aria-label="대기열 1">
+        <div class="set-header-bar">
+          <h2 class="set-title">대기열 1</h2>
+          <span class="set-tag">개별 세트 A</span>
         </div>
-        <div class="stat-box">
-          <div class="num" id="issuedCount">0</div>
-          <div class="txt">발급 번호</div>
-        </div>
-      </div>
-    </section>
 
-    <div class="grid">
-      <section class="card">
-        <h2 class="card-title">순서 등록</h2>
-        <form id="registerForm" class="form-row" autocomplete="off">
-          <input
-            type="text"
-            id="nameInput"
-            maxlength="24"
-            placeholder="이름 또는 파티명을 입력하세요"
-            required
-          />
-          <button type="submit" class="btn-primary" id="registerBtn">순서 등록</button>
-        </form>
-      </section>
-
-      <section class="card" id="myTicketSection" style="display: none;">
-        <h2 class="card-title">내 번호표</h2>
-        <div id="myTicketContainer"></div>
-      </section>
-
-      <section class="card">
-        <h2 class="card-title">
-          <span>대기 명단</span>
-          <span id="listSummary" style="font-size: 0.8rem; color: var(--muted); font-weight: 600;">0명</span>
-        </h2>
-        <ul class="queue-list" id="queueList"></ul>
-
-        <div class="controls-bar">
-          <div class="controls-left">
-            <button type="button" class="btn-accent" id="progressBtn">시련 진행/종료</button>
+        <div class="board" aria-live="polite">
+          <div>
+            <span class="board-label">대기열 1 · 현재 진행 / 호출</span>
+            <h3 class="board-main" id="boardTitle_set1">진행 중인 시련 없음</h3>
+            <p class="board-sub" id="boardSub_set1">이름을 입력하고 '순서 등록'을 눌러 대기열에 참여하세요.</p>
           </div>
-          <button type="button" class="btn-danger" id="resetOpenBtn">전체 초기화</button>
+          <div class="board-stats">
+            <div class="stat-box">
+              <div class="num" id="waitingCount_set1">0</div>
+              <div class="txt">대기 인원</div>
+            </div>
+            <div class="stat-box">
+              <div class="num" id="issuedCount_set1">0</div>
+              <div class="txt">발급 번호</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">순서 등록</h3>
+          <form id="registerForm_set1" class="form-stack" autocomplete="off">
+            <div class="form-row">
+              <input
+                type="text"
+                id="nameInput_set1"
+                maxlength="24"
+                placeholder="대기열 1 이름 또는 파티명 입력"
+                required
+              />
+              <button type="submit" class="btn-primary" id="registerBtn_set1">순서 등록</button>
+            </div>
+            <div class="color-picker-wrap">
+              <span class="color-picker-label">명단 글자 색상</span>
+              <div class="color-options" id="colorOptions_set1" role="group" aria-label="대기열 1 글자 색상 선택"></div>
+            </div>
+          </form>
+        </div>
+
+        <div class="card" id="myTicketSection_set1" style="display: none;">
+          <h3 class="card-title">내 번호표</h3>
+          <div id="myTicketContainer_set1"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">
+            <span>대기 명단</span>
+            <span id="listSummary_set1" style="font-size: 0.78rem; color: var(--muted); font-weight: 600;">0명</span>
+          </h3>
+          <ul class="queue-list" id="queueList_set1"></ul>
+
+          <div class="controls-bar">
+            <div class="controls-left">
+              <button type="button" class="btn-accent" id="startBtn_set1">시련시작</button>
+              <button type="button" class="btn-warning" id="endBtn_set1">시련 종료</button>
+            </div>
+            <button type="button" class="btn-danger" id="resetOpenBtn_set1">전체 초기화</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 대기열 세트 2 -->
+      <section class="queue-set" aria-label="대기열 2">
+        <div class="set-header-bar">
+          <h2 class="set-title">대기열 2</h2>
+          <span class="set-tag">개별 세트 B</span>
+        </div>
+
+        <div class="board" aria-live="polite">
+          <div>
+            <span class="board-label">대기열 2 · 현재 진행 / 호출</span>
+            <h3 class="board-main" id="boardTitle_set2">진행 중인 시련 없음</h3>
+            <p class="board-sub" id="boardSub_set2">이름을 입력하고 '순서 등록'을 눌러 대기열에 참여하세요.</p>
+          </div>
+          <div class="board-stats">
+            <div class="stat-box">
+              <div class="num" id="waitingCount_set2">0</div>
+              <div class="txt">대기 인원</div>
+            </div>
+            <div class="stat-box">
+              <div class="num" id="issuedCount_set2">0</div>
+              <div class="txt">발급 번호</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">순서 등록</h3>
+          <form id="registerForm_set2" class="form-stack" autocomplete="off">
+            <div class="form-row">
+              <input
+                type="text"
+                id="nameInput_set2"
+                maxlength="24"
+                placeholder="대기열 2 이름 또는 파티명 입력"
+                required
+              />
+              <button type="submit" class="btn-primary" id="registerBtn_set2">순서 등록</button>
+            </div>
+            <div class="color-picker-wrap">
+              <span class="color-picker-label">명단 글자 색상</span>
+              <div class="color-options" id="colorOptions_set2" role="group" aria-label="대기열 2 글자 색상 선택"></div>
+            </div>
+          </form>
+        </div>
+
+        <div class="card" id="myTicketSection_set2" style="display: none;">
+          <h3 class="card-title">내 번호표</h3>
+          <div id="myTicketContainer_set2"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">
+            <span>대기 명단</span>
+            <span id="listSummary_set2" style="font-size: 0.78rem; color: var(--muted); font-weight: 600;">0명</span>
+          </h3>
+          <ul class="queue-list" id="queueList_set2"></ul>
+
+          <div class="controls-bar">
+            <div class="controls-left">
+              <button type="button" class="btn-accent" id="startBtn_set2">시련시작</button>
+              <button type="button" class="btn-warning" id="endBtn_set2">시련 종료</button>
+            </div>
+            <button type="button" class="btn-danger" id="resetOpenBtn_set2">전체 초기화</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 대기열 세트 3 -->
+      <section class="queue-set" aria-label="대기열 3">
+        <div class="set-header-bar">
+          <h2 class="set-title">대기열 3</h2>
+          <span class="set-tag">개별 세트 C</span>
+        </div>
+
+        <div class="board" aria-live="polite">
+          <div>
+            <span class="board-label">대기열 3 · 현재 진행 / 호출</span>
+            <h3 class="board-main" id="boardTitle_set3">진행 중인 시련 없음</h3>
+            <p class="board-sub" id="boardSub_set3">이름을 입력하고 '순서 등록'을 눌러 대기열에 참여하세요.</p>
+          </div>
+          <div class="board-stats">
+            <div class="stat-box">
+              <div class="num" id="waitingCount_set3">0</div>
+              <div class="txt">대기 인원</div>
+            </div>
+            <div class="stat-box">
+              <div class="num" id="issuedCount_set3">0</div>
+              <div class="txt">발급 번호</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">순서 등록</h3>
+          <form id="registerForm_set3" class="form-stack" autocomplete="off">
+            <div class="form-row">
+              <input
+                type="text"
+                id="nameInput_set3"
+                maxlength="24"
+                placeholder="대기열 3 이름 또는 파티명 입력"
+                required
+              />
+              <button type="submit" class="btn-primary" id="registerBtn_set3">순서 등록</button>
+            </div>
+            <div class="color-picker-wrap">
+              <span class="color-picker-label">명단 글자 색상</span>
+              <div class="color-options" id="colorOptions_set3" role="group" aria-label="대기열 3 글자 색상 선택"></div>
+            </div>
+          </form>
+        </div>
+
+        <div class="card" id="myTicketSection_set3" style="display: none;">
+          <h3 class="card-title">내 번호표</h3>
+          <div id="myTicketContainer_set3"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">
+            <span>대기 명단</span>
+            <span id="listSummary_set3" style="font-size: 0.78rem; color: var(--muted); font-weight: 600;">0명</span>
+          </h3>
+          <ul class="queue-list" id="queueList_set3"></ul>
+
+          <div class="controls-bar">
+            <div class="controls-left">
+              <button type="button" class="btn-accent" id="startBtn_set3">시련시작</button>
+              <button type="button" class="btn-warning" id="endBtn_set3">시련 종료</button>
+            </div>
+            <button type="button" class="btn-danger" id="resetOpenBtn_set3">전체 초기화</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 대기열 세트 4 -->
+      <section class="queue-set" aria-label="대기열 4">
+        <div class="set-header-bar">
+          <h2 class="set-title">대기열 4</h2>
+          <span class="set-tag">개별 세트 D</span>
+        </div>
+
+        <div class="board" aria-live="polite">
+          <div>
+            <span class="board-label">대기열 4 · 현재 진행 / 호출</span>
+            <h3 class="board-main" id="boardTitle_set4">진행 중인 시련 없음</h3>
+            <p class="board-sub" id="boardSub_set4">이름을 입력하고 '순서 등록'을 눌러 대기열에 참여하세요.</p>
+          </div>
+          <div class="board-stats">
+            <div class="stat-box">
+              <div class="num" id="waitingCount_set4">0</div>
+              <div class="txt">대기 인원</div>
+            </div>
+            <div class="stat-box">
+              <div class="num" id="issuedCount_set4">0</div>
+              <div class="txt">발급 번호</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">순서 등록</h3>
+          <form id="registerForm_set4" class="form-stack" autocomplete="off">
+            <div class="form-row">
+              <input
+                type="text"
+                id="nameInput_set4"
+                maxlength="24"
+                placeholder="대기열 4 이름 또는 파티명 입력"
+                required
+              />
+              <button type="submit" class="btn-primary" id="registerBtn_set4">순서 등록</button>
+            </div>
+            <div class="color-picker-wrap">
+              <span class="color-picker-label">명단 글자 색상</span>
+              <div class="color-options" id="colorOptions_set4" role="group" aria-label="대기열 4 글자 색상 선택"></div>
+            </div>
+          </form>
+        </div>
+
+        <div class="card" id="myTicketSection_set4" style="display: none;">
+          <h3 class="card-title">내 번호표</h3>
+          <div id="myTicketContainer_set4"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">
+            <span>대기 명단</span>
+            <span id="listSummary_set4" style="font-size: 0.78rem; color: var(--muted); font-weight: 600;">0명</span>
+          </h3>
+          <ul class="queue-list" id="queueList_set4"></ul>
+
+          <div class="controls-bar">
+            <div class="controls-left">
+              <button type="button" class="btn-accent" id="startBtn_set4">시련시작</button>
+              <button type="button" class="btn-warning" id="endBtn_set4">시련 종료</button>
+            </div>
+            <button type="button" class="btn-danger" id="resetOpenBtn_set4">전체 초기화</button>
+          </div>
         </div>
       </section>
     </div>
@@ -678,7 +1089,7 @@
   <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
     <div class="modal-card">
       <h2 id="authModalTitle">관리자 인증 및 전체 초기화</h2>
-      <p>전체 대기열을 초기화하려면 관리자 계정 정보를 입력하세요.</p>
+      <p id="authModalDesc">선택한 대기열을 초기화하려면 관리자 계정 정보를 입력하세요.</p>
       <form id="authForm" autocomplete="off">
         <div class="field">
           <label for="adminEmailInput">관리자 계정</label>
@@ -715,11 +1126,38 @@
     (function () {
       "use strict";
 
-      var STORAGE_KEY = "trial_queue_system_state_v1";
+      var STORAGE_KEY = "trial_queue_system_multi_v1";
+      var LEGACY_STORAGE_KEY = "trial_queue_system_state_v1";
+      var THEME_STORAGE_KEY = "trial_queue_display_theme_v1";
       var CLIENT_ID_KEY = "trial_queue_client_id_v1";
-      var THEME_KEY = "trial_queue_display_theme_v1";
       var CHANNEL_NAME = "trial_queue_system_channel_v1";
       var RTDB_QUEUE_PATH = "trial_queue_system/v1";
+
+      var SET_IDS = ["set1", "set2", "set3", "set4"];
+      var SET_LABELS = {
+        set1: "대기열 1",
+        set2: "대기열 2",
+        set3: "대기열 3",
+        set4: "대기열 4"
+      };
+
+      // 7가지 글자 색상 옵션 (기본, 파랑, 초록, 주황, 빨강, 노랑, 보라)
+      var NAME_COLORS = [
+        { key: "default", label: "기본" },
+        { key: "blue", label: "파랑" },
+        { key: "green", label: "초록" },
+        { key: "orange", label: "주황" },
+        { key: "red", label: "빨강" },
+        { key: "yellow", label: "노랑" },
+        { key: "purple", label: "보라" }
+      ];
+
+      var selectedColorBySet = {
+        set1: "default",
+        set2: "default",
+        set3: "default",
+        set4: "default"
+      };
 
       var FIREBASE_RTDB_CONFIG = {
         apiKey: "AIzaSyC47h_gxrPzTpoOaT_04AivmjxPtYtHhjc",
@@ -731,44 +1169,11 @@
         appId: "1:1086805021382:web:3fb12d9ccabb2659f9fdc7"
       };
 
-      function getSavedTheme() {
-        try {
-          var saved = window.localStorage.getItem(THEME_KEY);
-          if (saved === "dark" || saved === "light") {
-            return saved;
-          }
-        } catch (_err) {
-          // 저장소 접근 제한 시 기본 라이트 모드 사용
-        }
-        return "light";
-      }
-
-      function applyTheme(theme) {
-        var mode = theme === "dark" ? "dark" : "light";
-        if (mode === "dark") {
-          document.body.setAttribute("data-theme", "dark");
-        } else {
-          document.body.removeAttribute("data-theme");
-        }
-        try {
-          window.localStorage.setItem(THEME_KEY, mode);
-        } catch (_err) {
-          // 무시
-        }
-        var btnText = document.getElementById("themeToggleText");
-        if (btnText) {
-          btnText.textContent = mode === "dark" ? "라이트 모드" : "다크 모드";
-        }
-      }
-
-      applyTheme(getSavedTheme());
-
-      var themeToggleBtn = document.getElementById("themeToggleBtn");
-      if (themeToggleBtn) {
-        themeToggleBtn.addEventListener("click", function () {
-          var isDark = document.body.getAttribute("data-theme") === "dark";
-          applyTheme(isDark ? "light" : "dark");
+      function normalizeColorKey(colorKey) {
+        var found = NAME_COLORS.find(function (c) {
+          return c.key === colorKey;
         });
+        return found ? found.key : "default";
       }
 
       function computeDualHash32(str) {
@@ -813,11 +1218,62 @@
         }
       }
 
+      function applyDisplayTheme(theme) {
+        var targetTheme = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", targetTheme);
+        var btn = document.getElementById("themeToggleBtn");
+        if (btn) {
+          var isDark = targetTheme === "dark";
+          btn.textContent = isDark ? "라이트 모드 전환" : "다크 모드 전환";
+          btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+        }
+        try {
+          window.localStorage.setItem(THEME_STORAGE_KEY, targetTheme);
+        } catch (_err) {
+          // 스토리지 제한 환경 무시
+        }
+      }
+
+      function initDisplayTheme() {
+        var saved = "light";
+        try {
+          var stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+          if (stored === "dark" || stored === "light") {
+            saved = stored;
+          }
+        } catch (_err) {
+          saved = "light";
+        }
+        applyDisplayTheme(saved);
+      }
+
+      function toggleDisplayTheme() {
+        var current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        applyDisplayTheme(current === "dark" ? "light" : "dark");
+      }
+
       var clientId = getClientId();
-      var memoryState = { lastNumber: 0, entries: [] };
+
+      function createEmptySingleQueue() {
+        return { lastNumber: 0, entries: [] };
+      }
+
+      function createEmptyMultiState() {
+        return {
+          sets: {
+            set1: createEmptySingleQueue(),
+            set2: createEmptySingleQueue(),
+            set3: createEmptySingleQueue(),
+            set4: createEmptySingleQueue()
+          }
+        };
+      }
+
+      var memoryState = createEmptyMultiState();
       var channel = null;
       var rtdbRef = null;
       var remoteSyncReady = false;
+      var pendingResetSetId = null;
 
       try {
         if (typeof window.BroadcastChannel === "function") {
@@ -832,9 +1288,9 @@
         channel = null;
       }
 
-      function normalizeState(raw) {
+      function normalizeSingleQueue(raw) {
         if (!raw || typeof raw !== "object") {
-          return { lastNumber: 0, entries: [] };
+          return createEmptySingleQueue();
         }
         var entries = Array.isArray(raw.entries)
           ? raw.entries
@@ -848,6 +1304,7 @@
                   id: item.id,
                   number: Number.isFinite(Number(item.number)) ? Number(item.number) : 0,
                   name: item.name,
+                  color: normalizeColorKey(item.color),
                   ownerId: typeof item.ownerId === "string" ? item.ownerId : "",
                   status: status,
                   createdAt: Number.isFinite(Number(item.createdAt)) ? Number(item.createdAt) : Date.now()
@@ -864,27 +1321,57 @@
         return { lastNumber: lastNumber, entries: entries };
       }
 
+      function normalizeMultiState(raw) {
+        if (!raw || typeof raw !== "object") {
+          return createEmptyMultiState();
+        }
+        if (raw.sets && typeof raw.sets === "object") {
+          return {
+            sets: {
+              set1: normalizeSingleQueue(raw.sets.set1),
+              set2: normalizeSingleQueue(raw.sets.set2),
+              set3: normalizeSingleQueue(raw.sets.set3),
+              set4: normalizeSingleQueue(raw.sets.set4)
+            }
+          };
+        }
+        if (Array.isArray(raw.entries) || typeof raw.lastNumber !== "undefined") {
+          return {
+            sets: {
+              set1: normalizeSingleQueue(raw),
+              set2: createEmptySingleQueue(),
+              set3: createEmptySingleQueue(),
+              set4: createEmptySingleQueue()
+            }
+          };
+        }
+        return createEmptyMultiState();
+      }
+
       function loadState() {
         try {
           var rawStr = window.localStorage.getItem(STORAGE_KEY);
           if (!rawStr) {
-            return normalizeState(memoryState);
+            var legacyStr = window.localStorage.getItem(LEGACY_STORAGE_KEY);
+            if (legacyStr) {
+              memoryState = normalizeMultiState(JSON.parse(legacyStr));
+              return memoryState;
+            }
+            return normalizeMultiState(memoryState);
           }
-          var parsed = JSON.parse(rawStr);
-          memoryState = normalizeState(parsed);
+          memoryState = normalizeMultiState(JSON.parse(rawStr));
           return memoryState;
         } catch (_err) {
-          return normalizeState(memoryState);
+          return normalizeMultiState(memoryState);
         }
       }
 
-      function persistLocalAndNotify(nextState, notifyBroadcast) {
-        var clean = normalizeState(nextState);
-        memoryState = clean;
+      function persistLocalAndNotify(cleanState, notifyBroadcast) {
+        memoryState = cleanState;
         try {
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanState));
         } catch (_err) {
-          // 스토리지 제한 환경에서는 메모리 상태로 안전하게 동작
+          // 스토리지 제한 환경 무시
         }
         if (notifyBroadcast !== false && channel) {
           try {
@@ -896,96 +1383,50 @@
         render();
       }
 
-      function saveState(nextState, notifyBroadcast) {
-        var clean = normalizeState(nextState);
-        persistLocalAndNotify(clean, notifyBroadcast);
-        if (rtdbRef) {
-          try {
-            rtdbRef.set(clean).catch(function (err) {
-              console.error("Realtime Database 동기화 오류:", err);
-            });
-          } catch (err) {
-            console.error("Realtime Database 쓰기 오류:", err);
-          }
-        }
-      }
+      function runStateTransaction(mutatorFn, toastMessage) {
+        var fallbackCurrent = loadState();
+        var fallbackNext = normalizeMultiState(mutatorFn(normalizeMultiState(fallbackCurrent)));
 
-      function runStateTransaction(updaterFn, onComplete) {
         if (!rtdbRef || typeof rtdbRef.transaction !== "function") {
-          var currentLocal = loadState();
-          var resultLocal = updaterFn(normalizeState(currentLocal));
-          if (!resultLocal || !resultLocal.state) {
-            if (typeof onComplete === "function") {
-              onComplete({ committed: false, state: currentLocal, meta: null });
-            }
-            return;
-          }
-          var cleanLocal = normalizeState(resultLocal.state);
-          persistLocalAndNotify(cleanLocal, true);
-          if (typeof onComplete === "function") {
-            onComplete({ committed: true, state: cleanLocal, meta: resultLocal.meta || null });
-          }
-          return;
+          persistLocalAndNotify(fallbackNext, true);
+          if (toastMessage) showToast(toastMessage);
+          return Promise.resolve(fallbackNext);
         }
 
-        var latestMeta = null;
-        var latestClean = null;
-        var abortedByUpdater = false;
-
-        try {
-          rtdbRef.transaction(
-            function (currentData) {
-              abortedByUpdater = false;
-              latestMeta = null;
-              var base = currentData && typeof currentData === "object"
-                ? normalizeState(currentData)
-                : normalizeState(loadState());
-              var outcome = updaterFn(base);
-              if (!outcome || !outcome.state) {
-                abortedByUpdater = true;
-                return;
-              }
-              latestClean = normalizeState(outcome.state);
-              latestMeta = outcome.meta || null;
-              return latestClean;
-            },
-            function (error, committed, snapshot) {
-              if (error) {
-                console.error("트랜잭션 처리 오류:", error);
-                showToast("동기화 중 오류가 발생했습니다. 다시 시도해 주세요.");
-                if (typeof onComplete === "function") {
-                  onComplete({ committed: false, state: loadState(), meta: null, error: error });
+        return new Promise(function (resolve) {
+          var committedState = fallbackNext;
+          try {
+            rtdbRef.transaction(
+              function (currentData) {
+                var base = currentData && typeof currentData === "object"
+                  ? normalizeMultiState(currentData)
+                  : loadState();
+                return normalizeMultiState(mutatorFn(base));
+              },
+              function (error, committed, snapshot) {
+                if (error) {
+                  console.error("트랜잭션 실행 오류:", error);
+                  persistLocalAndNotify(fallbackNext, true);
+                  if (toastMessage) showToast(toastMessage);
+                  resolve(fallbackNext);
+                  return;
                 }
-                return;
-              }
-              if (!committed) {
-                if (typeof onComplete === "function") {
-                  onComplete({
-                    committed: false,
-                    state: loadState(),
-                    meta: latestMeta,
-                    aborted: abortedByUpdater
-                  });
+                if (committed && snapshot && snapshot.val()) {
+                  committedState = normalizeMultiState(snapshot.val());
                 }
-                return;
-              }
-              var finalState = snapshot && snapshot.val()
-                ? normalizeState(snapshot.val())
-                : latestClean || normalizeState(loadState());
-              persistLocalAndNotify(finalState, true);
-              if (typeof onComplete === "function") {
-                onComplete({ committed: true, state: finalState, meta: latestMeta });
-              }
-            },
-            false
-          );
-        } catch (err) {
-          console.error("트랜잭션 호출 예외:", err);
-          showToast("동기화 중 오류가 발생했습니다. 다시 시도해 주세요.");
-          if (typeof onComplete === "function") {
-            onComplete({ committed: false, state: loadState(), meta: null, error: err });
+                persistLocalAndNotify(committedState, true);
+                if (toastMessage) showToast(toastMessage);
+                resolve(committedState);
+              },
+              false
+            );
+          } catch (txErr) {
+            console.error("트랜잭션 호출 예외:", txErr);
+            persistLocalAndNotify(fallbackNext, true);
+            if (toastMessage) showToast(toastMessage);
+            resolve(fallbackNext);
           }
-        }
+        });
       }
 
       function showToast(msg) {
@@ -1081,7 +1522,7 @@
               function (snapshot) {
                 var val = snapshot.val();
                 if (val && typeof val === "object") {
-                  var normalized = normalizeState(val);
+                  var normalized = normalizeMultiState(val);
                   memoryState = normalized;
                   try {
                     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
@@ -1094,7 +1535,11 @@
                   render();
                 } else if (!remoteSyncReady) {
                   var localCurrent = loadState();
-                  if (localCurrent.entries.length > 0 || localCurrent.lastNumber > 0) {
+                  var hasData = SET_IDS.some(function (id) {
+                    var s = localCurrent.sets[id];
+                    return s && (s.entries.length > 0 || s.lastNumber > 0);
+                  });
+                  if (hasData) {
                     rtdbRef.set(localCurrent);
                   }
                   remoteSyncReady = true;
@@ -1119,158 +1564,226 @@
           });
       }
 
-      function registerEntry(name) {
+      function renderColorPickers() {
+        SET_IDS.forEach(function (setId) {
+          var container = document.getElementById("colorOptions_" + setId);
+          if (!container) return;
+          var currentColor = normalizeColorKey(selectedColorBySet[setId]);
+          container.innerHTML = "";
+
+          NAME_COLORS.forEach(function (colorOpt) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "color-chip-btn" + (currentColor === colorOpt.key ? " active" : "");
+            btn.setAttribute("aria-pressed", currentColor === colorOpt.key ? "true" : "false");
+
+            var swatch = document.createElement("span");
+            swatch.className = "color-swatch swatch-" + colorOpt.key;
+
+            var label = document.createElement("span");
+            label.textContent = colorOpt.label;
+
+            btn.appendChild(swatch);
+            btn.appendChild(label);
+
+            btn.addEventListener("click", function () {
+              selectedColorBySet[setId] = colorOpt.key;
+              renderColorPickers();
+            });
+
+            container.appendChild(btn);
+          });
+        });
+      }
+
+      function registerEntry(setId, name, colorKey) {
         var trimmed = String(name || "").trim();
         if (!trimmed) {
           showToast("이름 또는 파티명을 입력해 주세요.");
           return;
         }
-        runStateTransaction(
-          function (current) {
-            var nextNum = (current.lastNumber || 0) + 1;
-            var entry = {
-              id: "t_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7),
-              number: nextNum,
-              name: trimmed,
-              ownerId: clientId,
-              status: "waiting",
-              createdAt: Date.now()
-            };
-            return {
-              state: {
-                lastNumber: nextNum,
-                entries: current.entries.concat(entry)
-              },
-              meta: { assignedNumber: nextNum }
-            };
-          },
-          function (result) {
-            if (result.committed && result.meta && result.meta.assignedNumber) {
-              showToast(result.meta.assignedNumber + "번으로 등록되었습니다.");
-            }
-          }
-        );
+        var chosenColor = normalizeColorKey(colorKey || selectedColorBySet[setId]);
+        var issuedNumber = 0;
+
+        runStateTransaction(function (state) {
+          var targetSet = normalizeSingleQueue(state.sets[setId]);
+          var nextNum = (targetSet.lastNumber || 0) + 1;
+          issuedNumber = nextNum;
+
+          var entry = {
+            id: "t_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7),
+            number: nextNum,
+            name: trimmed,
+            color: chosenColor,
+            ownerId: clientId,
+            status: "waiting",
+            createdAt: Date.now()
+          };
+
+          var nextSets = Object.assign({}, state.sets);
+          nextSets[setId] = {
+            lastNumber: nextNum,
+            entries: targetSet.entries.concat(entry)
+          };
+          return { sets: nextSets };
+        }, SET_LABELS[setId] + " · " + (issuedNumber || "") + "번으로 등록되었습니다.");
       }
 
-      function cancelMyEntry(entryId) {
-        runStateTransaction(
-          function (current) {
-            var target = current.entries.find(function (e) {
-              return e.id === entryId && e.ownerId === clientId;
-            });
-            if (!target) {
-              return { state: null, meta: { reason: "not_found" } };
-            }
-            if (target.status === "done") {
-              return { state: null, meta: { reason: "already_done" } };
-            }
-            var filtered = current.entries.filter(function (e) {
-              return e.id !== entryId;
-            });
-            return {
-              state: {
-                lastNumber: current.lastNumber,
-                entries: filtered
-              },
-              meta: { reason: "ok", number: target.number }
-            };
-          },
-          function (result) {
-            if (!result.committed) {
-              var reason = result.meta && result.meta.reason;
-              if (reason === "already_done") {
-                showToast("이미 완료된 순번입니다.");
-              } else if (reason === "not_found") {
-                showToast("취소할 수 있는 번호표가 없습니다.");
-              }
-              return;
-            }
-            if (result.meta && result.meta.number) {
-              showToast(result.meta.number + "번 대기를 취소했습니다.");
-            }
-          }
-        );
+      function cancelMyEntry(setId, entryId) {
+        var current = loadState();
+        var targetSet = normalizeSingleQueue(current.sets[setId]);
+        var target = targetSet.entries.find(function (e) {
+          return e.id === entryId && e.ownerId === clientId;
+        });
+        if (!target) {
+          showToast("취소할 수 있는 번호표가 없습니다.");
+          return;
+        }
+        if (target.status === "done") {
+          showToast("이미 완료된 순번입니다.");
+          return;
+        }
+
+        var feedbackMsg = SET_LABELS[setId] + " · " + target.number + "번 대기를 취소했습니다.";
+
+        runStateTransaction(function (state) {
+          var curSet = normalizeSingleQueue(state.sets[setId]);
+          var filtered = curSet.entries.filter(function (e) {
+            return e.id !== entryId;
+          });
+          var nextSets = Object.assign({}, state.sets);
+          nextSets[setId] = {
+            lastNumber: curSet.lastNumber,
+            entries: filtered
+          };
+          return { sets: nextSets };
+        }, feedbackMsg);
       }
 
-      function progressTrial() {
-        runStateTransaction(
-          function (current) {
-            var sorted = current.entries.slice().sort(function (a, b) {
-              return a.number - b.number;
-            });
-            var activeEntry = sorted.find(function (e) {
-              return e.status === "active";
-            });
-            var nextWaiting = sorted.find(function (e) {
-              return e.status === "waiting";
-            });
+      function startTrial(setId) {
+        var current = loadState();
+        var targetSet = normalizeSingleQueue(current.sets[setId]);
+        var sorted = targetSet.entries.slice().sort(function (a, b) {
+          return a.number - b.number;
+        });
+        var activeEntry = sorted.find(function (e) {
+          return e.status === "active";
+        });
+        var nextWaiting = sorted.find(function (e) {
+          return e.status === "waiting";
+        });
 
-            if (!activeEntry && !nextWaiting) {
-              return { state: null, meta: { reason: "no_target" } };
-            }
+        if (activeEntry) {
+          showToast(SET_LABELS[setId] + " · 이미 " + activeEntry.number + "번(" + activeEntry.name + ") 시련이 진행 중입니다.");
+          return;
+        }
+        if (!nextWaiting) {
+          showToast(SET_LABELS[setId] + "에 진행할 대기자가 없습니다.");
+          return;
+        }
 
-            var nextEntries = sorted.map(function (item) {
-              if (activeEntry && item.id === activeEntry.id) {
-                return Object.assign({}, item, { status: "done" });
-              }
-              if (nextWaiting && item.id === nextWaiting.id) {
-                return Object.assign({}, item, { status: "active" });
-              }
-              return item;
-            });
+        var feedbackMsg = SET_LABELS[setId] + " · " + nextWaiting.number + "번(" + nextWaiting.name + ") 시련을 시작합니다.";
 
-            return {
-              state: {
-                lastNumber: current.lastNumber,
-                entries: nextEntries
-              },
-              meta: {
-                reason: "ok",
-                nextWaiting: nextWaiting || null,
-                activeEntry: activeEntry || null
-              }
-            };
-          },
-          function (result) {
-            if (!result.committed) {
-              if (result.meta && result.meta.reason === "no_target") {
-                showToast("진행하거나 호출할 대기자가 없습니다.");
-              }
-              return;
-            }
-            var meta = result.meta || {};
-            if (meta.nextWaiting) {
-              showToast(meta.nextWaiting.number + "번(" + meta.nextWaiting.name + ") 시련을 진행합니다.");
-            } else if (meta.activeEntry) {
-              showToast(meta.activeEntry.number + "번(" + meta.activeEntry.name + ") 시련을 종료했습니다.");
-            }
+        runStateTransaction(function (state) {
+          var curSet = normalizeSingleQueue(state.sets[setId]);
+          var curSorted = curSet.entries.slice().sort(function (a, b) {
+            return a.number - b.number;
+          });
+          var curActive = curSorted.find(function (e) {
+            return e.status === "active";
+          });
+          var curWaiting = curSorted.find(function (e) {
+            return e.status === "waiting";
+          });
+
+          if (curActive || !curWaiting) {
+            return state;
           }
-        );
+
+          var nextEntries = curSorted.map(function (item) {
+            if (item.id === curWaiting.id) {
+              return Object.assign({}, item, { status: "active" });
+            }
+            return item;
+          });
+
+          var nextSets = Object.assign({}, state.sets);
+          nextSets[setId] = {
+            lastNumber: curSet.lastNumber,
+            entries: nextEntries
+          };
+          return { sets: nextSets };
+        }, feedbackMsg);
       }
 
-      function performFullReset() {
-        runStateTransaction(
-          function () {
-            return {
-              state: { lastNumber: 0, entries: [] },
-              meta: { reason: "reset" }
-            };
-          },
-          function (result) {
-            if (result.committed) {
-              showToast("전체 순번이 초기화되었습니다.");
-            }
+      function endTrial(setId) {
+        var current = loadState();
+        var targetSet = normalizeSingleQueue(current.sets[setId]);
+        var sorted = targetSet.entries.slice().sort(function (a, b) {
+          return a.number - b.number;
+        });
+        var activeEntry = sorted.find(function (e) {
+          return e.status === "active";
+        });
+
+        if (!activeEntry) {
+          showToast(SET_LABELS[setId] + "에 진행 중인 시련이 없습니다.");
+          return;
+        }
+
+        var feedbackMsg = SET_LABELS[setId] + " · " + activeEntry.number + "번(" + activeEntry.name + ") 시련을 종료했습니다.";
+
+        runStateTransaction(function (state) {
+          var curSet = normalizeSingleQueue(state.sets[setId]);
+          var curSorted = curSet.entries.slice().sort(function (a, b) {
+            return a.number - b.number;
+          });
+          var curActive = curSorted.find(function (e) {
+            return e.status === "active";
+          });
+
+          if (!curActive) {
+            return state;
           }
-        );
+
+          var nextEntries = curSorted.map(function (item) {
+            if (item.id === curActive.id) {
+              return Object.assign({}, item, { status: "done" });
+            }
+            return item;
+          });
+
+          var nextSets = Object.assign({}, state.sets);
+          nextSets[setId] = {
+            lastNumber: curSet.lastNumber,
+            entries: nextEntries
+          };
+          return { sets: nextSets };
+        }, feedbackMsg);
+      }
+
+      function performSetReset(setId) {
+        var targetSetId = SET_IDS.indexOf(setId) !== -1 ? setId : "set1";
+        runStateTransaction(function (state) {
+          var nextSets = Object.assign({}, state.sets);
+          nextSets[targetSetId] = createEmptySingleQueue();
+          return { sets: nextSets };
+        }, SET_LABELS[targetSetId] + " 전체 순번이 초기화되었습니다.");
       }
 
       var authModal = document.getElementById("authModal");
+      var authModalDesc = document.getElementById("authModalDesc");
       var authForm = document.getElementById("authForm");
       var adminEmailInput = document.getElementById("adminEmailInput");
       var adminPasswordInput = document.getElementById("adminPasswordInput");
       var authErrorMsg = document.getElementById("authErrorMsg");
 
-      function openAuthModal() {
+      function openAuthModal(setId) {
+        pendingResetSetId = setId;
+        if (authModalDesc) {
+          authModalDesc.textContent =
+            "[" + SET_LABELS[setId] + "] 대기열을 초기화하려면 관리자 계정 정보를 입력하세요.";
+        }
         adminEmailInput.value = "";
         adminPasswordInput.value = "";
         authErrorMsg.textContent = "";
@@ -1281,52 +1794,79 @@
       }
 
       function closeAuthModal() {
+        pendingResetSetId = null;
         adminEmailInput.value = "";
         adminPasswordInput.value = "";
         authErrorMsg.textContent = "";
         authModal.classList.remove("open");
       }
 
-      document.getElementById("resetOpenBtn").addEventListener("click", openAuthModal);
-      document.getElementById("authCancelBtn").addEventListener("click", closeAuthModal);
-
-      authModal.addEventListener("click", function (ev) {
-        if (ev.target === authModal) {
-          closeAuthModal();
+      function bindClick(id, handler) {
+        var el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("click", handler);
         }
+      }
+
+      bindClick("themeToggleBtn", toggleDisplayTheme);
+      bindClick("resetOpenBtn_set1", function () {
+        openAuthModal("set1");
       });
+      bindClick("resetOpenBtn_set2", function () {
+        openAuthModal("set2");
+      });
+      bindClick("resetOpenBtn_set3", function () {
+        openAuthModal("set3");
+      });
+      bindClick("resetOpenBtn_set4", function () {
+        openAuthModal("set4");
+      });
+      bindClick("authCancelBtn", closeAuthModal);
 
-      authForm.addEventListener("submit", function (ev) {
-        ev.preventDefault();
-        var emailVal = adminEmailInput.value.trim();
-        var passVal = adminPasswordInput.value;
-        var submitBtn = document.getElementById("authSubmitBtn");
-
-        if (!emailVal || !passVal) {
-          authErrorMsg.textContent = "관리자 이메일과 비밀번호를 모두 입력하세요.";
-          return;
-        }
-
-        if (submitBtn) submitBtn.disabled = true;
-        authErrorMsg.textContent = "계정 정보를 확인하는 중...";
-
-        verifyAdminCredentials(emailVal, passVal)
-          .then(function (isValid) {
-            if (!isValid) {
-              authErrorMsg.textContent = "관리자 이메일 또는 비밀번호가 일치하지 않습니다.";
-              return;
-            }
+      if (authModal) {
+        authModal.addEventListener("click", function (ev) {
+          if (ev.target === authModal) {
             closeAuthModal();
-            performFullReset();
-          })
-          .finally(function () {
-            if (submitBtn) submitBtn.disabled = false;
-          });
-      });
+          }
+        });
+      }
 
-      function render() {
-        var state = loadState();
-        var sorted = state.entries.slice().sort(function (a, b) {
+      if (authForm) {
+        authForm.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var emailVal = adminEmailInput.value.trim();
+          var passVal = adminPasswordInput.value;
+          var submitBtn = document.getElementById("authSubmitBtn");
+          var targetSet = pendingResetSetId;
+
+          if (!emailVal || !passVal) {
+            authErrorMsg.textContent = "관리자 이메일과 비밀번호를 모두 입력하세요.";
+            return;
+          }
+
+          if (submitBtn) submitBtn.disabled = true;
+          authErrorMsg.textContent = "계정 정보를 확인하는 중...";
+
+          verifyAdminCredentials(emailVal, passVal)
+            .then(function (isValid) {
+              if (!isValid) {
+                authErrorMsg.textContent = "관리자 이메일 또는 비밀번호가 일치하지 않습니다.";
+                return;
+              }
+              closeAuthModal();
+              if (targetSet) {
+                performSetReset(targetSet);
+              }
+            })
+            .finally(function () {
+              if (submitBtn) submitBtn.disabled = false;
+            });
+        });
+      }
+
+      function renderSingleSet(setId, singleState) {
+        var cleanSet = normalizeSingleQueue(singleState);
+        var sorted = cleanSet.entries.slice().sort(function (a, b) {
           return a.number - b.number;
         });
 
@@ -1337,93 +1877,98 @@
           return e.status === "waiting";
         });
 
-        var boardTitle = document.getElementById("boardTitle");
-        var boardSub = document.getElementById("boardSub");
-        var waitingCountEl = document.getElementById("waitingCount");
-        var issuedCountEl = document.getElementById("issuedCount");
+        var boardTitle = document.getElementById("boardTitle_" + setId);
+        var boardSub = document.getElementById("boardSub_" + setId);
+        var waitingCountEl = document.getElementById("waitingCount_" + setId);
+        var issuedCountEl = document.getElementById("issuedCount_" + setId);
 
-        waitingCountEl.textContent = String(waitingEntries.length);
-        issuedCountEl.textContent = String(state.lastNumber || 0);
+        if (waitingCountEl) waitingCountEl.textContent = String(waitingEntries.length);
+        if (issuedCountEl) issuedCountEl.textContent = String(cleanSet.lastNumber || 0);
 
-        if (activeEntry) {
-          boardTitle.textContent = activeEntry.number + "번 · " + activeEntry.name;
-          boardSub.textContent =
-            waitingEntries.length > 0
-              ? "시련 진행 중 · 다음 대기 " + waitingEntries.length + "명"
-              : "시련 진행 중 · 남은 대기자 없음";
-        } else {
-          boardTitle.textContent = "진행 중인 시련 없음";
-          boardSub.textContent =
-            waitingEntries.length > 0
-              ? "대기 " + waitingEntries.length + "명이 준비 중입니다. '시련 진행/종료'를 눌러 시작하세요."
-              : "이름을 입력하고 '순서 등록'을 눌러 대기열에 참여하세요.";
+        if (boardTitle && boardSub) {
+          if (activeEntry) {
+            boardTitle.textContent = activeEntry.number + "번 · " + activeEntry.name;
+            boardSub.textContent =
+              waitingEntries.length > 0
+                ? "시련 진행 중 · 다음 대기 " + waitingEntries.length + "명"
+                : "시련 진행 중 · 남은 대기자 없음";
+          } else {
+            boardTitle.textContent = "진행 중인 시련 없음";
+            boardSub.textContent =
+              waitingEntries.length > 0
+                ? "대기 " + waitingEntries.length + "명이 준비 중입니다. '시련시작'을 눌러 시작하세요."
+                : "이름을 입력하고 '순서 등록'을 눌러 대기열에 참여하세요.";
+          }
         }
 
-        var mySection = document.getElementById("myTicketSection");
-        var myContainer = document.getElementById("myTicketContainer");
+        var mySection = document.getElementById("myTicketSection_" + setId);
+        var myContainer = document.getElementById("myTicketContainer_" + setId);
         var myActiveList = sorted.filter(function (e) {
           return e.ownerId === clientId && e.status !== "done";
         });
 
-        if (myActiveList.length === 0) {
-          mySection.style.display = "none";
-          myContainer.innerHTML = "";
-        } else {
-          mySection.style.display = "block";
-          myContainer.innerHTML = "";
-          myActiveList.forEach(function (ticket) {
-            var aheadCount = waitingEntries.filter(function (w) {
-              return w.number < ticket.number;
-            }).length;
+        if (mySection && myContainer) {
+          if (myActiveList.length === 0) {
+            mySection.style.display = "none";
+            myContainer.innerHTML = "";
+          } else {
+            mySection.style.display = "block";
+            myContainer.innerHTML = "";
+            myActiveList.forEach(function (ticket) {
+              var aheadCount = waitingEntries.filter(function (w) {
+                return w.number < ticket.number;
+              }).length;
 
-            var box = document.createElement("div");
-            box.className = "my-ticket";
+              var box = document.createElement("div");
+              box.className = "my-ticket";
 
-            var top = document.createElement("div");
-            top.className = "my-ticket-top";
+              var top = document.createElement("div");
+              top.className = "my-ticket-top";
 
-            var left = document.createElement("div");
-            var numDiv = document.createElement("div");
-            numDiv.className = "ticket-num";
-            numDiv.textContent = ticket.number + "번";
+              var left = document.createElement("div");
+              var numDiv = document.createElement("div");
+              numDiv.className = "ticket-num";
+              numDiv.textContent = ticket.number + "번";
 
-            var nameDiv = document.createElement("div");
-            nameDiv.style.fontWeight = "700";
-            nameDiv.textContent = ticket.name;
+              var nameDiv = document.createElement("div");
+              nameDiv.className = "ticket-name name-color-" + normalizeColorKey(ticket.color);
+              nameDiv.textContent = ticket.name;
 
-            var waitInfo = document.createElement("div");
-            waitInfo.style.fontSize = "0.84rem";
-            waitInfo.style.color = "var(--muted)";
-            waitInfo.style.marginTop = "4px";
-            if (ticket.status === "active") {
-              waitInfo.textContent = "현재 시련 진행/호출 중입니다!";
-            } else {
-              waitInfo.textContent = "내 앞 대기 인원: " + aheadCount + "명";
-            }
+              var waitInfo = document.createElement("div");
+              waitInfo.className = "ticket-sub";
+              if (ticket.status === "active") {
+                waitInfo.textContent = "현재 시련 진행/호출 중입니다!";
+              } else {
+                waitInfo.textContent = "내 앞 대기 인원: " + aheadCount + "명";
+              }
 
-            left.appendChild(numDiv);
-            left.appendChild(nameDiv);
-            left.appendChild(waitInfo);
+              left.appendChild(numDiv);
+              left.appendChild(nameDiv);
+              left.appendChild(waitInfo);
 
-            var cancelBtn = document.createElement("button");
-            cancelBtn.type = "button";
-            cancelBtn.className = "btn-ghost btn-sm";
-            cancelBtn.textContent = "취소";
-            cancelBtn.addEventListener("click", function () {
-              cancelMyEntry(ticket.id);
+              var cancelBtn = document.createElement("button");
+              cancelBtn.type = "button";
+              cancelBtn.className = "btn-ghost btn-sm";
+              cancelBtn.textContent = "취소";
+              cancelBtn.addEventListener("click", function () {
+                cancelMyEntry(setId, ticket.id);
+              });
+
+              top.appendChild(left);
+              top.appendChild(cancelBtn);
+              box.appendChild(top);
+              myContainer.appendChild(box);
             });
-
-            top.appendChild(left);
-            top.appendChild(cancelBtn);
-            box.appendChild(top);
-            myContainer.appendChild(box);
-          });
+          }
         }
 
-        var listEl = document.getElementById("queueList");
-        var summaryEl = document.getElementById("listSummary");
-        summaryEl.textContent = "대기 " + waitingEntries.length + "명 / 전체 " + sorted.length + "건";
+        var listEl = document.getElementById("queueList_" + setId);
+        var summaryEl = document.getElementById("listSummary_" + setId);
+        if (summaryEl) {
+          summaryEl.textContent = "대기 " + waitingEntries.length + "명 / 전체 " + sorted.length + "건";
+        }
 
+        if (!listEl) return;
         listEl.innerHTML = "";
         if (sorted.length === 0) {
           var empty = document.createElement("li");
@@ -1447,7 +1992,7 @@
           chip.textContent = item.number + "번";
 
           var nameSpan = document.createElement("span");
-          nameSpan.className = "person-name";
+          nameSpan.className = "person-name name-color-" + normalizeColorKey(item.color);
           nameSpan.textContent = item.name;
 
           left.appendChild(chip);
@@ -1472,24 +2017,51 @@
         });
       }
 
-      document.getElementById("registerForm").addEventListener("submit", function (ev) {
-        ev.preventDefault();
-        var input = document.getElementById("nameInput");
-        var val = input.value;
-        input.value = "";
-        registerEntry(val);
-        input.focus();
-      });
+      function render() {
+        var state = loadState();
+        renderSingleSet("set1", state.sets.set1);
+        renderSingleSet("set2", state.sets.set2);
+        renderSingleSet("set3", state.sets.set3);
+        renderSingleSet("set4", state.sets.set4);
+      }
 
-      document.getElementById("progressBtn").addEventListener("click", progressTrial);
+      function bindSetEvents(setId) {
+        var form = document.getElementById("registerForm_" + setId);
+        if (form) {
+          form.addEventListener("submit", function (ev) {
+            ev.preventDefault();
+            var input = document.getElementById("nameInput_" + setId);
+            if (!input) return;
+            var val = input.value;
+            input.value = "";
+            registerEntry(setId, val, selectedColorBySet[setId]);
+            input.focus();
+          });
+        }
+        bindClick("startBtn_" + setId, function () {
+          startTrial(setId);
+        });
+        bindClick("endBtn_" + setId, function () {
+          endTrial(setId);
+        });
+      }
+
+      bindSetEvents("set1");
+      bindSetEvents("set2");
+      bindSetEvents("set3");
+      bindSetEvents("set4");
 
       window.addEventListener("storage", function (ev) {
-        if (ev.key === STORAGE_KEY) {
+        if (ev.key === STORAGE_KEY || ev.key === LEGACY_STORAGE_KEY) {
           render();
+        } else if (ev.key === THEME_STORAGE_KEY && (ev.newValue === "dark" || ev.newValue === "light")) {
+          applyDisplayTheme(ev.newValue);
         }
       });
 
       try {
+        initDisplayTheme();
+        renderColorPickers();
         initFirebaseRealtimeSync();
         render();
       } catch (err) {
