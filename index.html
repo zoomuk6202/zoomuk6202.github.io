@@ -165,6 +165,20 @@
       line-height: 1.1;
     }
 
+    .grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .grid {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+    }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -287,6 +301,10 @@
       border: 1.5px solid #93c5fd;
       border-radius: 14px;
       padding: 16px;
+    }
+
+    .my-ticket + .my-ticket {
+      margin-top: 10px;
     }
 
     .my-ticket-top {
@@ -550,22 +568,22 @@
           <h2 class="card-title">내 번호표</h2>
           <div id="myTicketContainer"></div>
         </section>
-      </div>
 
-      <section class="card">
-        <h2 class="card-title">
-          <span>대기 명단</span>
-          <span id="listSummary" style="font-size: 0.8rem; color: var(--muted); font-weight: 600;">0명</span>
-        </h2>
-        <ul class="queue-list" id="queueList"></ul>
+        <section class="card">
+          <h2 class="card-title">
+            <span>대기 명단</span>
+            <span id="listSummary" style="font-size: 0.8rem; color: var(--muted); font-weight: 600;">0명</span>
+          </h2>
+          <ul class="queue-list" id="queueList"></ul>
 
-        <div class="controls-bar">
-          <div class="controls-left">
-            <button type="button" class="btn-accent" id="progressBtn">시련 진행/종료</button>
+          <div class="controls-bar">
+            <div class="controls-left">
+              <button type="button" class="btn-accent" id="progressBtn">시련 진행/종료</button>
+            </div>
+            <button type="button" class="btn-danger" id="resetOpenBtn">전체 초기화</button>
           </div>
-          <button type="button" class="btn-danger" id="resetOpenBtn">전체 초기화</button>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
   </main>
 
@@ -758,6 +776,73 @@
         render();
       }
 
+      function runStateTransaction(updaterFn, onComplete) {
+        var currentLocal = loadState();
+        if (!rtdbRef) {
+          try {
+            var localNext = normalizeState(updaterFn(currentLocal));
+            saveState(localNext, true);
+            if (typeof onComplete === "function") {
+              onComplete(null, true, localNext);
+            }
+          } catch (err) {
+            console.error("로컬 상태 업데이트 오류:", err);
+            if (typeof onComplete === "function") {
+              onComplete(err, false, currentLocal);
+            }
+          }
+          return;
+        }
+
+        var committedState = currentLocal;
+        rtdbRef.transaction(
+          function (latestServerVal) {
+            var base = latestServerVal && typeof latestServerVal === "object"
+              ? normalizeState(latestServerVal)
+              : normalizeState(memoryState);
+            var updated = normalizeState(updaterFn(base));
+            committedState = updated;
+            return updated;
+          },
+          function (error, committed, snapshot) {
+            if (error) {
+              console.error("트랜잭션 처리 오류:", error);
+              if (typeof onComplete === "function") {
+                onComplete(error, false, currentLocal);
+              }
+              return;
+            }
+            if (!committed) {
+              if (typeof onComplete === "function") {
+                onComplete(new Error("트랜잭션 커밋 취소"), false, currentLocal);
+              }
+              return;
+            }
+            var finalState = snapshot && snapshot.val()
+              ? normalizeState(snapshot.val())
+              : committedState;
+            memoryState = finalState;
+            try {
+              window.localStorage.setItem(STORAGE_KEY, JSON.stringify(finalState));
+            } catch (_e) {
+              // 무시
+            }
+            if (channel) {
+              try {
+                channel.postMessage({ type: "STATE_UPDATED", at: Date.now() });
+              } catch (_e) {
+                // 무시
+              }
+            }
+            render();
+            if (typeof onComplete === "function") {
+              onComplete(null, true, finalState);
+            }
+          },
+          false
+        );
+      }
+
       function showToast(msg) {
         var wrap = document.getElementById("toastWrap");
         if (!wrap) return;
@@ -895,22 +980,34 @@
           showToast("이름 또는 파티명을 입력해 주세요.");
           return;
         }
-        var current = loadState();
-        var nextNum = (current.lastNumber || 0) + 1;
-        var entry = {
-          id: "t_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7),
-          number: nextNum,
-          name: trimmed,
-          ownerId: clientId,
-          status: "waiting",
-          createdAt: Date.now()
-        };
-        var updated = {
-          lastNumber: nextNum,
-          entries: current.entries.concat(entry)
-        };
-        saveState(updated, true);
-        showToast(nextNum + "번으로 등록되었습니다.");
+        var issuedNumber = null;
+        runStateTransaction(
+          function (current) {
+            var nextNum = (current.lastNumber || 0) + 1;
+            issuedNumber = nextNum;
+            var entry = {
+              id: "t_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7),
+              number: nextNum,
+              name: trimmed,
+              ownerId: clientId,
+              status: "waiting",
+              createdAt: Date.now()
+            };
+            return {
+              lastNumber: nextNum,
+              entries: current.entries.concat(entry)
+            };
+          },
+          function (err, committed) {
+            if (err || !committed) {
+              showToast("순번 등록 중 충돌이 발생했습니다. 다시 시도해 주세요.");
+              return;
+            }
+            if (issuedNumber !== null) {
+              showToast(issuedNumber + "번으로 등록되었습니다.");
+            }
+          }
+        );
       }
 
       function cancelMyEntry(entryId) {
@@ -926,64 +1023,93 @@
           showToast("이미 완료된 순번입니다.");
           return;
         }
-        var filtered = current.entries.filter(function (e) {
-          return e.id !== entryId;
-        });
-        saveState(
-          {
-            lastNumber: current.lastNumber,
-            entries: filtered
+
+        var canceledNumber = target.number;
+        runStateTransaction(
+          function (latest) {
+            var filtered = latest.entries.filter(function (e) {
+              return !(e.id === entryId && e.ownerId === clientId && e.status !== "done");
+            });
+            return {
+              lastNumber: latest.lastNumber,
+              entries: filtered
+            };
           },
-          true
+          function (err, committed) {
+            if (err || !committed) {
+              showToast("취소 처리 중 오류가 발생했습니다.");
+              return;
+            }
+            showToast(canceledNumber + "번 대기를 취소했습니다.");
+          }
         );
-        showToast(target.number + "번 대기를 취소했습니다.");
       }
 
       function progressTrial() {
-        var current = loadState();
-        var sorted = current.entries.slice().sort(function (a, b) {
-          return a.number - b.number;
-        });
-        var activeEntry = sorted.find(function (e) {
-          return e.status === "active";
-        });
-        var nextWaiting = sorted.find(function (e) {
-          return e.status === "waiting";
-        });
+        var feedbackMsg = null;
+        runStateTransaction(
+          function (current) {
+            var sorted = current.entries.slice().sort(function (a, b) {
+              return a.number - b.number;
+            });
+            var activeEntry = sorted.find(function (e) {
+              return e.status === "active";
+            });
+            var nextWaiting = sorted.find(function (e) {
+              return e.status === "waiting";
+            });
 
-        if (!activeEntry && !nextWaiting) {
-          showToast("진행하거나 호출할 대기자가 없습니다.");
-          return;
-        }
+            if (!activeEntry && !nextWaiting) {
+              feedbackMsg = "진행하거나 호출할 대기자가 없습니다.";
+              return current;
+            }
 
-        var nextEntries = sorted.map(function (item) {
-          if (activeEntry && item.id === activeEntry.id) {
-            return Object.assign({}, item, { status: "done" });
-          }
-          if (nextWaiting && item.id === nextWaiting.id) {
-            return Object.assign({}, item, { status: "active" });
-          }
-          return item;
-        });
+            var nextEntries = sorted.map(function (item) {
+              if (activeEntry && item.id === activeEntry.id) {
+                return Object.assign({}, item, { status: "done" });
+              }
+              if (nextWaiting && item.id === nextWaiting.id) {
+                return Object.assign({}, item, { status: "active" });
+              }
+              return item;
+            });
 
-        saveState(
-          {
-            lastNumber: current.lastNumber,
-            entries: nextEntries
+            if (nextWaiting) {
+              feedbackMsg = nextWaiting.number + "번(" + nextWaiting.name + ") 시련을 진행합니다.";
+            } else if (activeEntry) {
+              feedbackMsg = activeEntry.number + "번(" + activeEntry.name + ") 시련을 종료했습니다.";
+            }
+
+            return {
+              lastNumber: current.lastNumber,
+              entries: nextEntries
+            };
           },
-          true
+          function (err, committed) {
+            if (err || !committed) {
+              showToast("진행 상태 변경 중 오류가 발생했습니다.");
+              return;
+            }
+            if (feedbackMsg) {
+              showToast(feedbackMsg);
+            }
+          }
         );
-
-        if (nextWaiting) {
-          showToast(nextWaiting.number + "번(" + nextWaiting.name + ") 시련을 진행합니다.");
-        } else if (activeEntry) {
-          showToast(activeEntry.number + "번(" + activeEntry.name + ") 시련을 종료했습니다.");
-        }
       }
 
       function performFullReset() {
-        saveState({ lastNumber: 0, entries: [] }, true);
-        showToast("전체 순번이 초기화되었습니다.");
+        runStateTransaction(
+          function () {
+            return { lastNumber: 0, entries: [] };
+          },
+          function (err, committed) {
+            if (err || !committed) {
+              showToast("초기화 처리 중 오류가 발생했습니다.");
+              return;
+            }
+            showToast("전체 순번이 초기화되었습니다.");
+          }
+        );
       }
 
       var authModal = document.getElementById("authModal");
