@@ -18,8 +18,42 @@
       --danger-hover: #b91c1c;
       --border: #e2e8f0;
       --soft: #eff6ff;
+      --ticket-border: #93c5fd;
+      --input-bg: #ffffff;
+      --input-border: #cbd5e1;
+      --chip-bg: #eef2ff;
+      --chip-ink: #3730a3;
+      --done-bg: #f8fafc;
+      --field-label: #334155;
+      --toast-bg: #0f172a;
+      --toast-ink: #ffffff;
       --radius: 16px;
       --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+    }
+
+    body[data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+      --border: #1e293b;
+      --soft: rgba(59, 130, 246, 0.14);
+      --ticket-border: rgba(96, 165, 250, 0.45);
+      --input-bg: #0f172a;
+      --input-border: #334155;
+      --chip-bg: rgba(99, 102, 241, 0.22);
+      --chip-ink: #c7d2fe;
+      --done-bg: rgba(15, 23, 42, 0.65);
+      --field-label: #cbd5e1;
+      --toast-bg: #f8fafc;
+      --toast-ink: #0f172a;
+      --shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.45), 0 4px 12px -2px rgba(0, 0, 0, 0.3);
     }
 
     * {
@@ -33,6 +67,7 @@
       color: var(--ink);
       line-height: 1.5;
       min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .container {
@@ -47,6 +82,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .header-inner {
@@ -64,6 +100,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .brand-badge {
@@ -76,6 +113,7 @@
       place-items: center;
       font-weight: 800;
       font-size: 16px;
+      flex-shrink: 0;
     }
 
     h1 {
@@ -83,6 +121,35 @@
       font-size: 1.2rem;
       font-weight: 800;
       letter-spacing: -0.02em;
+    }
+
+    .creator-tag {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-left: 6px;
+      letter-spacing: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .theme-btn {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .theme-btn:hover:not(:disabled) {
+      border-color: var(--primary);
     }
 
     .status-pill {
@@ -96,6 +163,12 @@
       background: #ecfdf5;
       color: #065f46;
       border: 1px solid #a7f3d0;
+    }
+
+    body[data-theme="dark"] .status-pill {
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.35);
     }
 
     .status-dot {
@@ -167,16 +240,9 @@
 
     .grid {
       margin-top: 16px;
-      display: grid;
-      grid-template-columns: 1fr;
+      display: flex;
+      flex-direction: column;
       gap: 16px;
-    }
-
-    @media (min-width: 768px) {
-      .grid {
-        grid-template-columns: 1fr;
-        align-items: start;
-      }
     }
 
     .card {
@@ -185,6 +251,7 @@
       border-radius: var(--radius);
       padding: 20px;
       box-shadow: var(--shadow);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .card + .card {
@@ -216,13 +283,13 @@
     input[type="password"] {
       width: 100%;
       padding: 12px 14px;
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--input-border);
       border-radius: 12px;
       font-size: 0.95rem;
       color: var(--ink);
-      background: #fff;
+      background: var(--input-bg);
       outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
+      transition: border-color 0.15s, box-shadow 0.15s, background-color 0.2s, color 0.2s;
     }
 
     input:focus {
@@ -237,7 +304,7 @@
       font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s, transform 0.05s, opacity 0.15s;
+      transition: background 0.15s, transform 0.05s, opacity 0.15s, border-color 0.15s;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -282,12 +349,13 @@
     }
 
     .btn-ghost {
-      background: #f1f5f9;
-      color: #334155;
+      background: var(--bg);
+      color: var(--field-label);
+      border: 1px solid var(--border);
     }
 
     .btn-ghost:hover:not(:disabled) {
-      background: #e2e8f0;
+      background: var(--border);
     }
 
     .btn-sm {
@@ -298,7 +366,7 @@
 
     .my-ticket {
       background: var(--soft);
-      border: 1.5px solid #93c5fd;
+      border: 1.5px solid var(--ticket-border);
       border-radius: 14px;
       padding: 16px;
     }
@@ -339,17 +407,17 @@
       padding: 12px 14px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: #fff;
+      background: var(--card);
     }
 
     .queue-item.active-call {
       border-color: #34d399;
-      background: #ecfdf5;
+      background: rgba(16, 185, 129, 0.14);
     }
 
     .queue-item.done-item {
-      opacity: 0.58;
-      background: #f8fafc;
+      opacity: 0.62;
+      background: var(--done-bg);
     }
 
     .queue-left {
@@ -364,8 +432,8 @@
       height: 36px;
       padding: 0 8px;
       border-radius: 10px;
-      background: #eef2ff;
-      color: #3730a3;
+      background: var(--chip-bg);
+      color: var(--chip-ink);
       font-weight: 800;
       display: grid;
       place-items: center;
@@ -406,6 +474,21 @@
       color: #475569;
     }
 
+    body[data-theme="dark"] .tag-wait {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+    }
+
+    body[data-theme="dark"] .tag-call {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+    }
+
+    body[data-theme="dark"] .tag-done {
+      background: rgba(148, 163, 184, 0.18);
+      color: #cbd5e1;
+    }
+
     .controls-bar {
       margin-top: 16px;
       padding-top: 16px;
@@ -442,19 +525,19 @@
     }
 
     .toast {
-      background: #0f172a;
-      color: #fff;
+      background: var(--toast-bg);
+      color: var(--toast-ink);
       padding: 11px 15px;
       border-radius: 12px;
       font-size: 0.86rem;
       font-weight: 600;
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.6);
       display: none;
       align-items: center;
       justify-content: center;
@@ -470,9 +553,11 @@
       width: 100%;
       max-width: 400px;
       background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 22px;
-      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.25);
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.3);
     }
 
     .modal-card h2 {
@@ -495,7 +580,7 @@
       display: block;
       font-size: 0.8rem;
       font-weight: 700;
-      color: #334155;
+      color: var(--field-label);
       margin-bottom: 5px;
     }
 
@@ -520,11 +605,16 @@
     <div class="header-inner">
       <div class="brand">
         <div class="brand-badge">시련</div>
-        <h1>파티/주간 시련 대기등록 시스템</h1>
+        <h1>파티/주간 시련 대기등록 시스템<span class="creator-tag">제작자 : EZ</span></h1>
       </div>
-      <div class="status-pill" id="syncPill" style="display: none;">
-        <span class="status-dot" id="syncDot"></span>
-        <span id="syncText"></span>
+      <div class="header-actions">
+        <button type="button" class="theme-btn" id="themeToggleBtn" aria-label="디스플레이 모드 전환">
+          <span id="themeToggleText">다크 모드</span>
+        </button>
+        <div class="status-pill" id="syncPill" style="display: none;">
+          <span class="status-dot" id="syncDot"></span>
+          <span id="syncText"></span>
+        </div>
       </div>
     </div>
   </header>
@@ -549,41 +639,39 @@
     </section>
 
     <div class="grid">
-      <div>
-        <section class="card">
-          <h2 class="card-title">순서 등록</h2>
-          <form id="registerForm" class="form-row" autocomplete="off">
-            <input
-              type="text"
-              id="nameInput"
-              maxlength="24"
-              placeholder="이름 또는 파티명을 입력하세요"
-              required
-            />
-            <button type="submit" class="btn-primary" id="registerBtn">순서 등록</button>
-          </form>
-        </section>
+      <section class="card">
+        <h2 class="card-title">순서 등록</h2>
+        <form id="registerForm" class="form-row" autocomplete="off">
+          <input
+            type="text"
+            id="nameInput"
+            maxlength="24"
+            placeholder="이름 또는 파티명을 입력하세요"
+            required
+          />
+          <button type="submit" class="btn-primary" id="registerBtn">순서 등록</button>
+        </form>
+      </section>
 
-        <section class="card" id="myTicketSection" style="display: none;">
-          <h2 class="card-title">내 번호표</h2>
-          <div id="myTicketContainer"></div>
-        </section>
+      <section class="card" id="myTicketSection" style="display: none;">
+        <h2 class="card-title">내 번호표</h2>
+        <div id="myTicketContainer"></div>
+      </section>
 
-        <section class="card">
-          <h2 class="card-title">
-            <span>대기 명단</span>
-            <span id="listSummary" style="font-size: 0.8rem; color: var(--muted); font-weight: 600;">0명</span>
-          </h2>
-          <ul class="queue-list" id="queueList"></ul>
+      <section class="card">
+        <h2 class="card-title">
+          <span>대기 명단</span>
+          <span id="listSummary" style="font-size: 0.8rem; color: var(--muted); font-weight: 600;">0명</span>
+        </h2>
+        <ul class="queue-list" id="queueList"></ul>
 
-          <div class="controls-bar">
-            <div class="controls-left">
-              <button type="button" class="btn-accent" id="progressBtn">시련 진행/종료</button>
-            </div>
-            <button type="button" class="btn-danger" id="resetOpenBtn">전체 초기화</button>
+        <div class="controls-bar">
+          <div class="controls-left">
+            <button type="button" class="btn-accent" id="progressBtn">시련 진행/종료</button>
           </div>
-        </section>
-      </div>
+          <button type="button" class="btn-danger" id="resetOpenBtn">전체 초기화</button>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -629,6 +717,7 @@
 
       var STORAGE_KEY = "trial_queue_system_state_v1";
       var CLIENT_ID_KEY = "trial_queue_client_id_v1";
+      var THEME_KEY = "trial_queue_display_theme_v1";
       var CHANNEL_NAME = "trial_queue_system_channel_v1";
       var RTDB_QUEUE_PATH = "trial_queue_system/v1";
 
@@ -641,6 +730,46 @@
         messagingSenderId: "1086805021382",
         appId: "1:1086805021382:web:3fb12d9ccabb2659f9fdc7"
       };
+
+      function getSavedTheme() {
+        try {
+          var saved = window.localStorage.getItem(THEME_KEY);
+          if (saved === "dark" || saved === "light") {
+            return saved;
+          }
+        } catch (_err) {
+          // 저장소 접근 제한 시 기본 라이트 모드 사용
+        }
+        return "light";
+      }
+
+      function applyTheme(theme) {
+        var mode = theme === "dark" ? "dark" : "light";
+        if (mode === "dark") {
+          document.body.setAttribute("data-theme", "dark");
+        } else {
+          document.body.removeAttribute("data-theme");
+        }
+        try {
+          window.localStorage.setItem(THEME_KEY, mode);
+        } catch (_err) {
+          // 무시
+        }
+        var btnText = document.getElementById("themeToggleText");
+        if (btnText) {
+          btnText.textContent = mode === "dark" ? "라이트 모드" : "다크 모드";
+        }
+      }
+
+      applyTheme(getSavedTheme());
+
+      var themeToggleBtn = document.getElementById("themeToggleBtn");
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener("click", function () {
+          var isDark = document.body.getAttribute("data-theme") === "dark";
+          applyTheme(isDark ? "light" : "dark");
+        });
+      }
 
       function computeDualHash32(str) {
         var h1 = 0x811c9dc5 >>> 0;
@@ -749,22 +878,13 @@
         }
       }
 
-      function saveState(nextState, notifyBroadcast) {
+      function persistLocalAndNotify(nextState, notifyBroadcast) {
         var clean = normalizeState(nextState);
         memoryState = clean;
         try {
           window.localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
         } catch (_err) {
           // 스토리지 제한 환경에서는 메모리 상태로 안전하게 동작
-        }
-        if (rtdbRef) {
-          try {
-            rtdbRef.set(clean).catch(function (err) {
-              console.error("Realtime Database 동기화 오류:", err);
-            });
-          } catch (err) {
-            console.error("Realtime Database 쓰기 오류:", err);
-          }
         }
         if (notifyBroadcast !== false && channel) {
           try {
@@ -776,71 +896,96 @@
         render();
       }
 
-      function runStateTransaction(updaterFn, onComplete) {
-        var currentLocal = loadState();
-        if (!rtdbRef) {
+      function saveState(nextState, notifyBroadcast) {
+        var clean = normalizeState(nextState);
+        persistLocalAndNotify(clean, notifyBroadcast);
+        if (rtdbRef) {
           try {
-            var localNext = normalizeState(updaterFn(currentLocal));
-            saveState(localNext, true);
-            if (typeof onComplete === "function") {
-              onComplete(null, true, localNext);
-            }
+            rtdbRef.set(clean).catch(function (err) {
+              console.error("Realtime Database 동기화 오류:", err);
+            });
           } catch (err) {
-            console.error("로컬 상태 업데이트 오류:", err);
+            console.error("Realtime Database 쓰기 오류:", err);
+          }
+        }
+      }
+
+      function runStateTransaction(updaterFn, onComplete) {
+        if (!rtdbRef || typeof rtdbRef.transaction !== "function") {
+          var currentLocal = loadState();
+          var resultLocal = updaterFn(normalizeState(currentLocal));
+          if (!resultLocal || !resultLocal.state) {
             if (typeof onComplete === "function") {
-              onComplete(err, false, currentLocal);
+              onComplete({ committed: false, state: currentLocal, meta: null });
             }
+            return;
+          }
+          var cleanLocal = normalizeState(resultLocal.state);
+          persistLocalAndNotify(cleanLocal, true);
+          if (typeof onComplete === "function") {
+            onComplete({ committed: true, state: cleanLocal, meta: resultLocal.meta || null });
           }
           return;
         }
 
-        var committedState = currentLocal;
-        rtdbRef.transaction(
-          function (latestServerVal) {
-            var base = latestServerVal && typeof latestServerVal === "object"
-              ? normalizeState(latestServerVal)
-              : normalizeState(memoryState);
-            var updated = normalizeState(updaterFn(base));
-            committedState = updated;
-            return updated;
-          },
-          function (error, committed, snapshot) {
-            if (error) {
-              console.error("트랜잭션 처리 오류:", error);
+        var latestMeta = null;
+        var latestClean = null;
+        var abortedByUpdater = false;
+
+        try {
+          rtdbRef.transaction(
+            function (currentData) {
+              abortedByUpdater = false;
+              latestMeta = null;
+              var base = currentData && typeof currentData === "object"
+                ? normalizeState(currentData)
+                : normalizeState(loadState());
+              var outcome = updaterFn(base);
+              if (!outcome || !outcome.state) {
+                abortedByUpdater = true;
+                return;
+              }
+              latestClean = normalizeState(outcome.state);
+              latestMeta = outcome.meta || null;
+              return latestClean;
+            },
+            function (error, committed, snapshot) {
+              if (error) {
+                console.error("트랜잭션 처리 오류:", error);
+                showToast("동기화 중 오류가 발생했습니다. 다시 시도해 주세요.");
+                if (typeof onComplete === "function") {
+                  onComplete({ committed: false, state: loadState(), meta: null, error: error });
+                }
+                return;
+              }
+              if (!committed) {
+                if (typeof onComplete === "function") {
+                  onComplete({
+                    committed: false,
+                    state: loadState(),
+                    meta: latestMeta,
+                    aborted: abortedByUpdater
+                  });
+                }
+                return;
+              }
+              var finalState = snapshot && snapshot.val()
+                ? normalizeState(snapshot.val())
+                : latestClean || normalizeState(loadState());
+              persistLocalAndNotify(finalState, true);
               if (typeof onComplete === "function") {
-                onComplete(error, false, currentLocal);
+                onComplete({ committed: true, state: finalState, meta: latestMeta });
               }
-              return;
-            }
-            if (!committed) {
-              if (typeof onComplete === "function") {
-                onComplete(new Error("트랜잭션 커밋 취소"), false, currentLocal);
-              }
-              return;
-            }
-            var finalState = snapshot && snapshot.val()
-              ? normalizeState(snapshot.val())
-              : committedState;
-            memoryState = finalState;
-            try {
-              window.localStorage.setItem(STORAGE_KEY, JSON.stringify(finalState));
-            } catch (_e) {
-              // 무시
-            }
-            if (channel) {
-              try {
-                channel.postMessage({ type: "STATE_UPDATED", at: Date.now() });
-              } catch (_e) {
-                // 무시
-              }
-            }
-            render();
-            if (typeof onComplete === "function") {
-              onComplete(null, true, finalState);
-            }
-          },
-          false
-        );
+            },
+            false
+          );
+        } catch (err) {
+          console.error("트랜잭션 호출 예외:", err);
+          showToast("동기화 중 오류가 발생했습니다. 다시 시도해 주세요.");
+          if (typeof onComplete === "function") {
+            onComplete({ committed: false, state: loadState(), meta: null, error: err });
+          }
+        }
       }
 
       function showToast(msg) {
@@ -980,11 +1125,9 @@
           showToast("이름 또는 파티명을 입력해 주세요.");
           return;
         }
-        var issuedNumber = null;
         runStateTransaction(
           function (current) {
             var nextNum = (current.lastNumber || 0) + 1;
-            issuedNumber = nextNum;
             var entry = {
               id: "t_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7),
               number: nextNum,
@@ -994,59 +1137,62 @@
               createdAt: Date.now()
             };
             return {
-              lastNumber: nextNum,
-              entries: current.entries.concat(entry)
+              state: {
+                lastNumber: nextNum,
+                entries: current.entries.concat(entry)
+              },
+              meta: { assignedNumber: nextNum }
             };
           },
-          function (err, committed) {
-            if (err || !committed) {
-              showToast("순번 등록 중 충돌이 발생했습니다. 다시 시도해 주세요.");
-              return;
-            }
-            if (issuedNumber !== null) {
-              showToast(issuedNumber + "번으로 등록되었습니다.");
+          function (result) {
+            if (result.committed && result.meta && result.meta.assignedNumber) {
+              showToast(result.meta.assignedNumber + "번으로 등록되었습니다.");
             }
           }
         );
       }
 
       function cancelMyEntry(entryId) {
-        var current = loadState();
-        var target = current.entries.find(function (e) {
-          return e.id === entryId && e.ownerId === clientId;
-        });
-        if (!target) {
-          showToast("취소할 수 있는 번호표가 없습니다.");
-          return;
-        }
-        if (target.status === "done") {
-          showToast("이미 완료된 순번입니다.");
-          return;
-        }
-
-        var canceledNumber = target.number;
         runStateTransaction(
-          function (latest) {
-            var filtered = latest.entries.filter(function (e) {
-              return !(e.id === entryId && e.ownerId === clientId && e.status !== "done");
+          function (current) {
+            var target = current.entries.find(function (e) {
+              return e.id === entryId && e.ownerId === clientId;
+            });
+            if (!target) {
+              return { state: null, meta: { reason: "not_found" } };
+            }
+            if (target.status === "done") {
+              return { state: null, meta: { reason: "already_done" } };
+            }
+            var filtered = current.entries.filter(function (e) {
+              return e.id !== entryId;
             });
             return {
-              lastNumber: latest.lastNumber,
-              entries: filtered
+              state: {
+                lastNumber: current.lastNumber,
+                entries: filtered
+              },
+              meta: { reason: "ok", number: target.number }
             };
           },
-          function (err, committed) {
-            if (err || !committed) {
-              showToast("취소 처리 중 오류가 발생했습니다.");
+          function (result) {
+            if (!result.committed) {
+              var reason = result.meta && result.meta.reason;
+              if (reason === "already_done") {
+                showToast("이미 완료된 순번입니다.");
+              } else if (reason === "not_found") {
+                showToast("취소할 수 있는 번호표가 없습니다.");
+              }
               return;
             }
-            showToast(canceledNumber + "번 대기를 취소했습니다.");
+            if (result.meta && result.meta.number) {
+              showToast(result.meta.number + "번 대기를 취소했습니다.");
+            }
           }
         );
       }
 
       function progressTrial() {
-        var feedbackMsg = null;
         runStateTransaction(
           function (current) {
             var sorted = current.entries.slice().sort(function (a, b) {
@@ -1060,8 +1206,7 @@
             });
 
             if (!activeEntry && !nextWaiting) {
-              feedbackMsg = "진행하거나 호출할 대기자가 없습니다.";
-              return current;
+              return { state: null, meta: { reason: "no_target" } };
             }
 
             var nextEntries = sorted.map(function (item) {
@@ -1074,24 +1219,30 @@
               return item;
             });
 
-            if (nextWaiting) {
-              feedbackMsg = nextWaiting.number + "번(" + nextWaiting.name + ") 시련을 진행합니다.";
-            } else if (activeEntry) {
-              feedbackMsg = activeEntry.number + "번(" + activeEntry.name + ") 시련을 종료했습니다.";
-            }
-
             return {
-              lastNumber: current.lastNumber,
-              entries: nextEntries
+              state: {
+                lastNumber: current.lastNumber,
+                entries: nextEntries
+              },
+              meta: {
+                reason: "ok",
+                nextWaiting: nextWaiting || null,
+                activeEntry: activeEntry || null
+              }
             };
           },
-          function (err, committed) {
-            if (err || !committed) {
-              showToast("진행 상태 변경 중 오류가 발생했습니다.");
+          function (result) {
+            if (!result.committed) {
+              if (result.meta && result.meta.reason === "no_target") {
+                showToast("진행하거나 호출할 대기자가 없습니다.");
+              }
               return;
             }
-            if (feedbackMsg) {
-              showToast(feedbackMsg);
+            var meta = result.meta || {};
+            if (meta.nextWaiting) {
+              showToast(meta.nextWaiting.number + "번(" + meta.nextWaiting.name + ") 시련을 진행합니다.");
+            } else if (meta.activeEntry) {
+              showToast(meta.activeEntry.number + "번(" + meta.activeEntry.name + ") 시련을 종료했습니다.");
             }
           }
         );
@@ -1100,14 +1251,15 @@
       function performFullReset() {
         runStateTransaction(
           function () {
-            return { lastNumber: 0, entries: [] };
+            return {
+              state: { lastNumber: 0, entries: [] },
+              meta: { reason: "reset" }
+            };
           },
-          function (err, committed) {
-            if (err || !committed) {
-              showToast("초기화 처리 중 오류가 발생했습니다.");
-              return;
+          function (result) {
+            if (result.committed) {
+              showToast("전체 순번이 초기화되었습니다.");
             }
-            showToast("전체 순번이 초기화되었습니다.");
           }
         );
       }
@@ -1241,7 +1393,7 @@
 
             var waitInfo = document.createElement("div");
             waitInfo.style.fontSize = "0.84rem";
-            waitInfo.style.color = "#334155";
+            waitInfo.style.color = "var(--muted)";
             waitInfo.style.marginTop = "4px";
             if (ticket.status === "active") {
               waitInfo.textContent = "현재 시련 진행/호출 중입니다!";
