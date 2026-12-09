@@ -1,13 +1,11 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="light">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>파티/주간 시련 대기등록 시스템</title>
   <style>
-    /* 라이트 모드 기본 디자인 토큰 */
-    :root,
-    [data-theme="light"] {
+    :root {
       --bg: #f4f6fb;
       --card: #ffffff;
       --ink: #0f172a;
@@ -16,44 +14,46 @@
       --primary-hover: #1d4ed8;
       --accent: #059669;
       --accent-hover: #047857;
-      --warning: #d97706;
-      --warning-hover: #b45309;
+      --warning: #ea580c;
+      --warning-hover: #c2410c;
       --danger: #dc2626;
       --danger-hover: #b91c1c;
       --border: #e2e8f0;
       --soft: #eff6ff;
       --soft-border: #93c5fd;
+      --header-bg: #ffffff;
+      --input-bg: #ffffff;
+      --input-border: #cbd5e1;
       --ghost-bg: #f1f5f9;
       --ghost-hover: #e2e8f0;
       --ghost-ink: #334155;
-      --input-bg: #ffffff;
-      --input-border: #cbd5e1;
+      --done-bg: #f8fafc;
       --chip-bg: #eef2ff;
       --chip-ink: #3730a3;
-      --active-bg: #ecfdf5;
-      --active-border: #34d399;
-      --done-bg: #f8fafc;
-      --board-grad-start: #1d4ed8;
-      --board-grad-end: #3730a3;
-      --toast-bg: #0f172a;
-      --toast-ink: #ffffff;
-      --modal-backdrop: rgba(15, 23, 42, 0.55);
-
-      /* 대기 명단 및 번호표 글자 색상 (7종 - 라이트 모드) */
-      --color-default: #0f172a;
-      --color-blue: #1d4ed8;
-      --color-green: #047857;
-      --color-orange: #ea580c;
-      --color-red: #dc2626;
-      --color-yellow: #ca8a04;
-      --color-purple: #7c3aed;
-
+      --active-item-bg: #ecfdf5;
+      --active-item-border: #34d399;
       --radius: 16px;
       --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --name-color-default: inherit;
+      --name-color-blue: #1d4ed8;
+      --name-color-green: #047857;
+      --name-color-orange: #c2410c;
+      --name-color-red: #b91c1c;
+      --name-color-yellow: #a16207;
+      --name-color-purple: #6d28d9;
+      --board-party-1: linear-gradient(135deg, #7c3aed 0%, #be185d 100%);
+      --board-party-2: linear-gradient(135deg, #b45309 0%, #be123c 100%);
+      --board-party-3: linear-gradient(135deg, #047857 0%, #1e40af 100%);
+      --board-party-4: linear-gradient(135deg, #9333ea 0%, #1d4ed8 100%);
+      --board-party-5: linear-gradient(135deg, #c2410c 0%, #6d28d9 100%);
+      --board-weekly-1: linear-gradient(135deg, #7c3aed 0%, #be185d 100%);
+      --board-weekly-2: linear-gradient(135deg, #b45309 0%, #be123c 100%);
+      --board-weekly-3: linear-gradient(135deg, #047857 0%, #1e40af 100%);
+      --board-weekly-4: linear-gradient(135deg, #9333ea 0%, #1d4ed8 100%);
+      --board-weekly-5: linear-gradient(135deg, #c2410c 0%, #6d28d9 100%);
     }
 
-    /* 다크 모드 디자인 토큰 */
-    [data-theme="dark"] {
+    body[data-theme="dark"] {
       --bg: #0b1120;
       --card: #111827;
       --ink: #f1f5f9;
@@ -62,39 +62,32 @@
       --primary-hover: #2563eb;
       --accent: #10b981;
       --accent-hover: #059669;
-      --warning: #f59e0b;
-      --warning-hover: #d97706;
+      --warning: #f97316;
+      --warning-hover: #ea580c;
       --danger: #ef4444;
       --danger-hover: #dc2626;
       --border: #1e293b;
       --soft: rgba(59, 130, 246, 0.14);
       --soft-border: rgba(96, 165, 250, 0.45);
+      --header-bg: rgba(15, 23, 42, 0.92);
+      --input-bg: #0f172a;
+      --input-border: #334155;
       --ghost-bg: #1e293b;
       --ghost-hover: #334155;
       --ghost-ink: #e2e8f0;
-      --input-bg: #0f172a;
-      --input-border: #334155;
+      --done-bg: rgba(15, 23, 42, 0.65);
       --chip-bg: rgba(99, 102, 241, 0.22);
       --chip-ink: #c7d2fe;
-      --active-bg: rgba(16, 185, 129, 0.14);
-      --active-border: #10b981;
-      --done-bg: rgba(15, 23, 42, 0.65);
-      --board-grad-start: #1e3a8a;
-      --board-grad-end: #312e81;
-      --toast-bg: #f8fafc;
-      --toast-ink: #0f172a;
-      --modal-backdrop: rgba(2, 6, 23, 0.75);
-
-      /* 대기 명단 및 번호표 글자 색상 (7종 - 다크 모드) */
-      --color-default: #f1f5f9;
-      --color-blue: #60a5fa;
-      --color-green: #34d399;
-      --color-orange: #fb923c;
-      --color-red: #f87171;
-      --color-yellow: #facc15;
-      --color-purple: #c084fc;
-
-      --shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.55);
+      --active-item-bg: rgba(16, 185, 129, 0.16);
+      --active-item-border: rgba(52, 211, 153, 0.55);
+      --shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.45), 0 4px 12px -2px rgba(0, 0, 0, 0.3);
+      --name-color-default: #f8fafc;
+      --name-color-blue: #60a5fa;
+      --name-color-green: #34d399;
+      --name-color-orange: #fb923c;
+      --name-color-red: #f87171;
+      --name-color-yellow: #facc15;
+      --name-color-purple: #c084fc;
     }
 
     * {
@@ -112,28 +105,23 @@
     }
 
     .container {
-      max-width: 1320px;
+      max-width: 1440px;
       margin: 0 auto;
       padding: 20px 16px 56px;
     }
 
-    @media (max-width: 640px) {
-      .container {
-        padding: 14px 8px 44px;
-      }
-    }
-
     header {
-      background: var(--card);
+      background: var(--header-bg);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 20;
+      backdrop-filter: blur(8px);
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .header-inner {
-      max-width: 1320px;
+      max-width: 1440px;
       margin: 0 auto;
       padding: 14px 16px;
       display: flex;
@@ -151,15 +139,15 @@
     }
 
     .brand-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       background: linear-gradient(135deg, var(--primary), #4f46e5);
       color: #fff;
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 0.92rem;
       flex-shrink: 0;
     }
 
@@ -170,56 +158,84 @@
       letter-spacing: -0.02em;
     }
 
-    .creator-badge {
+    .creator-credit {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--muted);
       background: var(--ghost-bg);
       border: 1px solid var(--border);
-      padding: 3px 10px;
-      border-radius: 999px;
-      letter-spacing: -0.01em;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .theme-toggle-btn {
-      padding: 7px 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      border-radius: 999px;
-      background: var(--ghost-bg);
-      color: var(--ghost-ink);
+    .top-notice-banner {
+      margin-top: 16px;
+      background: var(--card);
       border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      min-height: 92px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    .theme-toggle-btn:hover:not(:disabled) {
-      background: var(--ghost-hover);
+    .header-notice-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
     }
 
-    .sound-toggle-btn {
-      padding: 7px 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
+    .header-notice-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
       border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
       background: var(--soft);
       color: var(--primary);
       border: 1px solid var(--soft-border);
+      flex-shrink: 0;
+      margin-top: 2px;
     }
 
-    .sound-toggle-btn.muted {
-      background: var(--ghost-bg);
+    .header-notice-text {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .header-notice-text.empty-notice {
       color: var(--muted);
-      border-color: var(--border);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: normal;
     }
 
-    .sound-toggle-btn:hover:not(:disabled) {
-      filter: brightness(0.96);
+    .header-notice-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
     }
 
     .status-pill {
@@ -230,9 +246,15 @@
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
-      background: var(--active-bg);
-      color: var(--accent);
-      border: 1px solid var(--active-border);
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    body[data-theme="dark"] .status-pill {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.35);
     }
 
     .status-dot {
@@ -242,155 +264,104 @@
       background: #10b981;
     }
 
-    /* 대기열 1~5번 좌측 세로, 6~10번 우측 세로 배치 (모바일 포함 2열 유지) */
-    .sets-grid {
-      margin-top: 22px;
+    .turn-alert-banner {
+      margin-top: 16px;
+      background: linear-gradient(135deg, #047857 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: 0 14px 30px -6px rgba(29, 78, 216, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      animation: alertPulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes alertPulse {
+      0%, 100% {
+        box-shadow: 0 14px 30px -6px rgba(29, 78, 216, 0.38);
+      }
+      50% {
+        box-shadow: 0 14px 34px -4px rgba(16, 185, 129, 0.55);
+      }
+    }
+
+    .turn-alert-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .turn-alert-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      margin-bottom: 4px;
+    }
+
+    .turn-alert-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+
+    .turn-alert-sub {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .two-column-sets {
+      margin-top: 18px;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 28px;
+      gap: 18px;
       align-items: start;
     }
 
-    .sets-column {
+    .set-column {
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 18px;
       min-width: 0;
     }
 
-    @media (max-width: 768px) {
-      .sets-grid {
-        margin-top: 14px;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-
-      .sets-column {
-        gap: 16px;
-      }
-
-      .queue-set {
-        gap: 8px;
-      }
-
-      .set-header-bar {
-        flex-wrap: wrap;
-        gap: 4px;
-      }
-
-      .set-title {
-        font-size: 0.92rem;
-      }
-
-      .set-tag {
-        font-size: 0.66rem;
-        padding: 2px 7px;
-      }
-
-      .board {
-        padding: 12px 12px;
-        gap: 10px;
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .board-label {
-        font-size: 0.66rem;
-        padding: 2px 8px;
-      }
-
-      .board-main {
-        font-size: 1rem;
-      }
-
-      .board-sub {
-        font-size: 0.76rem;
-      }
-
-      .board-stats {
-        width: 100%;
-        gap: 6px;
-      }
-
-      .stat-box {
-        flex: 1;
-        min-width: 0;
-        padding: 7px 6px;
-      }
-
-      .stat-box .num {
-        font-size: 1.05rem;
-      }
-
-      .stat-box .txt {
-        font-size: 0.66rem;
-      }
-
-      .card {
-        padding: 12px 10px;
-      }
-
-      .card-title {
-        font-size: 0.9rem;
-        margin-bottom: 10px;
-      }
-
-      .form-row {
-        flex-direction: column;
-        gap: 6px;
-      }
-
-      .color-picker-wrap {
-        padding: 8px;
-      }
-
-      .color-chip-btn {
-        padding: 4px 6px;
-        font-size: 0.68rem;
-      }
-
-      .controls-bar {
-        flex-direction: column;
-        gap: 6px;
-      }
-
-      .controls-left {
-        width: 100%;
-      }
-
-      .controls-left button,
-      .controls-bar > button {
-        flex: 1;
-        padding: 9px 8px;
-        font-size: 0.78rem;
-      }
-    }
-
-    .queue-set {
+    .trial-set-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       gap: 14px;
-      width: 100%;
-      min-width: 0;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    .set-header-bar {
+    .set-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 0 4px;
+      flex-wrap: wrap;
     }
 
     .set-title {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 800;
       letter-spacing: -0.01em;
     }
 
-    .set-tag {
-      font-size: 0.75rem;
+    .set-type-pill {
+      font-size: 0.74rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
@@ -399,54 +370,31 @@
       border: 1px solid var(--soft-border);
     }
 
-    /* 각 대기열 상단 시련 진행 보드 바탕색 */
     .board {
-      background: linear-gradient(135deg, var(--board-grad-start) 0%, var(--board-grad-end) 100%);
-      color: #ffffff;
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
+      background: var(--board-party-1);
+      color: #fff;
+      border-radius: 14px;
+      padding: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
-      transition: background 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    @media (max-width: 600px) {
-      .board {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .board-main {
-        font-size: 1.25rem;
-      }
-
-      .board-stats {
-        width: 100%;
-      }
-
-      .stat-box {
-        flex: 1;
-        min-width: 0;
-      }
     }
 
     .board-label {
       display: inline-block;
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.05em;
-      background: rgba(255, 255, 255, 0.16);
-      padding: 3px 10px;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 3px 9px;
       border-radius: 999px;
       margin-bottom: 6px;
     }
 
     .board-main {
-      font-size: clamp(1.18rem, 2.2vw, 1.55rem);
+      font-size: clamp(1.1rem, 2vw, 1.42rem);
       font-weight: 900;
       margin: 0;
       letter-spacing: -0.02em;
@@ -454,9 +402,9 @@
     }
 
     .board-sub {
-      margin: 6px 0 0;
+      margin: 4px 0 0;
       color: rgba(255, 255, 255, 0.88);
-      font-size: 0.86rem;
+      font-size: 0.82rem;
     }
 
     .board-stats {
@@ -466,38 +414,36 @@
     }
 
     .stat-box {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 14px;
-      padding: 10px 12px;
-      min-width: 82px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 12px;
+      padding: 8px 12px;
+      min-width: 74px;
       text-align: center;
     }
 
     .stat-box .num {
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       font-weight: 900;
       line-height: 1.1;
     }
 
     .stat-box .txt {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       opacity: 0.92;
       margin-top: 2px;
     }
 
-    .card {
-      background: var(--card);
+    .sub-card {
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      transition: background-color 0.2s ease, border-color 0.2s ease;
+      border-radius: 13px;
+      padding: 14px;
+      background: var(--card);
     }
 
-    .card-title {
-      margin: 0 0 14px;
-      font-size: 1.02rem;
+    .sub-card-title {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -505,102 +451,159 @@
       gap: 8px;
     }
 
-    .form-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
     .form-row {
       display: flex;
       gap: 8px;
     }
 
-    @media (max-width: 480px) {
-      .form-row {
-        flex-direction: column;
-      }
-    }
-
-    /* 글자 색상 선택 팔레트 (7종) */
     .color-picker-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--ghost-bg);
-      border: 1px solid var(--border);
-    }
-
-    .color-picker-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .color-options {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .color-picker-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 2px;
     }
 
     .color-chip-btn {
-      padding: 5px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
       font-size: 0.74rem;
       font-weight: 700;
-      border-radius: 999px;
-      background: var(--card);
-      color: var(--ink);
-      border: 1.5px solid var(--border);
-      gap: 4px;
-    }
-
-    .color-chip-btn:hover:not(:disabled) {
-      border-color: var(--primary);
+      background: var(--ghost-bg);
+      color: var(--ghost-ink);
+      border: 1.5px solid transparent;
     }
 
     .color-chip-btn.active {
       border-color: var(--primary);
       background: var(--soft);
-      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+      color: var(--ink);
     }
 
     .color-swatch {
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      display: inline-block;
-      border: 1px solid rgba(15, 23, 42, 0.25);
       flex-shrink: 0;
+      border: 1px solid rgba(15, 23, 42, 0.2);
     }
 
-    .swatch-default { background: var(--color-default); }
-    .swatch-blue { background: var(--color-blue); }
-    .swatch-green { background: var(--color-green); }
-    .swatch-orange { background: var(--color-orange); }
-    .swatch-red { background: var(--color-red); }
-    .swatch-yellow { background: var(--color-yellow); }
-    .swatch-purple { background: var(--color-purple); }
+    .format-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
 
-    /* 대기 명단 및 번호표 글자 색상 적용 클래스 */
-    .name-color-default { color: var(--color-default); }
-    .name-color-blue { color: var(--color-blue); }
-    .name-color-green { color: var(--color-green); }
-    .name-color-orange { color: var(--color-orange); }
-    .name-color-red { color: var(--color-red); }
-    .name-color-yellow { color: var(--color-yellow); }
-    .name-color-purple { color: var(--color-purple); }
+    .format-toggle-btn {
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--ghost-bg);
+      color: var(--ghost-ink);
+      border: 1.5px solid var(--border);
+    }
 
-    input[type="text"],
-    input[type="email"],
-    input[type="password"] {
+    .format-toggle-btn.active {
+      background: var(--soft);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .name-color-default {
+      color: var(--name-color-default);
+    }
+
+    .name-color-blue {
+      color: var(--name-color-blue);
+    }
+
+    .name-color-green {
+      color: var(--name-color-green);
+    }
+
+    .name-color-orange {
+      color: var(--name-color-orange);
+    }
+
+    .name-color-red {
+      color: var(--name-color-red);
+    }
+
+    .name-color-yellow {
+      color: var(--name-color-yellow);
+    }
+
+    .name-color-purple {
+      color: var(--name-color-purple);
+    }
+
+    .notice-bold {
+      font-weight: 900;
+    }
+
+    .notice-underline {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .notice-size-sm {
+      font-size: 0.84rem;
+    }
+
+    .notice-size-md {
+      font-size: 0.96rem;
+    }
+
+    .notice-size-lg {
+      font-size: 1.14rem;
+    }
+
+    .notice-size-xl {
+      font-size: 1.34rem;
+    }
+
+    textarea {
       width: 100%;
       padding: 11px 13px;
       border: 1px solid var(--input-border);
       border-radius: 12px;
       font-size: 0.92rem;
+      font-family: inherit;
+      line-height: 1.5;
+      color: var(--ink);
+      background: var(--input-bg);
+      outline: none;
+      resize: vertical;
+      min-height: 92px;
+      transition: border-color 0.15s, box-shadow 0.15s, background-color 0.2s, color 0.2s;
+    }
+
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--input-border);
+      border-radius: 11px;
+      font-size: 0.9rem;
       color: var(--ink);
       background: var(--input-bg);
       outline: none;
@@ -614,12 +617,12 @@
 
     button {
       border: none;
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 0.88rem;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s, transform 0.05s, opacity 0.15s, border-color 0.15s;
+      transition: background 0.15s, transform 0.05s, opacity 0.15s, color 0.15s, border-color 0.15s;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -654,6 +657,25 @@
       background: var(--accent-hover);
     }
 
+    .btn-sound-on {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-sound-on:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-sound-off {
+      background: var(--ghost-bg);
+      color: var(--ghost-ink);
+      border: 1px solid var(--border);
+    }
+
+    .btn-sound-off:hover:not(:disabled) {
+      background: var(--ghost-hover);
+    }
+
     .btn-warning {
       background: var(--warning);
       color: #fff;
@@ -682,20 +704,22 @@
     }
 
     .btn-sm {
-      padding: 7px 10px;
+      padding: 6px 10px;
       font-size: 0.78rem;
       border-radius: 9px;
+    }
+
+    .my-ticket-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .my-ticket {
       background: var(--soft);
       border: 1.5px solid var(--soft-border);
-      border-radius: 14px;
-      padding: 14px;
-    }
-
-    .my-ticket + .my-ticket {
-      margin-top: 10px;
+      border-radius: 12px;
+      padding: 12px;
     }
 
     .my-ticket-top {
@@ -706,20 +730,9 @@
     }
 
     .ticket-num {
-      font-size: 1.35rem;
+      font-size: 1.2rem;
       font-weight: 900;
       color: var(--primary);
-    }
-
-    .ticket-name {
-      font-weight: 800;
-      font-size: 0.95rem;
-    }
-
-    .ticket-sub {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 4px;
     }
 
     .queue-list {
@@ -728,8 +741,8 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      max-height: 380px;
+      gap: 8px;
+      max-height: 260px;
       overflow-y: auto;
     }
 
@@ -738,19 +751,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 11px 12px;
-      border-radius: 12px;
+      padding: 10px 12px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--card);
     }
 
     .queue-item.active-call {
-      border-color: var(--active-border);
-      background: var(--active-bg);
+      border-color: var(--active-item-border);
+      background: var(--active-item-bg);
     }
 
     .queue-item.done-item {
-      opacity: 0.62;
+      opacity: 0.6;
       background: var(--done-bg);
     }
 
@@ -763,28 +776,28 @@
 
     .num-chip {
       min-width: 42px;
-      height: 34px;
+      height: 32px;
       padding: 0 7px;
-      border-radius: 10px;
+      border-radius: 9px;
       background: var(--chip-bg);
       color: var(--chip-ink);
       font-weight: 800;
       display: grid;
       place-items: center;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       flex-shrink: 0;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 0.1s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .num-chip:hover {
+    .num-chip-btn {
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.08s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .num-chip-btn:hover {
       border-color: var(--primary);
       box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
-    }
-
-    .num-chip:active {
-      transform: scale(0.95);
+      transform: translateY(-1px);
     }
 
     .active-call .num-chip {
@@ -792,48 +805,9 @@
       color: #fff;
     }
 
-    .detail-box {
-      background: var(--ghost-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .detail-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .detail-row:last-child {
-      margin-bottom: 0;
-    }
-
-    .detail-row strong {
-      color: var(--ink);
-      font-weight: 700;
-    }
-
-    .detail-name-display {
-      margin-top: 10px;
-      padding: 12px;
-      border-radius: 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      font-size: 1.05rem;
-      font-weight: 800;
-      word-break: break-all;
-      line-height: 1.45;
-    }
-
     .person-name {
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -842,7 +816,7 @@
     .tag {
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 4px 8px;
+      padding: 3px 8px;
       border-radius: 999px;
       flex-shrink: 0;
     }
@@ -862,42 +836,70 @@
       color: #475569;
     }
 
-    [data-theme="dark"] .tag-wait {
+    body[data-theme="dark"] .tag-wait {
       background: rgba(245, 158, 11, 0.2);
       color: #fcd34d;
     }
 
-    [data-theme="dark"] .tag-call {
-      background: rgba(16, 185, 129, 0.2);
+    body[data-theme="dark"] .tag-call {
+      background: rgba(16, 185, 129, 0.22);
       color: #6ee7b7;
     }
 
-    [data-theme="dark"] .tag-done {
-      background: rgba(148, 163, 184, 0.2);
+    body[data-theme="dark"] .tag-done {
+      background: rgba(148, 163, 184, 0.18);
       color: #cbd5e1;
     }
 
     .controls-bar {
-      margin-top: 14px;
-      padding-top: 14px;
+      margin-top: 12px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
     }
 
-    .controls-left {
+    .controls-progress {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .global-reset-bar {
+      margin-top: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .global-reset-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .global-reset-desc {
+      margin: 3px 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
     }
 
     .empty {
       text-align: center;
-      padding: 32px 12px;
+      padding: 22px 10px;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.86rem;
     }
 
     .toast-wrap {
@@ -912,19 +914,20 @@
     }
 
     .toast {
-      background: var(--toast-bg);
-      color: var(--toast-ink);
+      background: #0f172a;
+      color: #fff;
       padding: 11px 15px;
       border-radius: 12px;
       font-size: 0.86rem;
-      font-weight: 700;
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.22);
+      font-weight: 600;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: var(--modal-backdrop);
+      background: rgba(15, 23, 42, 0.62);
       display: none;
       align-items: center;
       justify-content: center;
@@ -938,12 +941,13 @@
 
     .modal-card {
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       background: var(--card);
+      color: var(--ink);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 22px;
-      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.3);
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.35);
     }
 
     .modal-card h2 {
@@ -956,6 +960,37 @@
       margin: 0 0 14px;
       font-size: 0.86rem;
       color: var(--muted);
+    }
+
+    .detail-list {
+      margin: 0 0 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--ghost-bg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .detail-label {
+      color: var(--muted);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .detail-value {
+      font-weight: 800;
+      text-align: right;
+      word-break: break-word;
     }
 
     .field {
@@ -985,125 +1020,112 @@
       margin-top: 6px;
     }
 
-    .global-admin-footer {
-      margin-top: 32px;
-      padding: 20px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
+    @media (max-width: 768px) {
+      .container {
+        padding: 14px 10px 44px;
+      }
 
-    .global-admin-info h3 {
-      margin: 0 0 4px;
-      font-size: 0.98rem;
-      font-weight: 800;
-    }
+      .two-column-sets {
+        gap: 10px;
+        margin-top: 14px;
+      }
 
-    .global-admin-info p {
-      margin: 0;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
+      .set-column {
+        gap: 12px;
+      }
 
-    @media (max-width: 600px) {
-      .global-admin-footer {
+      .trial-set-card {
+        padding: 12px;
+        gap: 10px;
+        border-radius: 14px;
+      }
+
+      .set-title {
+        font-size: 0.92rem;
+      }
+
+      .set-type-pill {
+        font-size: 0.66rem;
+        padding: 2px 7px;
+      }
+
+      .board {
+        padding: 12px;
+        gap: 8px;
+      }
+
+      .board-main {
+        font-size: 0.98rem;
+      }
+
+      .board-sub {
+        font-size: 0.74rem;
+      }
+
+      .stat-box {
+        min-width: 56px;
+        padding: 6px 8px;
+      }
+
+      .stat-box .num {
+        font-size: 1.05rem;
+      }
+
+      .stat-box .txt {
+        font-size: 0.65rem;
+      }
+
+      .sub-card {
+        padding: 10px;
+      }
+
+      .sub-card-title {
+        font-size: 0.82rem;
+      }
+
+      .form-row {
+        flex-direction: column;
+      }
+
+      .queue-item {
+        padding: 8px 9px;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .num-chip {
+        min-width: 36px;
+        height: 28px;
+        font-size: 0.76rem;
+      }
+
+      .person-name {
+        font-size: 0.8rem;
+      }
+
+      .tag {
+        font-size: 0.66rem;
+        padding: 2px 6px;
+      }
+
+      .turn-alert-banner {
         flex-direction: column;
         align-items: stretch;
-        text-align: center;
+        padding: 14px;
       }
-    }
 
-    /* 다음 순번 대기자 실시간 호출 알림 배너 */
-    .turn-alert-wrap {
-      position: fixed;
-      top: 72px;
-      right: 16px;
-      z-index: 70;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      width: min(420px, calc(100vw - 32px));
-      pointer-events: none;
-    }
-
-    @media (max-width: 600px) {
-      .turn-alert-wrap {
-        top: 66px;
-        left: 12px;
-        right: 12px;
-        width: auto;
+      .top-notice-banner {
+        margin-top: 12px;
+        min-height: 76px;
+        padding: 16px 14px;
+        gap: 10px;
+        flex-wrap: wrap;
       }
-    }
 
-    .turn-alert-banner {
-      pointer-events: auto;
-      background: linear-gradient(135deg, #059669 0%, #047857 100%);
-      color: #ffffff;
-      border: 2px solid #6ee7b7;
-      border-radius: 16px;
-      padding: 14px 16px;
-      box-shadow: 0 18px 36px -8px rgba(5, 150, 105, 0.5), 0 6px 14px rgba(0, 0, 0, 0.25);
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      animation: turnAlertSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes turnAlertSlideIn {
-      from {
-        opacity: 0;
-        transform: translateY(-14px) scale(0.97);
+      .header-notice-text {
+        font-size: 0.82rem;
+        word-break: break-word;
       }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .turn-alert-badge {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 800;
-      background: rgba(255, 255, 255, 0.22);
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 4px;
-    }
-
-    .turn-alert-title {
-      margin: 0;
-      font-size: 0.98rem;
-      font-weight: 900;
-      line-height: 1.35;
-      word-break: break-word;
-    }
-
-    .turn-alert-sub {
-      margin: 3px 0 0;
-      font-size: 0.8rem;
-      color: rgba(255, 255, 255, 0.92);
-    }
-
-    .turn-alert-close {
-      background: rgba(255, 255, 255, 0.2);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .turn-alert-close:hover {
-      background: rgba(255, 255, 255, 0.32);
     }
   </style>
 </head>
@@ -1113,14 +1135,14 @@
       <div class="brand">
         <div class="brand-badge">시련</div>
         <h1>파티/주간 시련 대기등록 시스템</h1>
-        <span class="creator-badge">제작자 : EZ</span>
+        <span class="creator-credit">제작자 : EZ</span>
       </div>
       <div class="header-actions">
-        <button type="button" class="sound-toggle-btn" id="soundToggleBtn" aria-pressed="true">
+        <button type="button" class="btn-sound-on btn-sm" id="soundToggleBtn" aria-pressed="true">
           순번 알림음 켜짐
         </button>
-        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-pressed="false">
-          다크 모드 전환
+        <button type="button" class="btn-ghost btn-sm" id="themeToggleBtn" aria-label="화면 테마 전환">
+          다크 모드
         </button>
         <div class="status-pill" id="syncPill" style="display: none;">
           <span class="status-dot" id="syncDot"></span>
@@ -1131,28 +1153,136 @@
   </header>
 
   <main class="container">
-    <div class="sets-grid" id="setsGrid"></div>
-
-    <section class="global-admin-footer" aria-label="관리자 통합 제어">
-      <div class="global-admin-info">
-        <h3>관리자 통합 제어</h3>
-        <p>파티시련 1~5번 및 주간시련 1~5번(총 10개 대기열)의 모든 순번과 대기 명단을 한 번에 초기화합니다.</p>
+    <section class="top-notice-banner" id="topNoticeBanner" aria-label="관리자 전용 공지사항">
+      <div class="header-notice-main">
+        <span class="header-notice-badge">관리자 공지</span>
+        <span class="header-notice-text empty-notice" id="headerNoticeText">
+          등록된 공지사항이 없습니다. (관리자 전용)
+        </span>
       </div>
-      <button type="button" class="btn-danger" id="globalResetOpenBtn">
-        전체 대기열 일괄 초기화
-      </button>
+      <div class="header-notice-actions" id="headerNoticeActions">
+        <button type="button" class="btn-primary btn-sm" id="noticeCreateBtn">관리자 작성</button>
+      </div>
+    </section>
+
+    <section class="turn-alert-banner" id="turnAlertBanner" style="display: none;" aria-live="assertive">
+      <div class="turn-alert-content">
+        <div>
+          <span class="turn-alert-tag" id="turnAlertSetLabel">다음 순번 호출</span>
+          <h2 class="turn-alert-title" id="turnAlertTitle">차례가 되었습니다!</h2>
+          <p class="turn-alert-sub" id="turnAlertSub">이전 시련이 종료되어 다음 순번으로 지정되었습니다.</p>
+        </div>
+      </div>
+      <button type="button" class="btn-ghost btn-sm" id="turnAlertDismissBtn">확인</button>
+    </section>
+
+    <div class="two-column-sets" id="setsGrid">
+      <div class="set-column" id="partyColumn" aria-label="파티시련 대기열 1~5번"></div>
+      <div class="set-column" id="weeklyColumn" aria-label="주간시련 대기열 1~5번"></div>
+    </div>
+
+    <section class="global-reset-bar" aria-label="전체 대기열 일괄 초기화">
+      <div>
+        <h2 class="global-reset-title">관리자 통합 제어 (파티시련 1~5 · 주간시련 1~5)</h2>
+        <p class="global-reset-desc">10개 대기열 세트의 순번과 대기 명단을 한꺼번에 초기화하려면 관리자 인증이 필요합니다.</p>
+      </div>
+      <button type="button" class="btn-danger" id="globalResetOpenBtn">전체 대기열 일괄 초기화</button>
     </section>
   </main>
 
+  <div class="modal-backdrop" id="noticeAuthModal" role="dialog" aria-modal="true" aria-labelledby="noticeModalTitle">
+    <div class="modal-card">
+      <h2 id="noticeModalTitle">관리자 전용 공지사항 등록</h2>
+      <p id="noticeModalDesc">관리자 계정과 비밀번호를 입력한 뒤 공지사항을 저장하거나 삭제하세요.</p>
+      <form id="noticeAuthForm" autocomplete="off">
+        <div class="field" id="noticeMessageField">
+          <label for="noticeMessageInput">공지사항 내용 (관리자 전용 · 줄바꿈 가능)</label>
+          <textarea
+            id="noticeMessageInput"
+            name="notice_message_field"
+            rows="3"
+            maxlength="300"
+            autocomplete="off"
+            placeholder="관리자 공지사항을 입력하세요 (Enter로 줄바꿈 가능)"
+          ></textarea>
+          <div class="color-picker-wrap" style="margin-top: 10px;">
+            <span class="color-picker-label">공지 글자색:</span>
+            <span id="noticeColorPicker" style="display: inline-flex; gap: 6px; flex-wrap: wrap;"></span>
+          </div>
+          <div class="format-toolbar">
+            <span class="color-picker-label">글자 스타일:</span>
+            <button type="button" class="format-toggle-btn" id="noticeBoldBtn" aria-pressed="false">
+              진하기 (B)
+            </button>
+            <button type="button" class="format-toggle-btn" id="noticeUnderlineBtn" aria-pressed="false">
+              밑줄 (U)
+            </button>
+          </div>
+          <div class="format-toolbar">
+            <span class="color-picker-label">글자 크기:</span>
+            <button type="button" class="format-toggle-btn" data-notice-size="sm" aria-pressed="false">
+              작게
+            </button>
+            <button type="button" class="format-toggle-btn" data-notice-size="md" aria-pressed="true">
+              보통
+            </button>
+            <button type="button" class="format-toggle-btn" data-notice-size="lg" aria-pressed="false">
+              크게
+            </button>
+            <button type="button" class="format-toggle-btn" data-notice-size="xl" aria-pressed="false">
+              아주 크게
+            </button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="noticeAdminEmailInput">관리자 계정</label>
+          <input
+            type="text"
+            id="noticeAdminEmailInput"
+            name="notice_admin_email_field"
+            autocomplete="off"
+            required
+          />
+        </div>
+        <div class="field">
+          <label for="noticeAdminPasswordInput">패스워드</label>
+          <input
+            type="password"
+            id="noticeAdminPasswordInput"
+            name="notice_admin_pass_field"
+            autocomplete="new-password"
+            required
+          />
+        </div>
+        <div class="error-msg" id="noticeAuthErrorMsg"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" id="noticeAuthCancelBtn">취소</button>
+          <button type="submit" class="btn-primary" id="noticeAuthSubmitBtn">관리자 인증 후 저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-card">
+      <h2 id="detailModalTitle">대기 순번 상세 정보</h2>
+      <p id="detailModalSubtitle">선택한 대기 순번의 등록 정보입니다.</p>
+      <div class="detail-list" id="detailModalBody"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" id="detailModalCloseBtn">닫기</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
     <div class="modal-card">
-      <h2 id="authModalTitle">관리자 인증 및 전체 초기화</h2>
-      <p id="authModalDesc">선택한 대기열을 초기화하려면 관리자 계정 정보를 입력하세요.</p>
+      <h2 id="authModalTitle">관리자 인증 및 초기화</h2>
+      <p id="authModalDesc">대기열을 초기화하려면 관리자 계정 정보를 입력하세요.</p>
       <form id="authForm" autocomplete="off">
         <div class="field">
           <label for="adminEmailInput">관리자 계정</label>
           <input
-            type="email"
+            type="text"
             id="adminEmailInput"
             name="admin_email_field"
             autocomplete="off"
@@ -1178,98 +1308,18 @@
     </div>
   </div>
 
-  <div class="modal-backdrop" id="entryDetailModal" role="dialog" aria-modal="true" aria-labelledby="entryDetailTitle">
-    <div class="modal-card">
-      <h2 id="entryDetailTitle">등록 정보 상세</h2>
-      <p id="entryDetailSub">순서 등록 단계에서 입력된 이름 또는 파티명입니다.</p>
-      <div class="detail-box">
-        <div class="detail-row">
-          <span>대기열 구분</span>
-          <strong id="detailSetLabel">-</strong>
-        </div>
-        <div class="detail-row">
-          <span>발급 순번 / 상태</span>
-          <strong id="detailNumberStatus">-</strong>
-        </div>
-        <div class="detail-row">
-          <span>등록 시각</span>
-          <strong id="detailCreatedAt">-</strong>
-        </div>
-        <div class="detail-name-display" id="detailFullName">-</div>
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn-primary" id="entryDetailCloseBtn">확인</button>
-      </div>
-    </div>
-  </div>
-
   <div class="toast-wrap" id="toastWrap"></div>
-  <div class="turn-alert-wrap" id="turnAlertWrap" aria-live="assertive"></div>
 
   <script>
     (function () {
       "use strict";
 
-      var STORAGE_KEY = "trial_queue_system_multi_v1";
-      var LEGACY_STORAGE_KEY = "trial_queue_system_state_v1";
-      var THEME_STORAGE_KEY = "trial_queue_display_theme_v1";
-      var SOUND_STORAGE_KEY = "trial_queue_turn_sound_v1";
+      var STORAGE_KEY = "trial_queue_system_state_v2";
+      var THEME_KEY = "trial_queue_theme_v1";
+      var SOUND_KEY = "trial_queue_sound_enabled_v1";
       var CLIENT_ID_KEY = "trial_queue_client_id_v1";
-      var CHANNEL_NAME = "trial_queue_system_channel_v1";
-      var RTDB_QUEUE_PATH = "trial_queue_system/v1";
-
-      var SET_IDS = [
-        "set1",
-        "set2",
-        "set3",
-        "set4",
-        "set5",
-        "set6",
-        "set7",
-        "set8",
-        "set9",
-        "set10"
-      ];
-      var SET_LABELS = {
-        set1: "파티시련 1",
-        set2: "파티시련 2",
-        set3: "파티시련 3",
-        set4: "파티시련 4",
-        set5: "파티시련 5",
-        set6: "주간시련 1",
-        set7: "주간시련 2",
-        set8: "주간시련 3",
-        set9: "주간시련 4",
-        set10: "주간시련 5"
-      };
-      var SET_TAGS = {
-        set1: "파티시련 세트 1",
-        set2: "파티시련 세트 2",
-        set3: "파티시련 세트 3",
-        set4: "파티시련 세트 4",
-        set5: "파티시련 세트 5",
-        set6: "주간시련 세트 1",
-        set7: "주간시련 세트 2",
-        set8: "주간시련 세트 3",
-        set9: "주간시련 세트 4",
-        set10: "주간시련 세트 5"
-      };
-
-      // 7가지 글자 색상 옵션 (기본, 파랑, 초록, 주황, 빨강, 노랑, 보라)
-      var NAME_COLORS = [
-        { key: "default", label: "기본" },
-        { key: "blue", label: "파랑" },
-        { key: "green", label: "초록" },
-        { key: "orange", label: "주황" },
-        { key: "red", label: "빨강" },
-        { key: "yellow", label: "노랑" },
-        { key: "purple", label: "보라" }
-      ];
-
-      var selectedColorBySet = {};
-      SET_IDS.forEach(function (setId) {
-        selectedColorBySet[setId] = "default";
-      });
+      var CHANNEL_NAME = "trial_queue_system_channel_v2";
+      var RTDB_QUEUE_PATH = "trial_queue_system/v2";
 
       var FIREBASE_RTDB_CONFIG = {
         apiKey: "AIzaSyC47h_gxrPzTpoOaT_04AivmjxPtYtHhjc",
@@ -1281,12 +1331,53 @@
         appId: "1:1086805021382:web:3fb12d9ccabb2659f9fdc7"
       };
 
-      function normalizeColorKey(colorKey) {
-        var found = NAME_COLORS.find(function (c) {
-          return c.key === colorKey;
-        });
-        return found ? found.key : "default";
+      var NAME_COLORS = [
+        { key: "default", label: "기본", swatch: "#64748b" },
+        { key: "blue", label: "파랑", swatch: "#2563eb" },
+        { key: "green", label: "초록", swatch: "#059669" },
+        { key: "orange", label: "주황", swatch: "#ea580c" },
+        { key: "red", label: "빨강", swatch: "#dc2626" },
+        { key: "yellow", label: "노랑", swatch: "#eab308" },
+        { key: "purple", label: "보라", swatch: "#7c3aed" }
+      ];
+
+      var VALID_COLOR_MAP = NAME_COLORS.reduce(function (acc, item) {
+        acc[item.key] = true;
+        return acc;
+      }, {});
+
+      var NOTICE_SIZE_MAP = {
+        sm: true,
+        md: true,
+        lg: true,
+        xl: true
+      };
+
+      function sanitizeColorKey(colorKey) {
+        return VALID_COLOR_MAP[colorKey] ? colorKey : "default";
       }
+
+      function sanitizeNoticeSize(sizeKey) {
+        return NOTICE_SIZE_MAP[sizeKey] ? sizeKey : "md";
+      }
+
+      var TRIAL_SETS = [
+        { id: "party-1", title: "파티시련 1", category: "파티시련", boardStyle: "var(--board-party-1)" },
+        { id: "party-2", title: "파티시련 2", category: "파티시련", boardStyle: "var(--board-party-2)" },
+        { id: "party-3", title: "파티시련 3", category: "파티시련", boardStyle: "var(--board-party-3)" },
+        { id: "party-4", title: "파티시련 4", category: "파티시련", boardStyle: "var(--board-party-4)" },
+        { id: "party-5", title: "파티시련 5", category: "파티시련", boardStyle: "var(--board-party-5)" },
+        { id: "weekly-1", title: "주간시련 1", category: "주간시련", boardStyle: "var(--board-weekly-1)" },
+        { id: "weekly-2", title: "주간시련 2", category: "주간시련", boardStyle: "var(--board-weekly-2)" },
+        { id: "weekly-3", title: "주간시련 3", category: "주간시련", boardStyle: "var(--board-weekly-3)" },
+        { id: "weekly-4", title: "주간시련 4", category: "주간시련", boardStyle: "var(--board-weekly-4)" },
+        { id: "weekly-5", title: "주간시련 5", category: "주간시련", boardStyle: "var(--board-weekly-5)" }
+      ];
+
+      var TRIAL_SET_MAP = TRIAL_SETS.reduce(function (acc, setMeta) {
+        acc[setMeta.id] = setMeta;
+        return acc;
+      }, {});
 
       function computeDualHash32(str) {
         var h1 = 0x811c9dc5 >>> 0;
@@ -1301,7 +1392,7 @@
         return h1.toString(16).padStart(8, "0") + ":" + h2.toString(16).padStart(8, "0");
       }
 
-      var ADMIN_ACCOUNT_SIG = computeDualHash32(["agam2045", "naver.com"].join("@"));
+      var ADMIN_ACCOUNT_SIG = computeDualHash32(["zoomuk"].join(""));
       var ADMIN_PASSCODE_SIG = computeDualHash32([1215, "0629"].join(""));
 
       function verifyAdminCredentials(email, password) {
@@ -1314,6 +1405,120 @@
           computeDualHash32(normalizedEmail) === ADMIN_ACCOUNT_SIG &&
           computeDualHash32(rawPassword) === ADMIN_PASSCODE_SIG;
         return Promise.resolve(ok);
+      }
+
+      function applyTheme(themeName) {
+        var isDark = themeName === "dark";
+        if (isDark) {
+          document.body.setAttribute("data-theme", "dark");
+        } else {
+          document.body.removeAttribute("data-theme");
+        }
+        var btn = document.getElementById("themeToggleBtn");
+        if (btn) {
+          btn.textContent = isDark ? "라이트 모드" : "다크 모드";
+          btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+        }
+        try {
+          window.localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+        } catch (_err) {
+          // 무시
+        }
+      }
+
+      function initTheme() {
+        var savedTheme = null;
+        try {
+          savedTheme = window.localStorage.getItem(THEME_KEY);
+        } catch (_err) {
+          savedTheme = null;
+        }
+        if (savedTheme === "dark" || savedTheme === "light") {
+          applyTheme(savedTheme);
+          return;
+        }
+        var prefersDark =
+          typeof window.matchMedia === "function" &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+        applyTheme(prefersDark ? "dark" : "light");
+      }
+
+      function getSoundEnabled() {
+        try {
+          var saved = window.localStorage.getItem(SOUND_KEY);
+          if (saved === null) return true;
+          return saved === "true";
+        } catch (_err) {
+          return true;
+        }
+      }
+
+      var soundEnabled = getSoundEnabled();
+      var audioCtx = null;
+
+      function updateSoundToggleUi() {
+        var btn = document.getElementById("soundToggleBtn");
+        if (!btn) return;
+        btn.classList.remove("btn-ghost", "btn-sound-on", "btn-sound-off");
+        btn.classList.add(soundEnabled ? "btn-sound-on" : "btn-sound-off");
+        btn.textContent = soundEnabled ? "순번 알림음 켜짐" : "순번 알림음 꺼짐";
+        btn.setAttribute("aria-pressed", soundEnabled ? "true" : "false");
+      }
+
+      function playTurnChime() {
+        if (!soundEnabled) return;
+        try {
+          var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) {
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume().catch(function () {});
+          }
+          var now = audioCtx.currentTime;
+          var notes = [587.33, 783.99, 1046.5];
+          notes.forEach(function (freq, idx) {
+            var osc = audioCtx.createOscillator();
+            var gain = audioCtx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+            gain.gain.setValueAtTime(0.0001, now + idx * 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.14 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 0.36);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.14);
+            osc.stop(now + idx * 0.14 + 0.38);
+          });
+        } catch (_err) {
+          // 오디오 제한 환경 무시
+        }
+      }
+
+      function triggerTurnVibration() {
+        try {
+          if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+            navigator.vibrate([180, 90, 180, 90, 260]);
+          }
+        } catch (_err) {
+          // 진동 미지원 기기 무시
+        }
+      }
+
+      function sendSystemTurnNotification(setTitle, entryNumber, entryName) {
+        try {
+          if (typeof window.Notification === "undefined") return;
+          if (window.Notification.permission === "granted") {
+            var bodyText = entryNumber + "번 · " + entryName + "님 차례입니다!";
+            new window.Notification(setTitle + " 다음 순번 호출", {
+              body: bodyText,
+              tag: "trial-turn-" + setTitle + "-" + entryNumber
+            });
+          }
+        } catch (_err) {
+          // 무시
+        }
       }
 
       function getClientId() {
@@ -1330,263 +1535,108 @@
         }
       }
 
-      function applyDisplayTheme(theme) {
-        var targetTheme = theme === "dark" ? "dark" : "light";
-        document.documentElement.setAttribute("data-theme", targetTheme);
-        var btn = document.getElementById("themeToggleBtn");
-        if (btn) {
-          var isDark = targetTheme === "dark";
-          btn.textContent = isDark ? "라이트 모드 전환" : "다크 모드 전환";
-          btn.setAttribute("aria-pressed", isDark ? "true" : "false");
-        }
-        try {
-          window.localStorage.setItem(THEME_STORAGE_KEY, targetTheme);
-        } catch (_err) {
-          // 스토리지 제한 환경 무시
-        }
-      }
-
-      function initDisplayTheme() {
-        var saved = "light";
-        try {
-          var stored = window.localStorage.getItem(THEME_STORAGE_KEY);
-          if (stored === "dark" || stored === "light") {
-            saved = stored;
-          }
-        } catch (_err) {
-          saved = "light";
-        }
-        applyDisplayTheme(saved);
-      }
-
-      function toggleDisplayTheme() {
-        var current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
-        applyDisplayTheme(current === "dark" ? "light" : "dark");
-      }
-
       var clientId = getClientId();
+      var selectedColors = {};
+      TRIAL_SETS.forEach(function (setMeta) {
+        selectedColors[setMeta.id] = "default";
+      });
 
-      function createEmptySingleQueue() {
+      function createEmptySetState() {
         return { lastNumber: 0, entries: [] };
       }
 
-      function createEmptyMultiState() {
-        var sets = {};
-        SET_IDS.forEach(function (setId) {
-          sets[setId] = createEmptySingleQueue();
-        });
-        return { sets: sets };
+      function createEmptyNotice() {
+        return {
+          message: "",
+          color: "default",
+          bold: false,
+          underline: false,
+          size: "md",
+          updatedAt: 0
+        };
       }
 
-      var memoryState = createEmptyMultiState();
+      function createInitialSystemState() {
+        var sets = {};
+        TRIAL_SETS.forEach(function (setMeta) {
+          sets[setMeta.id] = createEmptySetState();
+        });
+        return { sets: sets, notice: createEmptyNotice() };
+      }
+
+      function normalizeNotice(rawNotice) {
+        if (!rawNotice || typeof rawNotice !== "object") {
+          return createEmptyNotice();
+        }
+        var msg = typeof rawNotice.message === "string" ? rawNotice.message.trim().slice(0, 300) : "";
+        return {
+          message: msg,
+          color: sanitizeColorKey(rawNotice.color),
+          bold: Boolean(rawNotice.bold),
+          underline: Boolean(rawNotice.underline),
+          size: sanitizeNoticeSize(rawNotice.size),
+          updatedAt: Number.isFinite(Number(rawNotice.updatedAt)) ? Number(rawNotice.updatedAt) : 0
+        };
+      }
+
+      function normalizeSetState(rawSet) {
+        if (!rawSet || typeof rawSet !== "object") {
+          return createEmptySetState();
+        }
+        var entries = Array.isArray(rawSet.entries)
+          ? rawSet.entries
+              .filter(function (item) {
+                return item && typeof item.id === "string" && typeof item.name === "string";
+              })
+              .map(function (item) {
+                var status =
+                  item.status === "active" || item.status === "done" ? item.status : "waiting";
+                return {
+                  id: item.id,
+                  number: Number.isFinite(Number(item.number)) ? Number(item.number) : 0,
+                  name: item.name,
+                  color: sanitizeColorKey(item.color),
+                  ownerId: typeof item.ownerId === "string" ? item.ownerId : "",
+                  status: status,
+                  createdAt: Number.isFinite(Number(item.createdAt)) ? Number(item.createdAt) : Date.now()
+                };
+              })
+          : [];
+        var maxNum = entries.reduce(function (acc, cur) {
+          return Math.max(acc, cur.number || 0);
+        }, 0);
+        var lastNumber = Number.isFinite(Number(rawSet.lastNumber))
+          ? Math.max(Number(rawSet.lastNumber), maxNum)
+          : maxNum;
+
+        return { lastNumber: lastNumber, entries: entries };
+      }
+
+      function normalizeSystemState(raw) {
+        var base = createInitialSystemState();
+        if (!raw || typeof raw !== "object") {
+          return base;
+        }
+        if (raw.sets && typeof raw.sets === "object") {
+          TRIAL_SETS.forEach(function (setMeta) {
+            base.sets[setMeta.id] = normalizeSetState(raw.sets[setMeta.id]);
+          });
+          base.notice = normalizeNotice(raw.notice);
+          return base;
+        }
+        if (Array.isArray(raw.entries) || typeof raw.lastNumber !== "undefined") {
+          base.sets["party-1"] = normalizeSetState(raw);
+        }
+        base.notice = normalizeNotice(raw.notice);
+        return base;
+      }
+
+      var memoryState = createInitialSystemState();
+      var previousStateSnapshot = null;
+      var activeTurnAlert = null;
       var channel = null;
       var rtdbRef = null;
       var remoteSyncReady = false;
-      var pendingResetSetId = null;
-      var soundEnabled = true;
-      var audioCtx = null;
-      var prevSnapshotBySet = null;
-      var alertedTurnKeys = {};
-
-      function loadSoundPreference() {
-        try {
-          var saved = window.localStorage.getItem(SOUND_STORAGE_KEY);
-          if (saved === "off") {
-            soundEnabled = false;
-          } else {
-            soundEnabled = true;
-          }
-        } catch (_err) {
-          soundEnabled = true;
-        }
-        updateSoundToggleButton();
-      }
-
-      function updateSoundToggleButton() {
-        var btn = document.getElementById("soundToggleBtn");
-        if (!btn) return;
-        btn.textContent = soundEnabled ? "순번 알림음 켜짐" : "순번 알림음 꺼짐";
-        btn.classList.toggle("muted", !soundEnabled);
-        btn.setAttribute("aria-pressed", soundEnabled ? "true" : "false");
-      }
-
-      function unlockAudioContext() {
-        try {
-          var AudioContextCtor = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContextCtor) return null;
-          if (!audioCtx) {
-            audioCtx = new AudioContextCtor();
-          }
-          if (audioCtx.state === "suspended") {
-            audioCtx.resume();
-          }
-          return audioCtx;
-        } catch (_err) {
-          return null;
-        }
-      }
-
-      function playTurnChime() {
-        if (!soundEnabled) return;
-        var ctx = unlockAudioContext();
-        if (!ctx) return;
-        try {
-          var now = ctx.currentTime;
-          var notes = [587.33, 783.99, 1046.5];
-          notes.forEach(function (freq, idx) {
-            var osc = ctx.createOscillator();
-            var gain = ctx.createGain();
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(freq, now + idx * 0.14);
-
-            gain.gain.setValueAtTime(0.0001, now + idx * 0.14);
-            gain.gain.exponentialRampToValueAtTime(0.24, now + idx * 0.14 + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 0.42);
-
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(now + idx * 0.14);
-            osc.stop(now + idx * 0.14 + 0.44);
-          });
-        } catch (_err) {
-          // 오디오 재생 제한 환경 무시
-        }
-      }
-
-      function triggerMobileVibration() {
-        try {
-          if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
-            navigator.vibrate([220, 110, 220, 110, 320]);
-          }
-        } catch (_err) {
-          // 진동 미지원 브라우저 무시
-        }
-      }
-
-      function showTurnAlertBanner(setId, entry) {
-        var wrap = document.getElementById("turnAlertWrap");
-        if (!wrap || !entry) return;
-
-        var setLabel = SET_LABELS[setId] || setId;
-        var banner = document.createElement("div");
-        banner.className = "turn-alert-banner";
-        banner.setAttribute("role", "alert");
-
-        var content = document.createElement("div");
-        var badge = document.createElement("span");
-        badge.className = "turn-alert-badge";
-        badge.textContent = setLabel + " · 다음 순번 호출";
-
-        var title = document.createElement("p");
-        title.className = "turn-alert-title";
-        title.textContent = entry.number + "번 · " + entry.name + "님 차례입니다!";
-
-        var sub = document.createElement("p");
-        sub.className = "turn-alert-sub";
-        sub.textContent = "이전 시련이 종료되었습니다. 입장 준비를 해주세요.";
-
-        content.appendChild(badge);
-        content.appendChild(title);
-        content.appendChild(sub);
-
-        var closeBtn = document.createElement("button");
-        closeBtn.type = "button";
-        closeBtn.className = "turn-alert-close";
-        closeBtn.textContent = "확인";
-        closeBtn.addEventListener("click", function () {
-          if (banner.parentNode) {
-            banner.parentNode.removeChild(banner);
-          }
-        });
-
-        banner.appendChild(content);
-        banner.appendChild(closeBtn);
-        wrap.appendChild(banner);
-      }
-
-      function sendSystemNotification(setId, entry) {
-        try {
-          if (typeof window.Notification === "function" && Notification.permission === "granted") {
-            var setLabel = SET_LABELS[setId] || setId;
-            new Notification(setLabel + " 순번 호출 알림", {
-              body: entry.number + "번 · " + entry.name + "님 차례입니다! 이전 시련이 종료되었습니다."
-            });
-          }
-        } catch (_err) {
-          // 알림 미지원 환경 무시
-        }
-      }
-
-      function requestBrowserNotificationPermission() {
-        try {
-          if (typeof window.Notification === "function" && Notification.permission === "default") {
-            Notification.requestPermission();
-          }
-        } catch (_err) {
-          // 무시
-        }
-      }
-
-      function toggleSoundSetting() {
-        soundEnabled = !soundEnabled;
-        try {
-          window.localStorage.setItem(SOUND_STORAGE_KEY, soundEnabled ? "on" : "off");
-        } catch (_err) {
-          // 무시
-        }
-        updateSoundToggleButton();
-        if (soundEnabled) {
-          unlockAudioContext();
-          playTurnChime();
-          triggerMobileVibration();
-          showToast("순번 호출 알림음이 켜졌습니다.");
-        } else {
-          showToast("순번 호출 알림음이 꺼졌습니다.");
-        }
-      }
-
-      function evaluateNextTurnNotifications(state) {
-        var nextSnapshot = {};
-
-        SET_IDS.forEach(function (setId) {
-          var single = normalizeSingleQueue(state.sets[setId]);
-          var sorted = single.entries.slice().sort(function (a, b) {
-            return a.number - b.number;
-          });
-          var activeEntry = sorted.find(function (e) {
-            return e.status === "active";
-          });
-          var doneEntries = sorted.filter(function (e) {
-            return e.status === "done";
-          });
-          var nextWaiting = sorted.find(function (e) {
-            return e.status === "waiting";
-          });
-
-          var prev = prevSnapshotBySet ? prevSnapshotBySet[setId] : null;
-          if (prev && prev.activeId) {
-            var justEnded = doneEntries.some(function (d) {
-              return d.id === prev.activeId;
-            });
-            if (justEnded && nextWaiting && nextWaiting.ownerId === clientId) {
-              var alertKey = setId + ":" + prev.activeId + "->" + nextWaiting.id;
-              if (!alertedTurnKeys[alertKey]) {
-                alertedTurnKeys[alertKey] = true;
-                playTurnChime();
-                triggerMobileVibration();
-                showTurnAlertBanner(setId, nextWaiting);
-                sendSystemNotification(setId, nextWaiting);
-              }
-            }
-          }
-
-          nextSnapshot[setId] = {
-            activeId: activeEntry ? activeEntry.id : ""
-          };
-        });
-
-        prevSnapshotBySet = nextSnapshot;
-      }
 
       try {
         if (typeof window.BroadcastChannel === "function") {
@@ -1601,166 +1651,24 @@
         channel = null;
       }
 
-      function normalizeSingleQueue(raw) {
-        if (!raw || typeof raw !== "object") {
-          return createEmptySingleQueue();
-        }
-        var entries = Array.isArray(raw.entries)
-          ? raw.entries
-              .filter(function (item) {
-                return item && typeof item.id === "string" && typeof item.name === "string";
-              })
-              .map(function (item) {
-                var status =
-                  item.status === "active" || item.status === "done" ? item.status : "waiting";
-                return {
-                  id: item.id,
-                  number: Number.isFinite(Number(item.number)) ? Number(item.number) : 0,
-                  name: item.name,
-                  color: normalizeColorKey(item.color),
-                  ownerId: typeof item.ownerId === "string" ? item.ownerId : "",
-                  status: status,
-                  createdAt: Number.isFinite(Number(item.createdAt)) ? Number(item.createdAt) : Date.now()
-                };
-              })
-          : [];
-        var maxNum = entries.reduce(function (acc, cur) {
-          return Math.max(acc, cur.number || 0);
-        }, 0);
-        var lastNumber = Number.isFinite(Number(raw.lastNumber))
-          ? Math.max(Number(raw.lastNumber), maxNum)
-          : maxNum;
-
-        return { lastNumber: lastNumber, entries: entries };
-      }
-
-      function normalizeMultiState(raw) {
-        if (!raw || typeof raw !== "object") {
-          return createEmptyMultiState();
-        }
-        if (raw.sets && typeof raw.sets === "object") {
-          var normalizedSets = {};
-          SET_IDS.forEach(function (setId) {
-            normalizedSets[setId] = normalizeSingleQueue(raw.sets[setId]);
-          });
-          return { sets: normalizedSets };
-        }
-        if (Array.isArray(raw.entries) || typeof raw.lastNumber !== "undefined") {
-          var legacyMigrated = createEmptyMultiState();
-          legacyMigrated.sets.set1 = normalizeSingleQueue(raw);
-          return legacyMigrated;
-        }
-        return createEmptyMultiState();
-      }
-
-      function buildSetSections() {
-        var grid = document.getElementById("setsGrid");
-        if (!grid) return;
-        grid.innerHTML = "";
-
-        var leftCol = document.createElement("div");
-        leftCol.className = "sets-column";
-        leftCol.setAttribute("aria-label", "파티시련 1번 ~ 5번");
-
-        var rightCol = document.createElement("div");
-        rightCol.className = "sets-column";
-        rightCol.setAttribute("aria-label", "주간시련 1번 ~ 5번");
-
-        SET_IDS.forEach(function (setId, index) {
-          var label = SET_LABELS[setId];
-          var tagText = SET_TAGS[setId];
-
-          var section = document.createElement("section");
-          section.className = "queue-set";
-          section.setAttribute("aria-label", label);
-
-          section.innerHTML =
-            '<div class="set-header-bar">' +
-              '<h2 class="set-title">' + label + '</h2>' +
-              '<span class="set-tag">' + tagText + '</span>' +
-            '</div>' +
-            '<div class="board" aria-live="polite">' +
-              '<div>' +
-                '<span class="board-label">' + label + ' · 현재 진행 / 호출</span>' +
-                '<h3 class="board-main" id="boardTitle_' + setId + '">진행 중인 시련 없음</h3>' +
-                '<p class="board-sub" id="boardSub_' + setId + '">이름을 입력하고 \'순서 등록\'을 눌러 대기열에 참여하세요.</p>' +
-              '</div>' +
-              '<div class="board-stats">' +
-                '<div class="stat-box">' +
-                  '<div class="num" id="waitingCount_' + setId + '">0</div>' +
-                  '<div class="txt">대기 인원</div>' +
-                '</div>' +
-                '<div class="stat-box">' +
-                  '<div class="num" id="issuedCount_' + setId + '">0</div>' +
-                  '<div class="txt">발급 번호</div>' +
-                '</div>' +
-              '</div>' +
-            '</div>' +
-            '<div class="card">' +
-              '<h3 class="card-title">순서 등록</h3>' +
-              '<form id="registerForm_' + setId + '" class="form-stack" autocomplete="off">' +
-                '<div class="form-row">' +
-                  '<input type="text" id="nameInput_' + setId + '" maxlength="24" placeholder="' + label + ' 이름 또는 파티명 입력" required />' +
-                  '<button type="submit" class="btn-primary" id="registerBtn_' + setId + '">순서 등록</button>' +
-                '</div>' +
-                '<div class="color-picker-wrap">' +
-                  '<span class="color-picker-label">명단 글자 색상</span>' +
-                  '<div class="color-options" id="colorOptions_' + setId + '" role="group" aria-label="' + label + ' 글자 색상 선택"></div>' +
-                '</div>' +
-              '</form>' +
-            '</div>' +
-            '<div class="card" id="myTicketSection_' + setId + '" style="display: none;">' +
-              '<h3 class="card-title">내 번호표</h3>' +
-              '<div id="myTicketContainer_' + setId + '"></div>' +
-            '</div>' +
-            '<div class="card">' +
-              '<h3 class="card-title">' +
-                '<span>대기 명단</span>' +
-                '<span id="listSummary_' + setId + '" style="font-size: 0.78rem; color: var(--muted); font-weight: 600;">0명</span>' +
-              '</h3>' +
-              '<ul class="queue-list" id="queueList_' + setId + '"></ul>' +
-              '<div class="controls-bar">' +
-                '<div class="controls-left">' +
-                  '<button type="button" class="btn-accent" id="startBtn_' + setId + '">시련시작</button>' +
-                  '<button type="button" class="btn-warning" id="endBtn_' + setId + '">시련 종료</button>' +
-                '</div>' +
-                '<button type="button" class="btn-danger" id="resetOpenBtn_' + setId + '">전체 초기화</button>' +
-              '</div>' +
-            '</div>';
-
-          if (index < 5) {
-            leftCol.appendChild(section);
-          } else {
-            rightCol.appendChild(section);
-          }
-        });
-
-        grid.appendChild(leftCol);
-        grid.appendChild(rightCol);
-      }
-
-      function loadState() {
+      function loadSystemState() {
         try {
           var rawStr = window.localStorage.getItem(STORAGE_KEY);
           if (!rawStr) {
-            var legacyStr = window.localStorage.getItem(LEGACY_STORAGE_KEY);
-            if (legacyStr) {
-              memoryState = normalizeMultiState(JSON.parse(legacyStr));
-              return memoryState;
-            }
-            return normalizeMultiState(memoryState);
+            return normalizeSystemState(memoryState);
           }
-          memoryState = normalizeMultiState(JSON.parse(rawStr));
+          var parsed = JSON.parse(rawStr);
+          memoryState = normalizeSystemState(parsed);
           return memoryState;
         } catch (_err) {
-          return normalizeMultiState(memoryState);
+          return normalizeSystemState(memoryState);
         }
       }
 
       function persistLocalAndNotify(cleanState, notifyBroadcast) {
-        memoryState = cleanState;
+        memoryState = normalizeSystemState(cleanState);
         try {
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanState));
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(memoryState));
         } catch (_err) {
           // 스토리지 제한 환경 무시
         }
@@ -1774,50 +1682,66 @@
         render();
       }
 
-      function runStateTransaction(mutatorFn, toastMessage) {
-        var fallbackCurrent = loadState();
-        var fallbackNext = normalizeMultiState(mutatorFn(normalizeMultiState(fallbackCurrent)));
+      function runStateTransaction(mutatorFn, options) {
+        var opts = options || {};
+        var currentState = loadSystemState();
 
-        if (!rtdbRef || typeof rtdbRef.transaction !== "function") {
-          persistLocalAndNotify(fallbackNext, true);
-          if (toastMessage) showToast(toastMessage);
-          return Promise.resolve(fallbackNext);
-        }
-
-        return new Promise(function (resolve) {
-          var committedState = fallbackNext;
-          try {
+        if (rtdbRef && typeof rtdbRef.transaction === "function" && remoteSyncReady) {
+          return new Promise(function (resolve) {
+            var committedValue = null;
             rtdbRef.transaction(
-              function (currentData) {
-                var base = currentData && typeof currentData === "object"
-                  ? normalizeMultiState(currentData)
-                  : loadState();
-                return normalizeMultiState(mutatorFn(base));
+              function (latestRaw) {
+                var base = normalizeSystemState(latestRaw || currentState);
+                var next = mutatorFn(base);
+                return normalizeSystemState(next);
               },
               function (error, committed, snapshot) {
                 if (error) {
-                  console.error("트랜잭션 실행 오류:", error);
+                  console.error("Realtime Database 트랜잭션 오류:", error);
+                  var fallbackNext = normalizeSystemState(mutatorFn(currentState));
                   persistLocalAndNotify(fallbackNext, true);
-                  if (toastMessage) showToast(toastMessage);
+                  if (typeof opts.onSuccess === "function") {
+                    opts.onSuccess(fallbackNext);
+                  }
                   resolve(fallbackNext);
                   return;
                 }
-                if (committed && snapshot && snapshot.val()) {
-                  committedState = normalizeMultiState(snapshot.val());
+                if (committed && snapshot) {
+                  committedValue = normalizeSystemState(snapshot.val());
+                  persistLocalAndNotify(committedValue, true);
+                  if (typeof opts.onSuccess === "function") {
+                    opts.onSuccess(committedValue);
+                  }
+                  resolve(committedValue);
+                } else {
+                  var localNext = normalizeSystemState(mutatorFn(currentState));
+                  persistLocalAndNotify(localNext, true);
+                  if (typeof opts.onSuccess === "function") {
+                    opts.onSuccess(localNext);
+                  }
+                  resolve(localNext);
                 }
-                persistLocalAndNotify(committedState, true);
-                if (toastMessage) showToast(toastMessage);
-                resolve(committedState);
               },
               false
             );
-          } catch (txErr) {
-            console.error("트랜잭션 호출 예외:", txErr);
-            persistLocalAndNotify(fallbackNext, true);
-            if (toastMessage) showToast(toastMessage);
-            resolve(fallbackNext);
+          });
+        }
+
+        var nextState = normalizeSystemState(mutatorFn(currentState));
+        persistLocalAndNotify(nextState, true);
+        if (rtdbRef) {
+          try {
+            rtdbRef.set(nextState).catch(function (err) {
+              console.error("Realtime Database 동기화 오류:", err);
+            });
+          } catch (err) {
+            console.error("Realtime Database 쓰기 오류:", err);
           }
-        });
+        }
+        if (typeof opts.onSuccess === "function") {
+          opts.onSuccess(nextState);
+        }
+        return Promise.resolve(nextState);
       }
 
       function showToast(msg) {
@@ -1832,13 +1756,6 @@
             el.parentNode.removeChild(el);
           }
         }, 2600);
-      }
-
-      function bindClick(id, handler) {
-        var el = document.getElementById(id);
-        if (el) {
-          el.addEventListener("click", handler);
-        }
       }
 
       function loadExternalScript(src) {
@@ -1920,7 +1837,7 @@
               function (snapshot) {
                 var val = snapshot.val();
                 if (val && typeof val === "object") {
-                  var normalized = normalizeMultiState(val);
+                  var normalized = normalizeSystemState(val);
                   memoryState = normalized;
                   try {
                     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
@@ -1932,12 +1849,14 @@
                   if (dot) dot.style.background = "#10b981";
                   render();
                 } else if (!remoteSyncReady) {
-                  var localCurrent = loadState();
-                  var hasData = SET_IDS.some(function (id) {
-                    var s = localCurrent.sets[id];
-                    return s && (s.entries.length > 0 || s.lastNumber > 0);
-                  });
-                  if (hasData) {
+                  var localCurrent = loadSystemState();
+                  var hasAnyData =
+                    Boolean(localCurrent.notice && localCurrent.notice.message) ||
+                    TRIAL_SETS.some(function (s) {
+                      var st = localCurrent.sets[s.id];
+                      return st && (st.entries.length > 0 || st.lastNumber > 0);
+                    });
+                  if (hasAnyData) {
                     rtdbRef.set(localCurrent);
                   }
                   remoteSyncReady = true;
@@ -1962,366 +1881,996 @@
           });
       }
 
-      function renderColorPickers() {
-        SET_IDS.forEach(function (setId) {
-          var container = document.getElementById("colorOptions_" + setId);
-          if (!container) return;
-          var currentColor = normalizeColorKey(selectedColorBySet[setId]);
-          container.innerHTML = "";
-
-          NAME_COLORS.forEach(function (colorOpt) {
-            var btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "color-chip-btn" + (currentColor === colorOpt.key ? " active" : "");
-            btn.setAttribute("aria-pressed", currentColor === colorOpt.key ? "true" : "false");
-
-            var swatch = document.createElement("span");
-            swatch.className = "color-swatch swatch-" + colorOpt.key;
-
-            var label = document.createElement("span");
-            label.textContent = colorOpt.label;
-
-            btn.appendChild(swatch);
-            btn.appendChild(label);
-
-            btn.addEventListener("click", function () {
-              selectedColorBySet[setId] = colorOpt.key;
-              renderColorPickers();
-            });
-
-            container.appendChild(btn);
-          });
-        });
-      }
-
       function registerEntry(setId, name, colorKey) {
+        var setMeta = TRIAL_SET_MAP[setId];
+        if (!setMeta) return;
         var trimmed = String(name || "").trim();
         if (!trimmed) {
           showToast("이름 또는 파티명을 입력해 주세요.");
           return;
         }
-        unlockAudioContext();
-        requestBrowserNotificationPermission();
-        var chosenColor = normalizeColorKey(colorKey || selectedColorBySet[setId]);
-        var issuedNumber = 0;
+        var chosenColor = sanitizeColorKey(colorKey || selectedColors[setId]);
+        var issuedNum = 0;
 
-        runStateTransaction(function (state) {
-          var targetSet = normalizeSingleQueue(state.sets[setId]);
-          var nextNum = (targetSet.lastNumber || 0) + 1;
-          issuedNumber = nextNum;
-
-          var entry = {
-            id: "t_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7),
-            number: nextNum,
-            name: trimmed,
-            color: chosenColor,
-            ownerId: clientId,
-            status: "waiting",
-            createdAt: Date.now()
-          };
-
-          var nextSets = Object.assign({}, state.sets);
-          nextSets[setId] = {
-            lastNumber: nextNum,
-            entries: targetSet.entries.concat(entry)
-          };
-          return { sets: nextSets };
-        }, SET_LABELS[setId] + " · " + (issuedNumber || "") + "번으로 등록되었습니다.");
+        runStateTransaction(
+          function (state) {
+            var next = normalizeSystemState(state);
+            var targetSet = normalizeSetState(next.sets[setId]);
+            var nextNum = (targetSet.lastNumber || 0) + 1;
+            issuedNum = nextNum;
+            var entry = {
+              id: "t_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7),
+              number: nextNum,
+              name: trimmed,
+              color: chosenColor,
+              ownerId: clientId,
+              status: "waiting",
+              createdAt: Date.now()
+            };
+            next.sets[setId] = {
+              lastNumber: nextNum,
+              entries: targetSet.entries.concat(entry)
+            };
+            return next;
+          },
+          {
+            onSuccess: function () {
+              showToast("[" + setMeta.title + "] " + issuedNum + "번으로 등록되었습니다.");
+            }
+          }
+        );
       }
 
       function cancelMyEntry(setId, entryId) {
-        var current = loadState();
-        var targetSet = normalizeSingleQueue(current.sets[setId]);
-        var target = targetSet.entries.find(function (e) {
-          return e.id === entryId && e.ownerId === clientId;
-        });
-        if (!target) {
-          showToast("취소할 수 있는 번호표가 없습니다.");
-          return;
-        }
-        if (target.status === "done") {
-          showToast("이미 완료된 순번입니다.");
-          return;
-        }
+        var setMeta = TRIAL_SET_MAP[setId];
+        if (!setMeta) return;
+        var cancelledNum = null;
+        var feedbackMsg = "";
 
-        var feedbackMsg = SET_LABELS[setId] + " · " + target.number + "번 대기를 취소했습니다.";
-
-        runStateTransaction(function (state) {
-          var curSet = normalizeSingleQueue(state.sets[setId]);
-          var filtered = curSet.entries.filter(function (e) {
-            return e.id !== entryId;
-          });
-          var nextSets = Object.assign({}, state.sets);
-          nextSets[setId] = {
-            lastNumber: curSet.lastNumber,
-            entries: filtered
-          };
-          return { sets: nextSets };
-        }, feedbackMsg);
+        runStateTransaction(
+          function (state) {
+            var next = normalizeSystemState(state);
+            var targetSet = normalizeSetState(next.sets[setId]);
+            var target = targetSet.entries.find(function (e) {
+              return e.id === entryId && e.ownerId === clientId;
+            });
+            if (!target) {
+              feedbackMsg = "취소할 수 있는 번호표가 없습니다.";
+              return next;
+            }
+            if (target.status === "done") {
+              feedbackMsg = "이미 완료된 순번입니다.";
+              return next;
+            }
+            cancelledNum = target.number;
+            feedbackMsg = "[" + setMeta.title + "] " + target.number + "번 대기를 취소했습니다.";
+            next.sets[setId] = {
+              lastNumber: targetSet.lastNumber,
+              entries: targetSet.entries.filter(function (e) {
+                return e.id !== entryId;
+              })
+            };
+            return next;
+          },
+          {
+            onSuccess: function () {
+              if (feedbackMsg) {
+                showToast(feedbackMsg);
+              }
+            }
+          }
+        );
       }
 
       function startTrial(setId) {
-        var current = loadState();
-        var targetSet = normalizeSingleQueue(current.sets[setId]);
-        var sorted = targetSet.entries.slice().sort(function (a, b) {
-          return a.number - b.number;
-        });
-        var activeEntry = sorted.find(function (e) {
-          return e.status === "active";
-        });
-        var nextWaiting = sorted.find(function (e) {
-          return e.status === "waiting";
-        });
+        var setMeta = TRIAL_SET_MAP[setId];
+        if (!setMeta) return;
+        var feedbackMsg = "";
 
-        if (activeEntry) {
-          showToast(SET_LABELS[setId] + " · 이미 " + activeEntry.number + "번(" + activeEntry.name + ") 시련이 진행 중입니다.");
-          return;
-        }
-        if (!nextWaiting) {
-          showToast(SET_LABELS[setId] + "에 진행할 대기자가 없습니다.");
-          return;
-        }
-
-        var feedbackMsg = SET_LABELS[setId] + " · " + nextWaiting.number + "번(" + nextWaiting.name + ") 시련을 시작합니다.";
-
-        runStateTransaction(function (state) {
-          var curSet = normalizeSingleQueue(state.sets[setId]);
-          var curSorted = curSet.entries.slice().sort(function (a, b) {
-            return a.number - b.number;
-          });
-          var curActive = curSorted.find(function (e) {
-            return e.status === "active";
-          });
-          var curWaiting = curSorted.find(function (e) {
-            return e.status === "waiting";
-          });
-
-          if (curActive || !curWaiting) {
-            return state;
-          }
-
-          var nextEntries = curSorted.map(function (item) {
-            if (item.id === curWaiting.id) {
-              return Object.assign({}, item, { status: "active" });
+        runStateTransaction(
+          function (state) {
+            var next = normalizeSystemState(state);
+            var targetSet = normalizeSetState(next.sets[setId]);
+            var sorted = targetSet.entries.slice().sort(function (a, b) {
+              return a.number - b.number;
+            });
+            var activeEntry = sorted.find(function (e) {
+              return e.status === "active";
+            });
+            if (activeEntry) {
+              feedbackMsg =
+                "[" + setMeta.title + "] 이미 " + activeEntry.number + "번(" + activeEntry.name + ") 시련이 진행 중입니다.";
+              return next;
             }
-            return item;
-          });
+            var nextWaiting = sorted.find(function (e) {
+              return e.status === "waiting";
+            });
+            if (!nextWaiting) {
+              feedbackMsg = "[" + setMeta.title + "] 시작할 대기자가 없습니다.";
+              return next;
+            }
 
-          var nextSets = Object.assign({}, state.sets);
-          nextSets[setId] = {
-            lastNumber: curSet.lastNumber,
-            entries: nextEntries
-          };
-          return { sets: nextSets };
-        }, feedbackMsg);
+            next.sets[setId] = {
+              lastNumber: targetSet.lastNumber,
+              entries: sorted.map(function (item) {
+                if (item.id === nextWaiting.id) {
+                  return Object.assign({}, item, { status: "active" });
+                }
+                return item;
+              })
+            };
+            feedbackMsg = "[" + setMeta.title + "] " + nextWaiting.number + "번(" + nextWaiting.name + ") 시련을 시작합니다.";
+            return next;
+          },
+          {
+            onSuccess: function () {
+              if (feedbackMsg) {
+                showToast(feedbackMsg);
+              }
+            }
+          }
+        );
       }
 
       function endTrial(setId) {
-        var current = loadState();
-        var targetSet = normalizeSingleQueue(current.sets[setId]);
-        var sorted = targetSet.entries.slice().sort(function (a, b) {
-          return a.number - b.number;
-        });
-        var activeEntry = sorted.find(function (e) {
-          return e.status === "active";
-        });
+        var setMeta = TRIAL_SET_MAP[setId];
+        if (!setMeta) return;
+        var feedbackMsg = "";
 
-        if (!activeEntry) {
-          showToast(SET_LABELS[setId] + "에 진행 중인 시련이 없습니다.");
-          return;
-        }
-
-        var feedbackMsg = SET_LABELS[setId] + " · " + activeEntry.number + "번(" + activeEntry.name + ") 시련을 종료했습니다.";
-
-        runStateTransaction(function (state) {
-          var curSet = normalizeSingleQueue(state.sets[setId]);
-          var curSorted = curSet.entries.slice().sort(function (a, b) {
-            return a.number - b.number;
-          });
-          var curActive = curSorted.find(function (e) {
-            return e.status === "active";
-          });
-
-          if (!curActive) {
-            return state;
-          }
-
-          var nextEntries = curSorted.map(function (item) {
-            if (item.id === curActive.id) {
-              return Object.assign({}, item, { status: "done" });
+        runStateTransaction(
+          function (state) {
+            var next = normalizeSystemState(state);
+            var targetSet = normalizeSetState(next.sets[setId]);
+            var sorted = targetSet.entries.slice().sort(function (a, b) {
+              return a.number - b.number;
+            });
+            var activeEntry = sorted.find(function (e) {
+              return e.status === "active";
+            });
+            if (!activeEntry) {
+              feedbackMsg = "[" + setMeta.title + "] 현재 진행 중인 시련이 없습니다.";
+              return next;
             }
-            return item;
-          });
 
-          var nextSets = Object.assign({}, state.sets);
-          nextSets[setId] = {
-            lastNumber: curSet.lastNumber,
-            entries: nextEntries
-          };
-          return { sets: nextSets };
-        }, feedbackMsg);
+            next.sets[setId] = {
+              lastNumber: targetSet.lastNumber,
+              entries: sorted.map(function (item) {
+                if (item.id === activeEntry.id) {
+                  return Object.assign({}, item, { status: "done" });
+                }
+                return item;
+              })
+            };
+            feedbackMsg = "[" + setMeta.title + "] " + activeEntry.number + "번(" + activeEntry.name + ") 시련을 종료했습니다.";
+            return next;
+          },
+          {
+            onSuccess: function () {
+              if (feedbackMsg) {
+                showToast(feedbackMsg);
+              }
+            }
+          }
+        );
       }
 
       function performSetReset(setId) {
-        if (setId === "ALL") {
-          runStateTransaction(function () {
-            return createEmptyMultiState();
-          }, "파티시련·주간시련 전체 10개 대기열이 모두 초기화되었습니다.");
-          return;
-        }
-        var targetSetId = SET_IDS.indexOf(setId) !== -1 ? setId : "set1";
-        runStateTransaction(function (state) {
-          var nextSets = Object.assign({}, state.sets);
-          nextSets[targetSetId] = createEmptySingleQueue();
-          return { sets: nextSets };
-        }, SET_LABELS[targetSetId] + " 전체 순번이 초기화되었습니다.");
+        var setMeta = TRIAL_SET_MAP[setId];
+        if (!setMeta) return;
+        runStateTransaction(
+          function (state) {
+            var next = normalizeSystemState(state);
+            next.sets[setId] = createEmptySetState();
+            return next;
+          },
+          {
+            onSuccess: function () {
+              showToast("[" + setMeta.title + "] 순번이 초기화되었습니다.");
+            }
+          }
+        );
       }
 
+      function performGlobalReset() {
+        runStateTransaction(
+          function (state) {
+            var next = normalizeSystemState(state);
+            TRIAL_SETS.forEach(function (setMeta) {
+              next.sets[setMeta.id] = createEmptySetState();
+            });
+            return next;
+          },
+          {
+            onSuccess: function () {
+              showToast("파티시련 1~5 및 주간시련 1~5 전체 대기열이 초기화되었습니다.");
+            }
+          }
+        );
+      }
+      function saveAdminNotice(messageText, colorKey, isBold, isUnderline, sizeKey) {
+        var cleaned = String(messageText || "").trim().slice(0, 300);
+        if (!cleaned) {
+          showToast("공지사항 내용을 입력해 주세요.");
+          return;
+        }
+        runStateTransaction(
+          function (state) {
+            var next = normalizeSystemState(state);
+            next.notice = {
+              message: cleaned,
+              color: sanitizeColorKey(colorKey),
+              bold: Boolean(isBold),
+              underline: Boolean(isUnderline),
+              size: sanitizeNoticeSize(sizeKey),
+              updatedAt: Date.now()
+            };
+            return next;
+          },
+          {
+            onSuccess: function () {
+              showToast("관리자 공지사항이 등록되었습니다.");
+            }
+          }
+        );
+      }
+
+      function deleteAdminNotice() {
+        runStateTransaction(
+          function (state) {
+            var next = normalizeSystemState(state);
+            next.notice = createEmptyNotice();
+            return next;
+          },
+          {
+            onSuccess: function () {
+              showToast("관리자 공지사항이 삭제되었습니다.");
+            }
+          }
+        );
+      }
+
+      var noticeAuthModal = document.getElementById("noticeAuthModal");
+      var noticeAuthForm = document.getElementById("noticeAuthForm");
+      var noticeModalTitle = document.getElementById("noticeModalTitle");
+      var noticeModalDesc = document.getElementById("noticeModalDesc");
+      var noticeMessageField = document.getElementById("noticeMessageField");
+      var noticeMessageInput = document.getElementById("noticeMessageInput");
+      var noticeColorPicker = document.getElementById("noticeColorPicker");
+      var noticeBoldBtn = document.getElementById("noticeBoldBtn");
+      var noticeUnderlineBtn = document.getElementById("noticeUnderlineBtn");
+      var noticeSizeButtons = noticeAuthModal
+        ? Array.prototype.slice.call(noticeAuthModal.querySelectorAll("[data-notice-size]"))
+        : [];
+      var noticeAdminEmailInput = document.getElementById("noticeAdminEmailInput");
+      var noticeAdminPasswordInput = document.getElementById("noticeAdminPasswordInput");
+      var noticeAuthErrorMsg = document.getElementById("noticeAuthErrorMsg");
+      var noticeAuthSubmitBtn = document.getElementById("noticeAuthSubmitBtn");
+      var pendingNoticeMode = "save";
+      var noticeDraftColor = "default";
+      var noticeDraftBold = false;
+      var noticeDraftUnderline = false;
+      var noticeDraftSize = "md";
+
+      function syncNoticeFormatButtons() {
+        if (noticeColorPicker) {
+          var chips = noticeColorPicker.querySelectorAll(".color-chip-btn");
+          chips.forEach(function (btn) {
+            var isSelected = btn.getAttribute("data-notice-color") === noticeDraftColor;
+            btn.classList.toggle("active", isSelected);
+            btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+          });
+        }
+        if (noticeBoldBtn) {
+          noticeBoldBtn.classList.toggle("active", noticeDraftBold);
+          noticeBoldBtn.setAttribute("aria-pressed", noticeDraftBold ? "true" : "false");
+        }
+        if (noticeUnderlineBtn) {
+          noticeUnderlineBtn.classList.toggle("active", noticeDraftUnderline);
+          noticeUnderlineBtn.setAttribute("aria-pressed", noticeDraftUnderline ? "true" : "false");
+        }
+        noticeSizeButtons.forEach(function (btn) {
+          var isSelected = btn.getAttribute("data-notice-size") === noticeDraftSize;
+          btn.classList.toggle("active", isSelected);
+          btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+        });
+      }
+
+      function initNoticeColorPicker() {
+        if (!noticeColorPicker) return;
+        noticeColorPicker.innerHTML = "";
+        NAME_COLORS.forEach(function (c) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "color-chip-btn";
+          btn.setAttribute("data-notice-color", c.key);
+          btn.setAttribute("aria-pressed", "false");
+
+          var dot = document.createElement("span");
+          dot.className = "color-swatch";
+          dot.style.background = c.swatch;
+
+          var lbl = document.createElement("span");
+          lbl.textContent = c.label;
+
+          btn.appendChild(dot);
+          btn.appendChild(lbl);
+          btn.addEventListener("click", function () {
+            noticeDraftColor = c.key;
+            syncNoticeFormatButtons();
+          });
+          noticeColorPicker.appendChild(btn);
+        });
+      }
+
+      if (noticeBoldBtn) {
+        noticeBoldBtn.addEventListener("click", function () {
+          noticeDraftBold = !noticeDraftBold;
+          syncNoticeFormatButtons();
+        });
+      }
+
+      if (noticeUnderlineBtn) {
+        noticeUnderlineBtn.addEventListener("click", function () {
+          noticeDraftUnderline = !noticeDraftUnderline;
+          syncNoticeFormatButtons();
+        });
+      }
+
+      noticeSizeButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          noticeDraftSize = sanitizeNoticeSize(btn.getAttribute("data-notice-size"));
+          syncNoticeFormatButtons();
+        });
+      });
+
+      function openNoticeAuthModal(mode) {
+        var currentState = loadSystemState();
+        var currentNotice = normalizeNotice(currentState.notice);
+        pendingNoticeMode = mode === "delete" ? "delete" : "save";
+
+        noticeAdminEmailInput.value = "";
+        noticeAdminPasswordInput.value = "";
+        noticeAuthErrorMsg.textContent = "";
+
+        if (pendingNoticeMode === "delete") {
+          noticeModalTitle.textContent = "관리자 인증 및 공지사항 삭제";
+          noticeModalDesc.textContent = "등록된 공지사항을 삭제하려면 관리자 계정과 비밀번호를 입력하세요.";
+          noticeMessageField.style.display = "none";
+          noticeMessageInput.value = "";
+          noticeAuthSubmitBtn.className = "btn-danger";
+          noticeAuthSubmitBtn.textContent = "관리자 인증 후 삭제";
+        } else {
+          noticeModalTitle.textContent = currentNotice.message
+            ? "관리자 인증 및 공지사항 수정"
+            : "관리자 전용 공지사항 작성";
+          noticeModalDesc.textContent = "관리자 계정과 비밀번호를 입력하고 공지사항을 작성해 저장하세요.";
+          noticeMessageField.style.display = "block";
+          noticeMessageInput.value = currentNotice.message || "";
+          noticeDraftColor = currentNotice.color || "default";
+          noticeDraftBold = Boolean(currentNotice.bold);
+          noticeDraftUnderline = Boolean(currentNotice.underline);
+          noticeDraftSize = sanitizeNoticeSize(currentNotice.size);
+          syncNoticeFormatButtons();
+          noticeAuthSubmitBtn.className = "btn-primary";
+          noticeAuthSubmitBtn.textContent = "관리자 인증 후 저장";
+        }
+
+        noticeAuthModal.classList.add("open");
+        window.setTimeout(function () {
+          if (pendingNoticeMode === "save" && !noticeMessageInput.value.trim()) {
+            noticeMessageInput.focus();
+          } else {
+            noticeAdminEmailInput.focus();
+          }
+        }, 20);
+      }
+
+      function closeNoticeAuthModal() {
+        noticeMessageInput.value = "";
+        noticeDraftColor = "default";
+        noticeDraftBold = false;
+        noticeDraftUnderline = false;
+        noticeDraftSize = "md";
+        syncNoticeFormatButtons();
+        noticeAdminEmailInput.value = "";
+        noticeAdminPasswordInput.value = "";
+        noticeAuthErrorMsg.textContent = "";
+        noticeAuthModal.classList.remove("open");
+      }
+
+      document.getElementById("noticeAuthCancelBtn").addEventListener("click", closeNoticeAuthModal);
+
+      noticeAuthModal.addEventListener("click", function (ev) {
+        if (ev.target === noticeAuthModal) {
+          closeNoticeAuthModal();
+        }
+      });
+
+      noticeAuthForm.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var msgVal = pendingNoticeMode === "save" ? noticeMessageInput.value.trim() : "";
+        var emailVal = noticeAdminEmailInput.value.trim();
+        var passVal = noticeAdminPasswordInput.value;
+
+        if (pendingNoticeMode === "save" && !msgVal) {
+          noticeAuthErrorMsg.textContent = "공지사항 내용을 입력하세요.";
+          return;
+        }
+        if (!emailVal || !passVal) {
+          noticeAuthErrorMsg.textContent = "관리자 계정과 패스워드를 모두 입력하세요.";
+          return;
+        }
+
+        if (noticeAuthSubmitBtn) noticeAuthSubmitBtn.disabled = true;
+        noticeAuthErrorMsg.textContent = "관리자 계정을 확인하는 중...";
+
+        verifyAdminCredentials(emailVal, passVal)
+          .then(function (isValid) {
+            if (!isValid) {
+              noticeAuthErrorMsg.textContent = "관리자 계정 또는 패스워드가 일치하지 않습니다.";
+              return;
+            }
+            var modeToRun = pendingNoticeMode;
+            var savedMsg = msgVal;
+            var savedColor = noticeDraftColor;
+            var savedBold = noticeDraftBold;
+            var savedUnderline = noticeDraftUnderline;
+            var savedSize = noticeDraftSize;
+            closeNoticeAuthModal();
+            if (modeToRun === "delete") {
+              deleteAdminNotice();
+            } else {
+              saveAdminNotice(savedMsg, savedColor, savedBold, savedUnderline, savedSize);
+            }
+          })
+          .finally(function () {
+            if (noticeAuthSubmitBtn) noticeAuthSubmitBtn.disabled = false;
+          });
+      });
+
+      function renderNoticeBar(noticeObj) {
+        var normalized = normalizeNotice(noticeObj);
+        var textEl = document.getElementById("headerNoticeText");
+        var actionsEl = document.getElementById("headerNoticeActions");
+        if (!textEl || !actionsEl) return;
+
+        textEl.className = "header-notice-text";
+        if (normalized.message) {
+          textEl.classList.add("name-color-" + normalized.color);
+          textEl.classList.add("notice-size-" + sanitizeNoticeSize(normalized.size));
+          if (normalized.bold) textEl.classList.add("notice-bold");
+          if (normalized.underline) textEl.classList.add("notice-underline");
+          textEl.textContent = normalized.message;
+
+          actionsEl.innerHTML = "";
+          var editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "btn-ghost btn-sm";
+          editBtn.textContent = "관리자 수정";
+          editBtn.addEventListener("click", function () {
+            openNoticeAuthModal("save");
+          });
+
+          var delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-danger btn-sm";
+          delBtn.textContent = "관리자 삭제";
+          delBtn.addEventListener("click", function () {
+            openNoticeAuthModal("delete");
+          });
+
+          actionsEl.appendChild(editBtn);
+          actionsEl.appendChild(delBtn);
+        } else {
+          textEl.classList.add("empty-notice");
+          textEl.textContent = "등록된 공지사항이 없습니다. (관리자 전용)";
+
+          actionsEl.innerHTML = "";
+          var createBtn = document.createElement("button");
+          createBtn.type = "button";
+          createBtn.className = "btn-primary btn-sm";
+          createBtn.textContent = "관리자 작성";
+          createBtn.addEventListener("click", function () {
+            openNoticeAuthModal("save");
+          });
+          actionsEl.appendChild(createBtn);
+        }
+      }
+
+      var detailModal = document.getElementById("detailModal");
+      var detailModalTitle = document.getElementById("detailModalTitle");
+      var detailModalSubtitle = document.getElementById("detailModalSubtitle");
+      var detailModalBody = document.getElementById("detailModalBody");
+
+      function formatRegisteredTime(timestamp) {
+        var ts = Number(timestamp);
+        if (!Number.isFinite(ts) || ts <= 0) return "정보 없음";
+        try {
+          var d = new Date(ts);
+          return d.toLocaleTimeString("ko-KR", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit"
+          });
+        } catch (_err) {
+          return "정보 없음";
+        }
+      }
+
+      function getStatusLabel(status) {
+        if (status === "active") return "시련 진행 중";
+        if (status === "done") return "완료";
+        return "대기 중";
+      }
+
+      function openDetailModal(setId, entry) {
+        var setMeta = TRIAL_SET_MAP[setId];
+        if (!setMeta || !entry) return;
+
+        detailModalTitle.textContent = setMeta.title + " · " + entry.number + "번 상세 정보";
+        detailModalSubtitle.textContent = "대기 명단 번호를 눌러 조회한 등록 정보입니다.";
+
+        detailModalBody.innerHTML = "";
+
+        var rows = [
+          { label: "대기열", value: setMeta.title + " (" + setMeta.category + ")" },
+          { label: "대기 번호", value: entry.number + "번" },
+          {
+            label: "이름 / 파티명",
+            value: entry.name,
+            colorClass: "name-color-" + sanitizeColorKey(entry.color)
+          },
+          { label: "현재 상태", value: getStatusLabel(entry.status) },
+          { label: "등록 시각", value: formatRegisteredTime(entry.createdAt) }
+        ];
+
+        rows.forEach(function (r) {
+          var rowEl = document.createElement("div");
+          rowEl.className = "detail-row";
+
+          var lblEl = document.createElement("span");
+          lblEl.className = "detail-label";
+          lblEl.textContent = r.label;
+
+          var valEl = document.createElement("span");
+          valEl.className = "detail-value";
+          if (r.colorClass) {
+            valEl.classList.add(r.colorClass);
+          }
+          valEl.textContent = r.value;
+
+          rowEl.appendChild(lblEl);
+          rowEl.appendChild(valEl);
+          detailModalBody.appendChild(rowEl);
+        });
+
+        detailModal.classList.add("open");
+      }
+
+      function closeDetailModal() {
+        detailModal.classList.remove("open");
+      }
+
+      document.getElementById("detailModalCloseBtn").addEventListener("click", closeDetailModal);
+      detailModal.addEventListener("click", function (ev) {
+        if (ev.target === detailModal) {
+          closeDetailModal();
+        }
+      });
+
       var authModal = document.getElementById("authModal");
+      var authForm = document.getElementById("authForm");
       var authModalTitle = document.getElementById("authModalTitle");
       var authModalDesc = document.getElementById("authModalDesc");
-      var authForm = document.getElementById("authForm");
       var adminEmailInput = document.getElementById("adminEmailInput");
       var adminPasswordInput = document.getElementById("adminPasswordInput");
       var authErrorMsg = document.getElementById("authErrorMsg");
+      var pendingResetTarget = null;
 
-      function openAuthModal(targetSetId) {
-        pendingResetSetId = targetSetId || "set1";
-        if (authModalTitle && authModalDesc) {
-          if (pendingResetSetId === "ALL") {
-            authModalTitle.textContent = "관리자 인증 · 전체 10개 대기열 일괄 초기화";
-            authModalDesc.textContent = "파티시련 1~5번 및 주간시련 1~5번 전체 대기열을 한 번에 초기화하려면 관리자 계정 정보를 입력하세요.";
-          } else {
-            var targetLabel = SET_LABELS[pendingResetSetId] || "대기열";
-            authModalTitle.textContent = "관리자 인증 · " + targetLabel + " 초기화";
-            authModalDesc.textContent = targetLabel + "의 전체 순번을 초기화하려면 관리자 계정 정보를 입력하세요.";
-          }
+      function openAuthModal(target) {
+        pendingResetTarget = target || "global";
+        adminEmailInput.value = "";
+        adminPasswordInput.value = "";
+        authErrorMsg.textContent = "";
+
+        if (pendingResetTarget === "global") {
+          authModalTitle.textContent = "관리자 인증 및 전체 대기열 일괄 초기화";
+          authModalDesc.textContent =
+            "파티시련 1~5 및 주간시련 1~5 전체 대기열을 한꺼번에 초기화하려면 관리자 계정 정보를 입력하세요.";
+        } else {
+          var setMeta = TRIAL_SET_MAP[pendingResetTarget];
+          var label = setMeta ? setMeta.title : "선택한 대기열";
+          authModalTitle.textContent = "관리자 인증 및 " + label + " 초기화";
+          authModalDesc.textContent =
+            label + " 대기열을 초기화하려면 관리자 계정 정보를 입력하세요.";
         }
-        if (adminEmailInput) adminEmailInput.value = "";
-        if (adminPasswordInput) adminPasswordInput.value = "";
-        if (authErrorMsg) authErrorMsg.textContent = "";
-        if (authModal) {
-          authModal.classList.add("open");
-          window.setTimeout(function () {
-            if (adminEmailInput) adminEmailInput.focus();
-          }, 20);
-        }
+
+        authModal.classList.add("open");
+        window.setTimeout(function () {
+          adminEmailInput.focus();
+        }, 20);
       }
 
       function closeAuthModal() {
-        pendingResetSetId = null;
-        if (adminEmailInput) adminEmailInput.value = "";
-        if (adminPasswordInput) adminPasswordInput.value = "";
-        if (authErrorMsg) authErrorMsg.textContent = "";
-        if (authModal) {
-          authModal.classList.remove("open");
-        }
+        pendingResetTarget = null;
+        adminEmailInput.value = "";
+        adminPasswordInput.value = "";
+        authErrorMsg.textContent = "";
+        authModal.classList.remove("open");
       }
 
-      var entryDetailModal = document.getElementById("entryDetailModal");
-      var detailSetLabel = document.getElementById("detailSetLabel");
-      var detailNumberStatus = document.getElementById("detailNumberStatus");
-      var detailCreatedAt = document.getElementById("detailCreatedAt");
-      var detailFullName = document.getElementById("detailFullName");
+      document.getElementById("globalResetOpenBtn").addEventListener("click", function () {
+        openAuthModal("global");
+      });
+      document.getElementById("authCancelBtn").addEventListener("click", closeAuthModal);
 
-      function formatCreatedTime(ts) {
-        if (!ts || !Number.isFinite(Number(ts))) return "-";
-        try {
-          var d = new Date(Number(ts));
-          var hh = String(d.getHours()).padStart(2, "0");
-          var mm = String(d.getMinutes()).padStart(2, "0");
-          var ss = String(d.getSeconds()).padStart(2, "0");
-          return hh + ":" + mm + ":" + ss;
-        } catch (_err) {
-          return "-";
+      authModal.addEventListener("click", function (ev) {
+        if (ev.target === authModal) {
+          closeAuthModal();
         }
-      }
-
-      function openEntryDetailModal(setId, item) {
-        if (!entryDetailModal || !item) return;
-        var statusText =
-          item.status === "active"
-            ? "진행/호출 중"
-            : item.status === "done"
-              ? "완료"
-              : "대기 중";
-
-        if (detailSetLabel) detailSetLabel.textContent = SET_LABELS[setId] || setId;
-        if (detailNumberStatus) detailNumberStatus.textContent = item.number + "번 (" + statusText + ")";
-        if (detailCreatedAt) detailCreatedAt.textContent = formatCreatedTime(item.createdAt);
-        if (detailFullName) {
-          detailFullName.className = "detail-name-display name-color-" + normalizeColorKey(item.color);
-          detailFullName.textContent = item.name;
-        }
-        entryDetailModal.classList.add("open");
-      }
-
-      function closeEntryDetailModal() {
-        if (entryDetailModal) {
-          entryDetailModal.classList.remove("open");
-        }
-      }
-
-      bindClick("soundToggleBtn", toggleSoundSetting);
-      bindClick("themeToggleBtn", toggleDisplayTheme);
-      bindClick("authCancelBtn", closeAuthModal);
-      bindClick("entryDetailCloseBtn", closeEntryDetailModal);
-      bindClick("globalResetOpenBtn", function () {
-        openAuthModal("ALL");
       });
 
-      if (authModal) {
-        authModal.addEventListener("click", function (ev) {
-          if (ev.target === authModal) {
+      authForm.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var emailVal = adminEmailInput.value.trim();
+        var passVal = adminPasswordInput.value;
+        var submitBtn = document.getElementById("authSubmitBtn");
+
+        if (!emailVal || !passVal) {
+          authErrorMsg.textContent = "관리자 이메일과 비밀번호를 모두 입력하세요.";
+          return;
+        }
+
+        if (submitBtn) submitBtn.disabled = true;
+        authErrorMsg.textContent = "계정 정보를 확인하는 중...";
+
+        verifyAdminCredentials(emailVal, passVal)
+          .then(function (isValid) {
+            if (!isValid) {
+              authErrorMsg.textContent = "관리자 계정 또는 비밀번호가 일치하지 않습니다.";
+              return;
+            }
+            var targetToReset = pendingResetTarget;
             closeAuthModal();
+            if (targetToReset === "global") {
+              performGlobalReset();
+            } else if (targetToReset) {
+              performSetReset(targetToReset);
+            }
+          })
+          .finally(function () {
+            if (submitBtn) submitBtn.disabled = false;
+          });
+      });
+
+      function buildSetCardDom(setMeta) {
+        var card = document.createElement("section");
+        card.className = "trial-set-card";
+        card.setAttribute("data-set-id", setMeta.id);
+
+        var header = document.createElement("div");
+        header.className = "set-header";
+
+        var titleEl = document.createElement("h2");
+        titleEl.className = "set-title";
+        titleEl.textContent = setMeta.title;
+
+        var pillEl = document.createElement("span");
+        pillEl.className = "set-type-pill";
+        pillEl.textContent = setMeta.category;
+
+        header.appendChild(titleEl);
+        header.appendChild(pillEl);
+        card.appendChild(header);
+
+        var board = document.createElement("div");
+        board.className = "board";
+        board.style.background = setMeta.boardStyle;
+        board.setAttribute("aria-live", "polite");
+
+        var boardLeft = document.createElement("div");
+        var boardLabel = document.createElement("span");
+        boardLabel.className = "board-label";
+        boardLabel.textContent = setMeta.title + " · 현재 진행";
+
+        var boardTitle = document.createElement("h3");
+        boardTitle.className = "board-main";
+        boardTitle.id = "boardTitle-" + setMeta.id;
+        boardTitle.textContent = "진행 중인 시련 없음";
+
+        var boardSub = document.createElement("p");
+        boardSub.className = "board-sub";
+        boardSub.id = "boardSub-" + setMeta.id;
+        boardSub.textContent = "이름 또는 파티명을 입력해 대기열에 참여하세요.";
+
+        boardLeft.appendChild(boardLabel);
+        boardLeft.appendChild(boardTitle);
+        boardLeft.appendChild(boardSub);
+
+        var boardStats = document.createElement("div");
+        boardStats.className = "board-stats";
+
+        var waitBox = document.createElement("div");
+        waitBox.className = "stat-box";
+        var waitNum = document.createElement("div");
+        waitNum.className = "num";
+        waitNum.id = "waitingCount-" + setMeta.id;
+        waitNum.textContent = "0";
+        var waitTxt = document.createElement("div");
+        waitTxt.className = "txt";
+        waitTxt.textContent = "대기 인원";
+        waitBox.appendChild(waitNum);
+        waitBox.appendChild(waitTxt);
+
+        var issuedBox = document.createElement("div");
+        issuedBox.className = "stat-box";
+        var issuedNum = document.createElement("div");
+        issuedNum.className = "num";
+        issuedNum.id = "issuedCount-" + setMeta.id;
+        issuedNum.textContent = "0";
+        var issuedTxt = document.createElement("div");
+        issuedTxt.className = "txt";
+        issuedTxt.textContent = "발급 번호";
+        issuedBox.appendChild(issuedNum);
+        issuedBox.appendChild(issuedTxt);
+
+        boardStats.appendChild(waitBox);
+        boardStats.appendChild(issuedBox);
+
+        board.appendChild(boardLeft);
+        board.appendChild(boardStats);
+        card.appendChild(board);
+
+        var regCard = document.createElement("div");
+        regCard.className = "sub-card";
+        var regTitle = document.createElement("h3");
+        regTitle.className = "sub-card-title";
+        regTitle.textContent = "순서 등록";
+
+        var regForm = document.createElement("form");
+        regForm.className = "form-row";
+        regForm.autocomplete = "off";
+
+        var regInput = document.createElement("input");
+        regInput.type = "text";
+        regInput.maxLength = 24;
+        regInput.placeholder = setMeta.title + " 이름 또는 파티명 입력";
+        regInput.required = true;
+
+        var regBtn = document.createElement("button");
+        regBtn.type = "submit";
+        regBtn.className = "btn-primary";
+        regBtn.textContent = "순서 등록";
+
+        regForm.appendChild(regInput);
+        regForm.appendChild(regBtn);
+
+        var colorPicker = document.createElement("div");
+        colorPicker.className = "color-picker-wrap";
+        var colorLabel = document.createElement("span");
+        colorLabel.className = "color-picker-label";
+        colorLabel.textContent = "글자색:";
+        colorPicker.appendChild(colorLabel);
+
+        var colorButtons = {};
+        NAME_COLORS.forEach(function (c) {
+          var cBtn = document.createElement("button");
+          cBtn.type = "button";
+          cBtn.className = "color-chip-btn";
+          cBtn.setAttribute("aria-pressed", c.key === "default" ? "true" : "false");
+          if (c.key === "default") {
+            cBtn.classList.add("active");
           }
-        });
-      }
-
-      if (entryDetailModal) {
-        entryDetailModal.addEventListener("click", function (ev) {
-          if (ev.target === entryDetailModal) {
-            closeEntryDetailModal();
-          }
-        });
-      }
-
-      if (authForm) {
-        authForm.addEventListener("submit", function (ev) {
-          ev.preventDefault();
-          var emailVal = adminEmailInput.value.trim();
-          var passVal = adminPasswordInput.value;
-          var submitBtn = document.getElementById("authSubmitBtn");
-          var targetSet = pendingResetSetId;
-
-          if (!emailVal || !passVal) {
-            authErrorMsg.textContent = "관리자 이메일과 비밀번호를 모두 입력하세요.";
-            return;
-          }
-
-          if (submitBtn) submitBtn.disabled = true;
-          authErrorMsg.textContent = "계정 정보를 확인하는 중...";
-
-          verifyAdminCredentials(emailVal, passVal)
-            .then(function (isValid) {
-              if (!isValid) {
-                authErrorMsg.textContent = "관리자 이메일 또는 비밀번호가 일치하지 않습니다.";
-                return;
-              }
-              closeAuthModal();
-              if (targetSet) {
-                performSetReset(targetSet);
-              }
-            })
-            .finally(function () {
-              if (submitBtn) submitBtn.disabled = false;
+          var dot = document.createElement("span");
+          dot.className = "color-swatch";
+          dot.style.background = c.swatch;
+          var lbl = document.createElement("span");
+          lbl.textContent = c.label;
+          cBtn.appendChild(dot);
+          cBtn.appendChild(lbl);
+          cBtn.addEventListener("click", function () {
+            selectedColors[setMeta.id] = c.key;
+            Object.keys(colorButtons).forEach(function (k) {
+              var active = k === c.key;
+              colorButtons[k].classList.toggle("active", active);
+              colorButtons[k].setAttribute("aria-pressed", active ? "true" : "false");
             });
+          });
+          colorButtons[c.key] = cBtn;
+          colorPicker.appendChild(cBtn);
+        });
+
+        regForm.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var val = regInput.value;
+          regInput.value = "";
+          registerEntry(setMeta.id, val, selectedColors[setMeta.id]);
+          regInput.focus();
+        });
+
+        regCard.appendChild(regTitle);
+        regCard.appendChild(regForm);
+        regCard.appendChild(colorPicker);
+        card.appendChild(regCard);
+
+        var myTicketCard = document.createElement("div");
+        myTicketCard.className = "sub-card";
+        myTicketCard.id = "myTicketSection-" + setMeta.id;
+        myTicketCard.style.display = "none";
+
+        var myTicketTitle = document.createElement("h3");
+        myTicketTitle.className = "sub-card-title";
+        myTicketTitle.textContent = "내 번호표";
+
+        var myTicketContainer = document.createElement("div");
+        myTicketContainer.className = "my-ticket-stack";
+        myTicketContainer.id = "myTicketContainer-" + setMeta.id;
+
+        myTicketCard.appendChild(myTicketTitle);
+        myTicketCard.appendChild(myTicketContainer);
+        card.appendChild(myTicketCard);
+
+        var queueCard = document.createElement("div");
+        queueCard.className = "sub-card";
+
+        var queueTitle = document.createElement("h3");
+        queueTitle.className = "sub-card-title";
+
+        var queueTitleLeft = document.createElement("span");
+        queueTitleLeft.textContent = "대기 명단";
+
+        var queueSummary = document.createElement("span");
+        queueSummary.id = "listSummary-" + setMeta.id;
+        queueSummary.style.fontSize = "0.76rem";
+        queueSummary.style.color = "var(--muted)";
+        queueSummary.style.fontWeight = "600";
+        queueSummary.textContent = "0명";
+
+        queueTitle.appendChild(queueTitleLeft);
+        queueTitle.appendChild(queueSummary);
+
+        var queueList = document.createElement("ul");
+        queueList.className = "queue-list";
+        queueList.id = "queueList-" + setMeta.id;
+
+        var controlsBar = document.createElement("div");
+        controlsBar.className = "controls-bar";
+
+        var progressGroup = document.createElement("div");
+        progressGroup.className = "controls-progress";
+
+        var startBtn = document.createElement("button");
+        startBtn.type = "button";
+        startBtn.className = "btn-accent btn-sm";
+        startBtn.id = "startBtn-" + setMeta.id;
+        startBtn.textContent = "시련시작";
+        startBtn.addEventListener("click", function () {
+          startTrial(setMeta.id);
+        });
+
+        var endBtn = document.createElement("button");
+        endBtn.type = "button";
+        endBtn.className = "btn-warning btn-sm";
+        endBtn.id = "endBtn-" + setMeta.id;
+        endBtn.textContent = "시련 종료";
+        endBtn.addEventListener("click", function () {
+          endTrial(setMeta.id);
+        });
+
+        progressGroup.appendChild(startBtn);
+        progressGroup.appendChild(endBtn);
+
+        var resetBtn = document.createElement("button");
+        resetBtn.type = "button";
+        resetBtn.className = "btn-danger btn-sm";
+        resetBtn.textContent = "전체 초기화";
+        resetBtn.addEventListener("click", function () {
+          openAuthModal(setMeta.id);
+        });
+
+        controlsBar.appendChild(progressGroup);
+        controlsBar.appendChild(resetBtn);
+
+        queueCard.appendChild(queueTitle);
+        queueCard.appendChild(queueList);
+        queueCard.appendChild(controlsBar);
+        card.appendChild(queueCard);
+
+        return card;
+      }
+
+      function initSetCards() {
+        var partyCol = document.getElementById("partyColumn");
+        var weeklyCol = document.getElementById("weeklyColumn");
+        if (!partyCol || !weeklyCol) return;
+        partyCol.innerHTML = "";
+        weeklyCol.innerHTML = "";
+
+        TRIAL_SETS.forEach(function (setMeta) {
+          var card = buildSetCardDom(setMeta);
+          if (setMeta.category === "파티시련") {
+            partyCol.appendChild(card);
+          } else {
+            weeklyCol.appendChild(card);
+          }
         });
       }
 
-      function renderSingleSet(setId, singleState) {
-        var cleanSet = normalizeSingleQueue(singleState);
-        var sorted = cleanSet.entries.slice().sort(function (a, b) {
+      function renderTurnAlertBanner() {
+        var banner = document.getElementById("turnAlertBanner");
+        if (!banner) return;
+        if (!activeTurnAlert) {
+          banner.style.display = "none";
+          return;
+        }
+        var setLabelEl = document.getElementById("turnAlertSetLabel");
+        var titleEl = document.getElementById("turnAlertTitle");
+        var subEl = document.getElementById("turnAlertSub");
+        if (setLabelEl) setLabelEl.textContent = activeTurnAlert.setTitle + " · 다음 순번 호출";
+        if (titleEl) {
+          titleEl.textContent = activeTurnAlert.number + "번 · " + activeTurnAlert.name + "님 차례입니다!";
+        }
+        if (subEl) {
+          subEl.textContent =
+            "이전 시련이 종료되어 " + activeTurnAlert.setTitle + "의 다음 1순위 대기자로 지정되었습니다.";
+        }
+        banner.style.display = "flex";
+      }
+
+      function evaluateNextTurnNotifications(prevState, nextState) {
+        if (!prevState || !nextState) return;
+        TRIAL_SETS.forEach(function (setMeta) {
+          var prevSet = normalizeSetState(prevState.sets && prevState.sets[setMeta.id]);
+          var nextSet = normalizeSetState(nextState.sets && nextState.sets[setMeta.id]);
+
+          var prevActive = prevSet.entries
+            .slice()
+            .sort(function (a, b) {
+              return a.number - b.number;
+            })
+            .find(function (e) {
+              return e.status === "active";
+            });
+
+          if (!prevActive) return;
+
+          var updatedPrevActive = nextSet.entries.find(function (e) {
+            return e.id === prevActive.id;
+          });
+          var trialEnded = !updatedPrevActive || updatedPrevActive.status === "done";
+          if (!trialEnded) return;
+
+          var nextWaiting = nextSet.entries
+            .slice()
+            .sort(function (a, b) {
+              return a.number - b.number;
+            })
+            .find(function (e) {
+              return e.status === "waiting";
+            });
+
+          if (!nextWaiting) return;
+          if (nextWaiting.ownerId !== clientId) return;
+
+          var alertKey = setMeta.id + ":" + nextWaiting.id + ":" + prevActive.id;
+          if (activeTurnAlert && activeTurnAlert.alertKey === alertKey) return;
+
+          activeTurnAlert = {
+            alertKey: alertKey,
+            setTitle: setMeta.title,
+            number: nextWaiting.number,
+            name: nextWaiting.name
+          };
+          renderTurnAlertBanner();
+          playTurnChime();
+          triggerTurnVibration();
+          sendSystemTurnNotification(setMeta.title, nextWaiting.number, nextWaiting.name);
+        });
+      }
+
+      function renderSet(setMeta, setState) {
+        var normalizedSet = normalizeSetState(setState);
+        var sorted = normalizedSet.entries.slice().sort(function (a, b) {
           return a.number - b.number;
         });
 
@@ -2332,13 +2881,17 @@
           return e.status === "waiting";
         });
 
-        var boardTitle = document.getElementById("boardTitle_" + setId);
-        var boardSub = document.getElementById("boardSub_" + setId);
-        var waitingCountEl = document.getElementById("waitingCount_" + setId);
-        var issuedCountEl = document.getElementById("issuedCount_" + setId);
+        var boardTitle = document.getElementById("boardTitle-" + setMeta.id);
+        var boardSub = document.getElementById("boardSub-" + setMeta.id);
+        var waitingCountEl = document.getElementById("waitingCount-" + setMeta.id);
+        var issuedCountEl = document.getElementById("issuedCount-" + setMeta.id);
+        var startBtn = document.getElementById("startBtn-" + setMeta.id);
+        var endBtn = document.getElementById("endBtn-" + setMeta.id);
 
         if (waitingCountEl) waitingCountEl.textContent = String(waitingEntries.length);
-        if (issuedCountEl) issuedCountEl.textContent = String(cleanSet.lastNumber || 0);
+        if (issuedCountEl) issuedCountEl.textContent = String(normalizedSet.lastNumber || 0);
+        if (startBtn) startBtn.disabled = Boolean(activeEntry) || waitingEntries.length === 0;
+        if (endBtn) endBtn.disabled = !activeEntry;
 
         if (boardTitle && boardSub) {
           if (activeEntry) {
@@ -2351,13 +2904,13 @@
             boardTitle.textContent = "진행 중인 시련 없음";
             boardSub.textContent =
               waitingEntries.length > 0
-                ? "대기 " + waitingEntries.length + "명이 준비 중입니다. '시련시작'을 눌러 시작하세요."
-                : "이름을 입력하고 '순서 등록'을 눌러 대기열에 참여하세요.";
+                ? "대기 " + waitingEntries.length + "명 · '시련시작'을 눌러 진행하세요."
+                : "이름 또는 파티명을 입력해 대기열에 참여하세요.";
           }
         }
 
-        var mySection = document.getElementById("myTicketSection_" + setId);
-        var myContainer = document.getElementById("myTicketContainer_" + setId);
+        var mySection = document.getElementById("myTicketSection-" + setMeta.id);
+        var myContainer = document.getElementById("myTicketContainer-" + setMeta.id);
         var myActiveList = sorted.filter(function (e) {
           return e.ownerId === clientId && e.status !== "done";
         });
@@ -2382,17 +2935,20 @@
 
               var left = document.createElement("div");
               var numDiv = document.createElement("div");
-              numDiv.className = "ticket-num";
+              numDiv.className = "ticket-num name-color-" + sanitizeColorKey(ticket.color);
               numDiv.textContent = ticket.number + "번";
 
               var nameDiv = document.createElement("div");
-              nameDiv.className = "ticket-name name-color-" + normalizeColorKey(ticket.color);
+              nameDiv.className = "name-color-" + sanitizeColorKey(ticket.color);
+              nameDiv.style.fontWeight = "700";
               nameDiv.textContent = ticket.name;
 
               var waitInfo = document.createElement("div");
-              waitInfo.className = "ticket-sub";
+              waitInfo.style.fontSize = "0.8rem";
+              waitInfo.style.color = "var(--muted)";
+              waitInfo.style.marginTop = "2px";
               if (ticket.status === "active") {
-                waitInfo.textContent = "현재 시련 진행/호출 중입니다!";
+                waitInfo.textContent = "현재 시련 진행 중입니다!";
               } else {
                 waitInfo.textContent = "내 앞 대기 인원: " + aheadCount + "명";
               }
@@ -2406,7 +2962,7 @@
               cancelBtn.className = "btn-ghost btn-sm";
               cancelBtn.textContent = "취소";
               cancelBtn.addEventListener("click", function () {
-                cancelMyEntry(setId, ticket.id);
+                cancelMyEntry(setMeta.id, ticket.id);
               });
 
               top.appendChild(left);
@@ -2417,8 +2973,8 @@
           }
         }
 
-        var listEl = document.getElementById("queueList_" + setId);
-        var summaryEl = document.getElementById("listSummary_" + setId);
+        var listEl = document.getElementById("queueList-" + setMeta.id);
+        var summaryEl = document.getElementById("listSummary-" + setMeta.id);
         if (summaryEl) {
           summaryEl.textContent = "대기 " + waitingEntries.length + "명 / 전체 " + sorted.length + "건";
         }
@@ -2444,16 +3000,16 @@
 
           var chip = document.createElement("button");
           chip.type = "button";
-          chip.className = "num-chip";
+          chip.className = "num-chip num-chip-btn";
           chip.textContent = item.number + "번";
-          chip.title = item.number + "번 등록 정보 보기";
-          chip.setAttribute("aria-label", item.number + "번 등록된 이름 또는 파티명 보기");
+          chip.title = item.number + "번 상세 정보 보기";
+          chip.setAttribute("aria-label", item.number + "번 상세 정보 보기");
           chip.addEventListener("click", function () {
-            openEntryDetailModal(setId, item);
+            openDetailModal(setMeta.id, item);
           });
 
           var nameSpan = document.createElement("span");
-          nameSpan.className = "person-name name-color-" + normalizeColorKey(item.color);
+          nameSpan.className = "person-name name-color-" + sanitizeColorKey(item.color);
           nameSpan.textContent = item.name;
 
           left.appendChild(chip);
@@ -2463,7 +3019,7 @@
           tag.className = "tag";
           if (item.status === "active") {
             tag.classList.add("tag-call");
-            tag.textContent = "진행/호출 중";
+            tag.textContent = "시련 진행 중";
           } else if (item.status === "done") {
             tag.classList.add("tag-done");
             tag.textContent = "완료";
@@ -2479,56 +3035,63 @@
       }
 
       function render() {
-        var state = loadState();
-        evaluateNextTurnNotifications(state);
-        SET_IDS.forEach(function (setId) {
-          renderSingleSet(setId, state.sets[setId]);
+        var state = loadSystemState();
+        renderNoticeBar(state.notice);
+        TRIAL_SETS.forEach(function (setMeta) {
+          renderSet(setMeta, state.sets[setMeta.id]);
         });
-      }
-
-      function bindSetEvents(setId) {
-        var form = document.getElementById("registerForm_" + setId);
-        if (form) {
-          form.addEventListener("submit", function (ev) {
-            ev.preventDefault();
-            var input = document.getElementById("nameInput_" + setId);
-            if (!input) return;
-            var val = input.value;
-            input.value = "";
-            registerEntry(setId, val, selectedColorBySet[setId]);
-            input.focus();
-          });
+        if (previousStateSnapshot) {
+          evaluateNextTurnNotifications(previousStateSnapshot, state);
         }
-        bindClick("startBtn_" + setId, function () {
-          startTrial(setId);
-        });
-        bindClick("endBtn_" + setId, function () {
-          endTrial(setId);
-        });
-        bindClick("resetOpenBtn_" + setId, function () {
-          openAuthModal(setId);
-        });
+        previousStateSnapshot = normalizeSystemState(state);
       }
 
-      buildSetSections();
-      SET_IDS.forEach(function (setId) {
-        bindSetEvents(setId);
+      document.getElementById("soundToggleBtn").addEventListener("click", function () {
+        soundEnabled = !soundEnabled;
+        try {
+          window.localStorage.setItem(SOUND_KEY, soundEnabled ? "true" : "false");
+        } catch (_err) {
+          // 무시
+        }
+        updateSoundToggleUi();
+        if (soundEnabled) {
+          playTurnChime();
+          showToast("순번 알림음이 켜졌습니다.");
+        } else {
+          showToast("순번 알림음이 꺼졌습니다.");
+        }
+      });
+
+      document.getElementById("turnAlertDismissBtn").addEventListener("click", function () {
+        activeTurnAlert = null;
+        renderTurnAlertBanner();
+      });
+
+      document.getElementById("themeToggleBtn").addEventListener("click", function () {
+        var isDark = document.body.getAttribute("data-theme") === "dark";
+        applyTheme(isDark ? "light" : "dark");
       });
 
       window.addEventListener("storage", function (ev) {
-        if (ev.key === STORAGE_KEY || ev.key === LEGACY_STORAGE_KEY) {
+        if (ev.key === STORAGE_KEY) {
           render();
-        } else if (ev.key === THEME_STORAGE_KEY && (ev.newValue === "dark" || ev.newValue === "light")) {
-          applyDisplayTheme(ev.newValue);
+        } else if (ev.key === THEME_KEY && (ev.newValue === "dark" || ev.newValue === "light")) {
+          applyTheme(ev.newValue);
+        } else if (ev.key === SOUND_KEY && ev.newValue !== null) {
+          soundEnabled = ev.newValue === "true";
+          updateSoundToggleUi();
         }
       });
 
       try {
-        initDisplayTheme();
-        loadSoundPreference();
-        renderColorPickers();
-        initFirebaseRealtimeSync();
+        initTheme();
+        updateSoundToggleUi();
+        initNoticeColorPicker();
+        initSetCards();
+        var initialState = loadSystemState();
+        previousStateSnapshot = normalizeSystemState(initialState);
         render();
+        initFirebaseRealtimeSync();
       } catch (err) {
         console.error("초기 렌더링 오류:", err);
       }
