@@ -202,6 +202,26 @@
       background: var(--ghost-hover);
     }
 
+    .sound-toggle-btn {
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--primary);
+      border: 1px solid var(--soft-border);
+    }
+
+    .sound-toggle-btn.muted {
+      background: var(--ghost-bg);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    .sound-toggle-btn:hover:not(:disabled) {
+      filter: brightness(0.96);
+    }
+
     .status-pill {
       display: inline-flex;
       align-items: center;
@@ -753,11 +773,62 @@
       place-items: center;
       font-size: 0.86rem;
       flex-shrink: 0;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.1s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .num-chip:hover {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+    }
+
+    .num-chip:active {
+      transform: scale(0.95);
     }
 
     .active-call .num-chip {
       background: var(--accent);
       color: #fff;
+    }
+
+    .detail-box {
+      background: var(--ghost-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .detail-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .detail-row strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .detail-name-display {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 1.05rem;
+      font-weight: 800;
+      word-break: break-all;
+      line-height: 1.45;
     }
 
     .person-name {
@@ -947,6 +1018,93 @@
         text-align: center;
       }
     }
+
+    /* 다음 순번 대기자 실시간 호출 알림 배너 */
+    .turn-alert-wrap {
+      position: fixed;
+      top: 72px;
+      right: 16px;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: min(420px, calc(100vw - 32px));
+      pointer-events: none;
+    }
+
+    @media (max-width: 600px) {
+      .turn-alert-wrap {
+        top: 66px;
+        left: 12px;
+        right: 12px;
+        width: auto;
+      }
+    }
+
+    .turn-alert-banner {
+      pointer-events: auto;
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      color: #ffffff;
+      border: 2px solid #6ee7b7;
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 18px 36px -8px rgba(5, 150, 105, 0.5), 0 6px 14px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      animation: turnAlertSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes turnAlertSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-14px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .turn-alert-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .turn-alert-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 900;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .turn-alert-sub {
+      margin: 3px 0 0;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .turn-alert-close {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .turn-alert-close:hover {
+      background: rgba(255, 255, 255, 0.32);
+    }
   </style>
 </head>
 <body>
@@ -958,6 +1116,9 @@
         <span class="creator-badge">제작자 : EZ</span>
       </div>
       <div class="header-actions">
+        <button type="button" class="sound-toggle-btn" id="soundToggleBtn" aria-pressed="true">
+          순번 알림음 켜짐
+        </button>
         <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-pressed="false">
           다크 모드 전환
         </button>
@@ -1017,7 +1178,33 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="entryDetailModal" role="dialog" aria-modal="true" aria-labelledby="entryDetailTitle">
+    <div class="modal-card">
+      <h2 id="entryDetailTitle">등록 정보 상세</h2>
+      <p id="entryDetailSub">순서 등록 단계에서 입력된 이름 또는 파티명입니다.</p>
+      <div class="detail-box">
+        <div class="detail-row">
+          <span>대기열 구분</span>
+          <strong id="detailSetLabel">-</strong>
+        </div>
+        <div class="detail-row">
+          <span>발급 순번 / 상태</span>
+          <strong id="detailNumberStatus">-</strong>
+        </div>
+        <div class="detail-row">
+          <span>등록 시각</span>
+          <strong id="detailCreatedAt">-</strong>
+        </div>
+        <div class="detail-name-display" id="detailFullName">-</div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" id="entryDetailCloseBtn">확인</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast-wrap" id="toastWrap"></div>
+  <div class="turn-alert-wrap" id="turnAlertWrap" aria-live="assertive"></div>
 
   <script>
     (function () {
@@ -1026,6 +1213,7 @@
       var STORAGE_KEY = "trial_queue_system_multi_v1";
       var LEGACY_STORAGE_KEY = "trial_queue_system_state_v1";
       var THEME_STORAGE_KEY = "trial_queue_display_theme_v1";
+      var SOUND_STORAGE_KEY = "trial_queue_turn_sound_v1";
       var CLIENT_ID_KEY = "trial_queue_client_id_v1";
       var CHANNEL_NAME = "trial_queue_system_channel_v1";
       var RTDB_QUEUE_PATH = "trial_queue_system/v1";
@@ -1195,6 +1383,210 @@
       var rtdbRef = null;
       var remoteSyncReady = false;
       var pendingResetSetId = null;
+      var soundEnabled = true;
+      var audioCtx = null;
+      var prevSnapshotBySet = null;
+      var alertedTurnKeys = {};
+
+      function loadSoundPreference() {
+        try {
+          var saved = window.localStorage.getItem(SOUND_STORAGE_KEY);
+          if (saved === "off") {
+            soundEnabled = false;
+          } else {
+            soundEnabled = true;
+          }
+        } catch (_err) {
+          soundEnabled = true;
+        }
+        updateSoundToggleButton();
+      }
+
+      function updateSoundToggleButton() {
+        var btn = document.getElementById("soundToggleBtn");
+        if (!btn) return;
+        btn.textContent = soundEnabled ? "순번 알림음 켜짐" : "순번 알림음 꺼짐";
+        btn.classList.toggle("muted", !soundEnabled);
+        btn.setAttribute("aria-pressed", soundEnabled ? "true" : "false");
+      }
+
+      function unlockAudioContext() {
+        try {
+          var AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextCtor) return null;
+          if (!audioCtx) {
+            audioCtx = new AudioContextCtor();
+          }
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+          return audioCtx;
+        } catch (_err) {
+          return null;
+        }
+      }
+
+      function playTurnChime() {
+        if (!soundEnabled) return;
+        var ctx = unlockAudioContext();
+        if (!ctx) return;
+        try {
+          var now = ctx.currentTime;
+          var notes = [587.33, 783.99, 1046.5];
+          notes.forEach(function (freq, idx) {
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+
+            gain.gain.setValueAtTime(0.0001, now + idx * 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.24, now + idx * 0.14 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 0.42);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.14);
+            osc.stop(now + idx * 0.14 + 0.44);
+          });
+        } catch (_err) {
+          // 오디오 재생 제한 환경 무시
+        }
+      }
+
+      function triggerMobileVibration() {
+        try {
+          if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+            navigator.vibrate([220, 110, 220, 110, 320]);
+          }
+        } catch (_err) {
+          // 진동 미지원 브라우저 무시
+        }
+      }
+
+      function showTurnAlertBanner(setId, entry) {
+        var wrap = document.getElementById("turnAlertWrap");
+        if (!wrap || !entry) return;
+
+        var setLabel = SET_LABELS[setId] || setId;
+        var banner = document.createElement("div");
+        banner.className = "turn-alert-banner";
+        banner.setAttribute("role", "alert");
+
+        var content = document.createElement("div");
+        var badge = document.createElement("span");
+        badge.className = "turn-alert-badge";
+        badge.textContent = setLabel + " · 다음 순번 호출";
+
+        var title = document.createElement("p");
+        title.className = "turn-alert-title";
+        title.textContent = entry.number + "번 · " + entry.name + "님 차례입니다!";
+
+        var sub = document.createElement("p");
+        sub.className = "turn-alert-sub";
+        sub.textContent = "이전 시련이 종료되었습니다. 입장 준비를 해주세요.";
+
+        content.appendChild(badge);
+        content.appendChild(title);
+        content.appendChild(sub);
+
+        var closeBtn = document.createElement("button");
+        closeBtn.type = "button";
+        closeBtn.className = "turn-alert-close";
+        closeBtn.textContent = "확인";
+        closeBtn.addEventListener("click", function () {
+          if (banner.parentNode) {
+            banner.parentNode.removeChild(banner);
+          }
+        });
+
+        banner.appendChild(content);
+        banner.appendChild(closeBtn);
+        wrap.appendChild(banner);
+      }
+
+      function sendSystemNotification(setId, entry) {
+        try {
+          if (typeof window.Notification === "function" && Notification.permission === "granted") {
+            var setLabel = SET_LABELS[setId] || setId;
+            new Notification(setLabel + " 순번 호출 알림", {
+              body: entry.number + "번 · " + entry.name + "님 차례입니다! 이전 시련이 종료되었습니다."
+            });
+          }
+        } catch (_err) {
+          // 알림 미지원 환경 무시
+        }
+      }
+
+      function requestBrowserNotificationPermission() {
+        try {
+          if (typeof window.Notification === "function" && Notification.permission === "default") {
+            Notification.requestPermission();
+          }
+        } catch (_err) {
+          // 무시
+        }
+      }
+
+      function toggleSoundSetting() {
+        soundEnabled = !soundEnabled;
+        try {
+          window.localStorage.setItem(SOUND_STORAGE_KEY, soundEnabled ? "on" : "off");
+        } catch (_err) {
+          // 무시
+        }
+        updateSoundToggleButton();
+        if (soundEnabled) {
+          unlockAudioContext();
+          playTurnChime();
+          triggerMobileVibration();
+          showToast("순번 호출 알림음이 켜졌습니다.");
+        } else {
+          showToast("순번 호출 알림음이 꺼졌습니다.");
+        }
+      }
+
+      function evaluateNextTurnNotifications(state) {
+        var nextSnapshot = {};
+
+        SET_IDS.forEach(function (setId) {
+          var single = normalizeSingleQueue(state.sets[setId]);
+          var sorted = single.entries.slice().sort(function (a, b) {
+            return a.number - b.number;
+          });
+          var activeEntry = sorted.find(function (e) {
+            return e.status === "active";
+          });
+          var doneEntries = sorted.filter(function (e) {
+            return e.status === "done";
+          });
+          var nextWaiting = sorted.find(function (e) {
+            return e.status === "waiting";
+          });
+
+          var prev = prevSnapshotBySet ? prevSnapshotBySet[setId] : null;
+          if (prev && prev.activeId) {
+            var justEnded = doneEntries.some(function (d) {
+              return d.id === prev.activeId;
+            });
+            if (justEnded && nextWaiting && nextWaiting.ownerId === clientId) {
+              var alertKey = setId + ":" + prev.activeId + "->" + nextWaiting.id;
+              if (!alertedTurnKeys[alertKey]) {
+                alertedTurnKeys[alertKey] = true;
+                playTurnChime();
+                triggerMobileVibration();
+                showTurnAlertBanner(setId, nextWaiting);
+                sendSystemNotification(setId, nextWaiting);
+              }
+            }
+          }
+
+          nextSnapshot[setId] = {
+            activeId: activeEntry ? activeEntry.id : ""
+          };
+        });
+
+        prevSnapshotBySet = nextSnapshot;
+      }
 
       try {
         if (typeof window.BroadcastChannel === "function") {
@@ -1442,6 +1834,13 @@
         }, 2600);
       }
 
+      function bindClick(id, handler) {
+        var el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("click", handler);
+        }
+      }
+
       function loadExternalScript(src) {
         return new Promise(function (resolve, reject) {
           var existing = document.querySelector('script[src="' + src + '"]');
@@ -1601,6 +2000,8 @@
           showToast("이름 또는 파티명을 입력해 주세요.");
           return;
         }
+        unlockAudioContext();
+        requestBrowserNotificationPermission();
         var chosenColor = normalizeColorKey(colorKey || selectedColorBySet[setId]);
         var issuedNumber = 0;
 
@@ -1784,51 +2185,87 @@
       var adminPasswordInput = document.getElementById("adminPasswordInput");
       var authErrorMsg = document.getElementById("authErrorMsg");
 
-      function openAuthModal(setId) {
-        pendingResetSetId = setId;
-        if (setId === "ALL") {
-          if (authModalTitle) {
-            authModalTitle.textContent = "관리자 인증 및 전체 대기열 일괄 초기화";
-          }
-          if (authModalDesc) {
-            authModalDesc.textContent =
-              "[파티시련 1~5 · 주간시련 1~5] 전체 10개 대기열을 한 번에 초기화하려면 관리자 계정 정보를 입력하세요.";
-          }
-        } else {
-          if (authModalTitle) {
-            authModalTitle.textContent = "관리자 인증 및 대기열 초기화";
-          }
-          if (authModalDesc) {
-            authModalDesc.textContent =
-              "[" + SET_LABELS[setId] + "] 대기열을 초기화하려면 관리자 계정 정보를 입력하세요.";
+      function openAuthModal(targetSetId) {
+        pendingResetSetId = targetSetId || "set1";
+        if (authModalTitle && authModalDesc) {
+          if (pendingResetSetId === "ALL") {
+            authModalTitle.textContent = "관리자 인증 · 전체 10개 대기열 일괄 초기화";
+            authModalDesc.textContent = "파티시련 1~5번 및 주간시련 1~5번 전체 대기열을 한 번에 초기화하려면 관리자 계정 정보를 입력하세요.";
+          } else {
+            var targetLabel = SET_LABELS[pendingResetSetId] || "대기열";
+            authModalTitle.textContent = "관리자 인증 · " + targetLabel + " 초기화";
+            authModalDesc.textContent = targetLabel + "의 전체 순번을 초기화하려면 관리자 계정 정보를 입력하세요.";
           }
         }
-        adminEmailInput.value = "";
-        adminPasswordInput.value = "";
-        authErrorMsg.textContent = "";
-        authModal.classList.add("open");
-        window.setTimeout(function () {
-          adminEmailInput.focus();
-        }, 20);
+        if (adminEmailInput) adminEmailInput.value = "";
+        if (adminPasswordInput) adminPasswordInput.value = "";
+        if (authErrorMsg) authErrorMsg.textContent = "";
+        if (authModal) {
+          authModal.classList.add("open");
+          window.setTimeout(function () {
+            if (adminEmailInput) adminEmailInput.focus();
+          }, 20);
+        }
       }
 
       function closeAuthModal() {
         pendingResetSetId = null;
-        adminEmailInput.value = "";
-        adminPasswordInput.value = "";
-        authErrorMsg.textContent = "";
-        authModal.classList.remove("open");
-      }
-
-      function bindClick(id, handler) {
-        var el = document.getElementById(id);
-        if (el) {
-          el.addEventListener("click", handler);
+        if (adminEmailInput) adminEmailInput.value = "";
+        if (adminPasswordInput) adminPasswordInput.value = "";
+        if (authErrorMsg) authErrorMsg.textContent = "";
+        if (authModal) {
+          authModal.classList.remove("open");
         }
       }
 
+      var entryDetailModal = document.getElementById("entryDetailModal");
+      var detailSetLabel = document.getElementById("detailSetLabel");
+      var detailNumberStatus = document.getElementById("detailNumberStatus");
+      var detailCreatedAt = document.getElementById("detailCreatedAt");
+      var detailFullName = document.getElementById("detailFullName");
+
+      function formatCreatedTime(ts) {
+        if (!ts || !Number.isFinite(Number(ts))) return "-";
+        try {
+          var d = new Date(Number(ts));
+          var hh = String(d.getHours()).padStart(2, "0");
+          var mm = String(d.getMinutes()).padStart(2, "0");
+          var ss = String(d.getSeconds()).padStart(2, "0");
+          return hh + ":" + mm + ":" + ss;
+        } catch (_err) {
+          return "-";
+        }
+      }
+
+      function openEntryDetailModal(setId, item) {
+        if (!entryDetailModal || !item) return;
+        var statusText =
+          item.status === "active"
+            ? "진행/호출 중"
+            : item.status === "done"
+              ? "완료"
+              : "대기 중";
+
+        if (detailSetLabel) detailSetLabel.textContent = SET_LABELS[setId] || setId;
+        if (detailNumberStatus) detailNumberStatus.textContent = item.number + "번 (" + statusText + ")";
+        if (detailCreatedAt) detailCreatedAt.textContent = formatCreatedTime(item.createdAt);
+        if (detailFullName) {
+          detailFullName.className = "detail-name-display name-color-" + normalizeColorKey(item.color);
+          detailFullName.textContent = item.name;
+        }
+        entryDetailModal.classList.add("open");
+      }
+
+      function closeEntryDetailModal() {
+        if (entryDetailModal) {
+          entryDetailModal.classList.remove("open");
+        }
+      }
+
+      bindClick("soundToggleBtn", toggleSoundSetting);
       bindClick("themeToggleBtn", toggleDisplayTheme);
       bindClick("authCancelBtn", closeAuthModal);
+      bindClick("entryDetailCloseBtn", closeEntryDetailModal);
       bindClick("globalResetOpenBtn", function () {
         openAuthModal("ALL");
       });
@@ -1837,6 +2274,14 @@
         authModal.addEventListener("click", function (ev) {
           if (ev.target === authModal) {
             closeAuthModal();
+          }
+        });
+      }
+
+      if (entryDetailModal) {
+        entryDetailModal.addEventListener("click", function (ev) {
+          if (ev.target === entryDetailModal) {
+            closeEntryDetailModal();
           }
         });
       }
@@ -1997,9 +2442,15 @@
           var left = document.createElement("div");
           left.className = "queue-left";
 
-          var chip = document.createElement("span");
+          var chip = document.createElement("button");
+          chip.type = "button";
           chip.className = "num-chip";
           chip.textContent = item.number + "번";
+          chip.title = item.number + "번 등록 정보 보기";
+          chip.setAttribute("aria-label", item.number + "번 등록된 이름 또는 파티명 보기");
+          chip.addEventListener("click", function () {
+            openEntryDetailModal(setId, item);
+          });
 
           var nameSpan = document.createElement("span");
           nameSpan.className = "person-name name-color-" + normalizeColorKey(item.color);
@@ -2029,6 +2480,7 @@
 
       function render() {
         var state = loadState();
+        evaluateNextTurnNotifications(state);
         SET_IDS.forEach(function (setId) {
           renderSingleSet(setId, state.sets[setId]);
         });
@@ -2073,6 +2525,7 @@
 
       try {
         initDisplayTheme();
+        loadSoundPreference();
         renderColorPickers();
         initFirebaseRealtimeSync();
         render();
